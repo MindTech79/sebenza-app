@@ -317,7 +317,7 @@ h2{
 .reel-title{font-size:12.5px;font-weight:800;color:#fff;margin-top:4px}
 .reel-sub{font-size:10.5px;color:#cbd5e1}
 
-/* KD CONCEPTS SPONSOR BANNER — placed ad card, logo left inside */
+/* KD CONCEPTS SPONSOR BANNER — centered placed ad, rotating logo left */
 .sponsor-banner{
   background:
     radial-gradient(circle at 12% 50%,rgba(245,197,66,.14),transparent 42%),
@@ -376,6 +376,7 @@ h2{
   overflow:visible;
   padding:0;
   flex-shrink:0;
+  perspective:600px;
 }
 .sponsor-logo{
   width:100%;
@@ -385,12 +386,16 @@ h2{
   filter:drop-shadow(0 5px 10px rgba(0,0,0,.65))
          drop-shadow(0 0 13px rgba(245,197,66,.42))
          drop-shadow(0 0 24px rgba(56,189,248,.2));
-  transform-origin:center;
-  animation:kdLogoFloat 4.2s ease-in-out infinite;
+  transform-origin:center center;
+  animation:kdLogoRotate 7s linear infinite;
+  will-change:transform;
 }
-@keyframes kdLogoFloat{
-  0%,100%{transform:translateY(0) scale(1) rotate(-1.5deg)}
-  50%{transform:translateY(-5px) scale(1.035) rotate(1.5deg)}
+@keyframes kdLogoRotate{
+  0%{transform:rotateY(0deg) rotateZ(0deg) scale(1)}
+  25%{transform:rotateY(90deg) rotateZ(1.5deg) scale(1.04)}
+  50%{transform:rotateY(180deg) rotateZ(0deg) scale(1.06)}
+  75%{transform:rotateY(270deg) rotateZ(-1.5deg) scale(1.04)}
+  100%{transform:rotateY(360deg) rotateZ(0deg) scale(1)}
 }
 .sponsor-body{
   flex:1;
@@ -629,7 +634,7 @@ h2{
     <button data-tab="register" onclick="go('register',this)">Register</button>
   </div>
 
-  <!-- KD CONCEPTS SPONSOR SLOT — single instance moved into each active section -->
+  <!-- KD CONCEPTS SPONSOR SLOT — single instance moved into each active section, always centered -->
   <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
     <div class="sponsor-logo-wrap">
       <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
@@ -1064,7 +1069,7 @@ setInterval(() => {
 }, 5500);
 
 /* Move the single sponsor banner into whichever section is active,
-   so it appears centrally on every page without duplicating it. */
+   so it appears centered on every page without duplicating it. */
 function placeSponsorBanner(activeId) {
   const target = document.getElementById(activeId);
   const banner = document.getElementById("sponsorBanner");
