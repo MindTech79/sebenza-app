@@ -317,46 +317,122 @@ h2{
 .reel-title{font-size:12.5px;font-weight:800;color:#fff;margin-top:4px}
 .reel-sub{font-size:10.5px;color:#cbd5e1}
 
-/* ROTATING SPONSOR BANNER */
+/* KD CONCEPTS SPONSOR BANNER — floating logo / centered placement */
 .sponsor-banner{
-  background:linear-gradient(125deg,#111b33 0%,#1d2948 55%,#271e0b 100%);
-  border:1.5px solid rgba(245,197,66,.5);
-  border-radius:18px;
-  padding:14px 16px;
-  margin:0 0 18px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(245,197,66,.13),transparent 48%),
+    linear-gradient(125deg,#111b33 0%,#1d2948 55%,#271e0b 100%);
+  border:1.5px solid rgba(245,197,66,.58);
+  border-radius:22px;
+  width:min(100%,900px);
+  min-height:174px;
+  margin:82px auto 42px;
+  padding:76px 24px 22px;
   display:flex;
+  flex-direction:column;
   align-items:center;
-  justify-content:space-between;
-  gap:14px;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
   text-decoration:none;
   color:#fff;
   position:relative;
-  overflow:hidden;
-  box-shadow:var(--glow);
-  transition:transform .25s ease,border-color .25s ease;
+  overflow:visible;
+  isolation:isolate;
+  box-shadow:0 18px 48px rgba(0,0,0,.36),0 0 30px rgba(245,197,66,.13);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
 }
 .sponsor-banner::after{
-  content:'';position:absolute;top:0;left:-100%;width:70%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(245,197,66,.16),transparent);
-  animation:sheen 4.2s ease-in-out infinite;
+  content:'';
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 25%,rgba(245,197,66,.13) 50%,transparent 75%);
+  background-size:220% 100%;
+  animation:sponsorShine 5s ease-in-out infinite;
 }
-@keyframes sheen{0%{left:-80%}100%{left:130%}}
-.sponsor-banner:hover{transform:translateY(-2px);border-color:var(--gold)}
+@keyframes sponsorShine{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+.sponsor-banner:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 22px 56px rgba(0,0,0,.42),0 0 38px rgba(245,197,66,.22);
+}
 .sponsor-logo-wrap{
-  width:58px;height:58px;border-radius:14px;background:#ffffff;
-  border:1.5px solid rgba(245,197,66,.65);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;overflow:hidden;padding:5px;position:relative;z-index:2;
+  position:absolute;
+  z-index:3;
+  top:-70px;
+  left:50%;
+  transform:translateX(-50%);
+  width:136px;
+  height:136px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:visible;
+  padding:0;
+  flex-shrink:0;
 }
-.sponsor-logo{width:100%;height:100%;object-fit:contain;animation:logoPulse 4.5s ease-in-out infinite}
-@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.sponsor-body{flex:1;min-width:0;position:relative;z-index:2}
-.sponsor-kicker{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
-.sponsor-title{font-size:14.5px;font-weight:800;color:#fff}
-.sponsor-sub{font-size:12px;color:#cbd5e1;margin-top:2px}
-.sponsor-dots{display:flex;gap:5px;margin-top:7px}
-.sponsor-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
-.sponsor-dot.on{width:18px;background:var(--gold)}
+.sponsor-logo{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.65))
+         drop-shadow(0 0 13px rgba(245,197,66,.48))
+         drop-shadow(0 0 24px rgba(56,189,248,.24));
+  transform-origin:center;
+  animation:kdLogoFloat 4.2s ease-in-out infinite;
+}
+@keyframes kdLogoFloat{
+  0%,100%{transform:translateY(0) scale(1) rotate(-2deg)}
+  50%{transform:translateY(-7px) scale(1.045) rotate(2deg)}
+}
+.sponsor-body{
+  width:100%;
+  max-width:680px;
+  min-width:0;
+  position:relative;
+  z-index:2;
+}
+.sponsor-kicker{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+.sponsor-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(16px,2.5vw,20px);
+  font-weight:700;
+  color:#fff;
+  line-height:1.3;
+}
+.sponsor-sub{
+  font-size:12px;
+  color:#cbd5e1;
+  margin-top:5px;
+  line-height:1.5;
+}
+.sponsor-dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:10px;
+}
+.sponsor-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.28)}
+.sponsor-dot.on{width:19px;background:var(--gold)}
+.sponsor-banner #sponsorCta{position:relative;z-index:2;margin-top:7px;min-width:92px}
 
 /* CATEGORY GRID & CARDS */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -433,9 +509,63 @@ h2{
 .modal-bg.open{display:flex}
 .modal{background:var(--card);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
 
+/* MINTECH FOOTER — warm gold / cyan animated light */
+.sebenza-footer{
+  width:min(100%,940px);
+  margin:28px auto 0;
+  padding:18px 16px 34px;
+  text-align:center;
+}
+.footer-rule{
+  width:min(100%,240px);
+  height:1px;
+  margin:0 auto 18px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,66,.7),rgba(56,189,248,.65),transparent);
+}
+.footer-credit{
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.55px;
+}
+.footer-credit a{text-decoration:none}
+.mindtech-light{
+  display:inline-block;
+  font-weight:900;
+  letter-spacing:.7px;
+  background:linear-gradient(100deg,#f5c542 0%,#fff2b3 28%,#38bdf8 56%,#f5c542 82%,#fff2b3 100%);
+  background-size:220% auto;
+  background-position:0% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 7px rgba(56,189,248,.34));
+  animation:mindtechLightSweep 3.8s linear infinite;
+}
+@keyframes mindtechLightSweep{
+  0%{background-position:0% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
+  50%{filter:drop-shadow(0 0 12px rgba(56,189,248,.72))}
+  100%{background-position:220% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
+}
+.footer-dot{color:var(--gold);padding:0 5px}
+.footer-caption{
+  margin-top:7px;
+  color:#718096;
+  font-size:10.5px;
+  letter-spacing:.25px;
+}
+
 @media(max-width:680px){
   .stage-grid{grid-template-columns:1fr}
   .grid,.two{grid-template-columns:1fr 1fr}
+  .sponsor-banner{min-height:168px;margin:76px auto 34px;padding:70px 15px 19px;border-radius:18px}
+  .sponsor-logo-wrap{width:116px;height:116px;top:-61px}
+  .sponsor-kicker{font-size:9px;letter-spacing:1.1px}
+  .sponsor-sub{font-size:11px}
+  .sebenza-footer{padding-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sponsor-banner::after,.sponsor-logo,.mindtech-light{animation:none}
 }
 </style>
 </head>
@@ -497,7 +627,7 @@ h2{
     <button data-tab="register" onclick="go('register',this)">Register</button>
   </div>
 
-  <!-- ROTATING SPONSOR BANNER -->
+  <!-- KD CONCEPTS SPONSOR SLOT — moved into every section by JS -->
   <a href="https://kdconcepts.com" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
     <div class="sponsor-logo-wrap">
       <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="Sponsor Logo" class="sponsor-logo">
@@ -746,7 +876,7 @@ h2{
   <!-- ADVERT PAGE -->
   <div id="advert" class="hd">
     <h1>Advert Space</h1>
-    <p class="sub">Promote your business, supplier shop, or hustle across Sebenza. Submitted adverts join the rotating banner slot at the top of the app.</p>
+    <p class="sub">Promote your business, supplier shop, or hustle across Sebenza. Approved adverts can appear in the featured sponsor slot within Sebenza.</p>
 
     <form class="fbox" id="adForm" onsubmit="submitAd(event)">
       <div class="two">
@@ -831,6 +961,17 @@ h2{
     </form>
   </div>
 </main>
+
+<footer class="sebenza-footer">
+  <div class="footer-rule"></div>
+  <p class="footer-credit">Powered by
+    <a href="https://mindtech.africa" target="_blank" rel="noopener">
+      <span class="mindtech-light">MindTech</span>
+    </a>
+    <span class="footer-dot">·</span> Crystal Clear Visions
+  </p>
+  <p class="footer-caption">Building connected opportunities across African communities.</p>
+</footer>
 
 <!-- GET A QUOTE MODAL -->
 <div class="modal-bg" id="quoteModal">
@@ -919,13 +1060,23 @@ setInterval(() => {
   }
 }, 5500);
 
+/* Move the single sponsor banner into whichever section is active,
+   so it appears centrally on every page without duplicating it. */
+function placeSponsorBanner(activeId) {
+  const target = document.getElementById(activeId);
+  const banner = document.getElementById("sponsorBanner");
+  if (!target || !banner) return;
+  target.insertBefore(banner, target.firstChild);
+}
+
 function go(id, btn) {
   document.querySelectorAll("main > div").forEach(d => {
-    if (!d.classList.contains("tabs") && !d.classList.contains("sponsor-banner")) d.classList.add("hd");
+    if (!d.classList.contains("tabs")) d.classList.add("hd");
   });
   document.getElementById(id).classList.remove("hd");
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
   if (btn) btn.classList.add("on");
+  placeSponsorBanner(id);
   window.scrollTo({ top: 0, behavior: "smooth" });
   setTimeout(() => {
     if (homeMap) homeMap.invalidateSize();
