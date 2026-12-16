@@ -1,4 +1,4 @@
-html_v2 = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -61,7 +61,7 @@ body{
   width:120px;
   height:120px;
   border-radius:28px;
-  background:#ffffff;
+  background:#050505;
   border:2px solid var(--gold);
   display:flex;
   align-items:center;
@@ -70,12 +70,14 @@ body{
   animation:introFloat 3.4s ease-in-out infinite;
   margin-bottom:22px;
   overflow:hidden;
-  padding:10px;
+  padding:0;
 }
 .intro-logo-ring img{
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 @keyframes introFloat{
   0%,100%{transform:translateY(0) scale(1)}
@@ -137,20 +139,21 @@ header{
   width:48px;
   height:48px;
   border-radius:13px;
-  background:#ffffff;
+  background:#050505;
   border:1.5px solid var(--gold);
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  padding:4px;
+  padding:0;
   box-shadow:0 0 22px rgba(245,197,66,.28);
   flex-shrink:0;
 }
 .brand-logo-box img{
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
+  object-position:center;
   display:block;
 }
 .brand-name{
@@ -441,7 +444,7 @@ h2{
 <!-- RUNWAY-INSPIRED CINEMATIC OPENING -->
 <div id="introCurtain">
   <div class="intro-logo-ring">
-    <img src="https://i.postimg.cc/RhSDDGNg/sebenza-image-logo-(1).png" alt="Sebenza Logo">
+    <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
   </div>
   <div class="intro-kicker">SEBENZA · HOME &amp; TRADE SHOWREEL</div>
   <div class="intro-headline">Built for the Hustle. <span>Trusted Everywhere.</span></div>
@@ -457,7 +460,7 @@ h2{
   <div class="hdr-inner">
     <div class="brand-wrap" onclick="go('trade',document.querySelector('[data-tab=trade]'))">
       <div class="brand-logo-box">
-        <img src="https://i.postimg.cc/RhSDDGNg/sebenza-image-logo-(1).png" alt="Sebenza Logo">
+        <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
       </div>
       <div>
         <div class="brand-name">Sebenza</div>
@@ -850,7 +853,7 @@ h2{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const API_BASE = "https://sebenza-backend-ahex.onrender.com";
-const SEBENZA_LOGO = "https://i.postimg.cc/RhSDDGNg/sebenza-image-logo-(1).png";
+const SEBENZA_LOGO = "https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png";
 const KD_LOGO = "https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png";
 
 let userCoords = { lat: -26.2041, lng: 28.0473 };
@@ -1297,9 +1300,3 @@ window.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_v2)
-
-print("Updated index.html with Home & Trade showreel focus")
