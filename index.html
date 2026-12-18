@@ -1008,6 +1008,28 @@ let homeMap, homeMarkers, regMap, regMarker, adMap, adMarker;
 let liveProviders = [];
 let selectedSubSkill = { trade: "", creative: "", events: "", pro: "" };
 
+/* --- DOM helper (Batch 2) --- */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "dataset") Object.assign(node.dataset, v);
+    else if (k.startsWith("on") && typeof v === "function") {
+      node.addEventListener(k.slice(2).toLowerCase(), v);
+    } else node.setAttribute(k, v);
+  }
+  for (const child of children) {
+    if (child == null) continue;
+    node.appendChild(
+      typeof child === "string" || typeof child === "number"
+        ? document.createTextNode(String(child))
+        : child
+    );
+  }
+  return node;
+}
+
 function dismissIntro(targetTab) {
   document.getElementById("introCurtain").classList.add("hide");
   if (targetTab) {
@@ -1056,6 +1078,8 @@ function renderSponsorSlot() {
   banner.href = (wa ? `https://wa.me/${wa}` : (ad.ctaUrl || fallbackWa));
   banner.target = "_blank";
 
+  /* Sponsor dots: only numeric index + boolean comparison, not exploitable.
+     Left as innerHTML for simplicity; no API string data is interpolated. */
   document.getElementById("sponsorDots").innerHTML = rotatingAds.map((_, i) =>
     `<span class="sponsor-dot ${i === (adIndex % rotatingAds.length) ? "on" : ""}"></span>`
   ).join("");
@@ -1157,33 +1181,55 @@ function copyShareLink() {
   navigator.clipboard?.writeText(document.getElementById("shareLinkText").textContent);
 }
 
-function providerCardHtml(p) {
+/* --- Provider card: DOM construction, no innerHTML (Batch 2) --- */
+function providerCardElement(p) {
   const name = p.businessName || p.fullName || "Provider";
   const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const distText = p.distanceKm != null ? `${p.distanceKm} km · ` : "";
   const wa = (p.whatsapp || p.phone || "").replace(/\D/g, "");
-  const safeName = name.replace(/'/g, "\\'");
   const price = Number(p.startingPriceZar || 0);
 
-  return `
-    <div class="card ${p.isBoosted ? "g" : ""}">
-      <div class="f">
-        <div class="av">${initials}</div>
-        <div style="flex:1">
-          <div class="nm">${name}</div>
-          <div class="mt">${p.suburb || "Gauteng"} · ${distText}${(p.categories || []).join(", ")}</div>
-          <div>
-            <span class="ch ${p.verified ? "v" : ""}">${p.verified ? "✓ Verified" : "Pending ID"}</span>
-            <span class="ch g">★ ${p.rating || "5.0"}</span>
-          </div>
-        </div>
-        <div class="pr">${price > 0 ? `R${price}` : "Quote"}</div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        ${wa ? `<a class="bt g" style="flex:1" target="_blank" href="https://wa.me/${wa}">WhatsApp</a>` : ""}
-        <button class="bt gh" style="flex:1" onclick="openQuoteModal('${p.id}','${safeName}',${price})">Get quote</button>
-      </div>
-    </div>`;
+  const card = el("div", { class: `card ${p.isBoosted ? "g" : ""}` });
+  const row = el("div", { class: "f" });
+
+  row.appendChild(el("div", { class: "av" }, initials));
+
+  const info = el("div", { style: "flex:1" });
+  info.appendChild(el("div", { class: "nm" }, name));
+  info.appendChild(
+    el("div", { class: "mt" }, `${p.suburb || "Gauteng"} · ${distText}${(p.categories || []).join(", ")}`)
+  );
+
+  const chips = el("div", {});
+  chips.appendChild(el("span", { class: `ch ${p.verified ? "v" : ""}` }, p.verified ? "✓ Verified" : "Pending ID"));
+  chips.appendChild(el("span", { class: "ch g" }, `★ ${p.rating || "5.0"}`));
+  info.appendChild(chips);
+  row.appendChild(info);
+
+  row.appendChild(el("div", { class: "pr" }, price > 0 ? `R${price}` : "Quote"));
+  card.appendChild(row);
+
+  const actions = el("div", { class: "row", style: "margin-top:12px" });
+  if (wa) {
+    actions.appendChild(
+      el("a", { class: "bt g", style: "flex:1", target: "_blank", href: `https://wa.me/${wa}` }, "WhatsApp")
+    );
+  }
+  actions.appendChild(
+    el("button", {
+      class: "bt gh",
+      style: "flex:1",
+      type: "button",
+      dataset: { providerId: p.id || "", providerName: name, price: String(price) },
+      onclick: (ev) => {
+        const d = ev.currentTarget.dataset;
+        openQuoteModal(d.providerId, d.providerName, Number(d.price));
+      },
+    }, "Get quote")
+  );
+  card.appendChild(actions);
+
+  return card;
 }
 
 function selectTradeReel(skillName, reelEl) {
@@ -1216,16 +1262,22 @@ function renderDynamicProviders() {
 
   filteredHome.forEach(p => {
     if (p.lat && p.lng && homeMarkers) {
-      L.marker([p.lat, p.lng]).addTo(homeMarkers)
-        .bindPopup(`<b>${p.businessName || p.fullName}</b><br>${p.suburb} · ${(p.categories || []).join(", ")}`);
+      const popup = el("div", {},
+        el("b", {}, p.businessName || p.fullName || "Provider"),
+        el("br"),
+        `${p.suburb || ""} · ${(p.categories || []).join(", ")}`
+      );
+      L.marker([p.lat, p.lng]).addTo(homeMarkers).bindPopup(popup);
     }
   });
 
   const homeFeed = document.getElementById("liveProviderFeed");
   if (homeFeed) {
-    homeFeed.innerHTML = filteredHome.length
-      ? `<h2>Registered Nearby Providers (${filteredHome.length})</h2>` + filteredHome.map(providerCardHtml).join("")
-      : "";
+    homeFeed.replaceChildren();
+    if (filteredHome.length) {
+      homeFeed.appendChild(el("h2", {}, `Registered Nearby Providers (${filteredHome.length})`));
+      filteredHome.forEach(p => homeFeed.appendChild(providerCardElement(p)));
+    }
   }
 
   const groupMap = {
@@ -1245,9 +1297,21 @@ function renderDynamicProviders() {
       if (subSkill) return cats.some(c => c.includes(subSkill) || subSkill.includes(c));
       return sameGroup;
     });
-    targetEl.innerHTML = matches.length
-      ? `<h2>Registered ${selectedSubSkill[tabKey] || groupLabel} Providers (${matches.length})</h2>` + matches.map(providerCardHtml).join("")
-      : (selectedSubSkill[tabKey] ? `<div class="card" style="margin-top:10px">No registered providers yet for <b>${selectedSubSkill[tabKey]}</b>. <a href="?view=register" style="color:var(--gold)">Register first</a></div>` : "");
+    targetEl.replaceChildren();
+    if (matches.length) {
+      targetEl.appendChild(
+        el("h2", {}, `Registered ${selectedSubSkill[tabKey] || groupLabel} Providers (${matches.length})`)
+      );
+      matches.forEach(p => targetEl.appendChild(providerCardElement(p)));
+    } else if (selectedSubSkill[tabKey]) {
+      const empty = el("div", { class: "card", style: "margin-top:10px" },
+        "No registered providers yet for ",
+        el("b", {}, selectedSubSkill[tabKey]),
+        ". ",
+        el("a", { href: "?view=register", style: "color:var(--gold)" }, "Register first")
+      );
+      targetEl.appendChild(empty);
+    }
   });
 }
 
@@ -1285,19 +1349,20 @@ async function loadLiveAds() {
 
     const listEl = document.getElementById("activeAdsList");
     if (listEl) {
-      listEl.innerHTML = rotatingAds.map(a => `
-        <div class="card g">
-          <div class="f">
-            <div class="av">AD</div>
-            <div style="flex:1">
-              <div class="nm">${a.title}</div>
-              <div class="mt">${a.advertiserName} · ${a.suburb}</div>
-              <div style="font-size:12px;color:#cbd5e1;margin-top:4px">${a.offerText}</div>
-            </div>
-            <span class="ch g">Active</span>
-          </div>
-        </div>
-      `).join("");
+      listEl.replaceChildren();
+      rotatingAds.forEach(a => {
+        const card = el("div", { class: "card g" });
+        const row = el("div", { class: "f" });
+        row.appendChild(el("div", { class: "av" }, "AD"));
+        const info = el("div", { style: "flex:1" });
+        info.appendChild(el("div", { class: "nm" }, a.title || ""));
+        info.appendChild(el("div", { class: "mt" }, `${a.advertiserName || ""} · ${a.suburb || ""}`));
+        info.appendChild(el("div", { style: "font-size:12px;color:#cbd5e1;margin-top:4px" }, a.offerText || ""));
+        row.appendChild(info);
+        row.appendChild(el("span", { class: "ch g" }, "Active"));
+        card.appendChild(row);
+        listEl.appendChild(card);
+      });
     }
   } catch (e) {
     renderSponsorSlot();
