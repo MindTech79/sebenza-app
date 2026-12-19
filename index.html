@@ -637,7 +637,7 @@ h2{
     <button data-tab="register" onclick="go('register',this)">Register</button>
   </div>
 
-  <!-- KD CONCEPTS SPONSOR SLOT -->
+  <!-- KD CONCEPTS SPONSOR SLOT — placed mid-page by placeSponsorBanner() -->
   <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
     <div class="sponsor-logo-wrap">
       <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
@@ -1101,11 +1101,28 @@ setInterval(() => {
   }
 }, 5500);
 
+/* Batch 4.1 fix: move sponsor banner to mid-page anchor per section */
 function placeSponsorBanner(activeId) {
   const target = document.getElementById(activeId);
   const banner = document.getElementById("sponsorBanner");
   if (!target || !banner) return;
-  target.insertBefore(banner, target.firstChild);
+
+  const anchors = {
+    trade:    document.getElementById("tradeLiveList"),
+    home:     document.getElementById("liveProviderFeed"),
+    creative: document.getElementById("creativeLiveList"),
+    events:   document.getElementById("eventsLiveList"),
+    pro:      document.getElementById("proLiveList"),
+    advert:   document.getElementById("adForm"),
+    register: document.getElementById("regForm")
+  };
+
+  const anchor = anchors[activeId];
+  if (anchor && anchor.parentNode) {
+    anchor.parentNode.insertBefore(banner, anchor.nextSibling);
+  } else {
+    target.appendChild(banner);
+  }
 }
 
 function go(id, btn) {
