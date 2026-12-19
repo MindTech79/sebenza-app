@@ -474,6 +474,7 @@ h2{
 .ch.v{background:rgba(16,185,129,.18);color:#34d399}
 .ch.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
 .ch.b{background:rgba(56,189,248,.18);color:#7dd3fc}
+.ch.ex{background:rgba(148,163,184,.18);color:#94a3b8}
 .pr{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);font-size:14.5px;white-space:nowrap}
 
 .pf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}
@@ -498,6 +499,7 @@ h2{
 .bt:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .bt.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
 .bt.gh{background:rgba(255,255,255,.09);color:#f8fafc;border:1px solid var(--line)}
+.bt[disabled]{opacity:.55;cursor:not-allowed;transform:none;filter:none}
 
 .map-box{height:250px;border-radius:16px;border:1px solid rgba(245,197,66,.3);margin:12px 0;z-index:1}
 .bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
@@ -509,6 +511,7 @@ h2{
 .fbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .status{font-size:12.5px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#e0f2fe;display:none}
+.status.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#fecaca}
 .share-box{background:rgba(245,197,66,.1);border:1px dashed rgba(245,197,66,.5);border-radius:12px;padding:11px 13px;font-size:12px;word-break:break-all;color:#fef08a;margin-bottom:12px}
 
 .modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
@@ -634,7 +637,7 @@ h2{
     <button data-tab="register" onclick="go('register',this)">Register</button>
   </div>
 
-  <!-- KD CONCEPTS SPONSOR SLOT — single instance moved into each active section, always centered -->
+  <!-- KD CONCEPTS SPONSOR SLOT -->
   <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
     <div class="sponsor-logo-wrap">
       <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
@@ -648,7 +651,7 @@ h2{
     <span class="bt g" id="sponsorCta">WhatsApp</span>
   </a>
 
-  <!-- HOME & TRADE (PRIMARY DEFAULT SHOWREEL) -->
+  <!-- HOME & TRADE -->
   <div id="trade">
     <section class="trade-stage">
       <div class="stage-glow one"></div>
@@ -712,20 +715,20 @@ h2{
 
     <div id="tradeLiveList"></div>
 
-    <h2>Top rated in Johannesburg</h2>
-    <div class="card g"><div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · 12 jobs · From R350 call-out</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.8</span></div></div></div>
+    <h2>Top rated in Johannesburg <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · 12 jobs · From R350 call-out</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
     </div>
-    <div class="card"><div class="f"><div class="av">ME</div><div style="flex:1"><div class="nm">Mokoena Electrical</div><div class="mt">Ivory Park · 31 jobs · From R400</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.7</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">ME</div><div style="flex:1"><div class="nm">Mokoena Electrical</div><div class="mt">Ivory Park · 31 jobs · From R400</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.7</span></div></div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000007">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_me','Mokoena Electrical',400)">Get quote</button></div>
     </div>
-    <div class="card"><div class="f"><div class="av">SM</div><div style="flex:1"><div class="nm">Solar Mates</div><div class="mt">Sandton · 47 installs · From R8,500</div><div><span class="ch v">✓ Verified</span><span class="ch b">Insured</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">SM</div><div style="flex:1"><div class="nm">Solar Mates</div><div class="mt">Sandton · 47 installs · From R8,500</div><div><span class="ch ex">Example</span><span class="ch b">Insured</span></div></div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000008">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sm','Solar Mates',8500)">Get quote</button></div>
     </div>
-    <div class="card"><div class="f"><div class="av">SB</div><div style="flex:1"><div class="nm">Secure Build</div><div class="mt">Randburg · 89 jobs · From R2,800</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.9</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">SB</div><div style="flex:1"><div class="nm">Secure Build</div><div class="mt">Randburg · 89 jobs · From R2,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000009">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sb','Secure Build',2800)">Get quote</button></div>
     </div>
-    <div class="card"><div class="f"><div class="av">PW</div><div style="flex:1"><div class="nm">Pure Water Tanks</div><div class="mt">Kempton Park · 55 jobs · From R1,800</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.6</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">PW</div><div style="flex:1"><div class="nm">Pure Water Tanks</div><div class="mt">Kempton Park · 55 jobs · From R1,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.6</span></div></div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000010">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_pw','Pure Water Tanks',1800)">Get quote</button></div>
     </div>
     <div class="nt"><b>Sebenza Standard.</b> 10% flat commission. Every provider ID-verified before they can quote.</div>
@@ -758,17 +761,17 @@ h2{
     <div id="homeMap" class="map-box"></div>
     <div id="liveProviderFeed"></div>
 
-    <h2>Featured this week</h2>
+    <h2>Featured this week <span class="ch ex" style="margin-top:0">Example</span></h2>
     <div class="card g">
-      <div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · Tattoo artist · 84 tattoos</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.9</span></div></div><div class="pr">R800</div></div>
+      <div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · Tattoo artist · 84 tattoos</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div><div class="pr">R800</div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button></div>
     </div>
     <div class="card">
-      <div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · Cake designer · 140 cakes</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 5.0</span></div></div><div class="pr">R450</div></div>
+      <div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · Cake designer · 140 cakes</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div><div class="pr">R450</div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button></div>
     </div>
     <div class="card">
-      <div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · Plumber · 12 jobs</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.8</span></div></div><div class="pr">R350</div></div>
+      <div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · Plumber · 12 jobs</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div><div class="pr">R350</div></div>
       <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
     </div>
   </div>
@@ -799,12 +802,12 @@ h2{
       <div class="cat" onclick="filterTabSkill('creative','Tailors',this)"><span>🧵</span>Tailors</div>
     </div>
     <div id="creativeLiveList"></div>
-    <h2>Featured creatives</h2>
-    <div class="card g"><div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · 84 tattoos · From R800</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.9</span></div></div></div>
+    <h2>Featured creatives <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · 84 tattoos · From R800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
       <div class="pf"><div style="background:#2b2b2b">🖤</div><div style="background:#5c3b0b">🐉</div><div style="background:#0b5c3b">🌹</div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a></div>
     </div>
-    <div class="card"><div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · 140 cakes · From R450</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 5.0</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · 140 cakes · From R450</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div></div>
       <div class="pf"><div style="background:#4a2334">🎂</div><div style="background:#4a3918">🧁</div><div style="background:#2d1b47">🍰</div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a></div>
     </div>
@@ -836,11 +839,11 @@ h2{
       <div class="cat" onclick="filterTabSkill('events','Gift favours',this)"><span>🎁</span>Gift favours</div>
     </div>
     <div id="eventsLiveList"></div>
-    <h2>Featured event providers</h2>
-    <div class="card g"><div class="f"><div class="av">ZK</div><div style="flex:1"><div class="nm">Zanele Catering</div><div class="mt">Kempton Park · 200 events · From R120/head</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.9</span></div></div></div>
+    <h2>Featured event providers <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">ZK</div><div style="flex:1"><div class="nm">Zanele Catering</div><div class="mt">Kempton Park · 200 events · From R120/head</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_zanele','Zanele Catering',120)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000005">WhatsApp</a></div>
     </div>
-    <div class="card"><div class="f"><div class="av">DM</div><div style="flex:1"><div class="nm">DJ Mzansi</div><div class="mt">Sandton · 340 gigs · From R3,500</div><div><span class="ch v">✓ Verified</span><span class="ch g">★ 4.9</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">DM</div><div style="flex:1"><div class="nm">DJ Mzansi</div><div class="mt">Sandton · 340 gigs · From R3,500</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_dj','DJ Mzansi',3500)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000014">WhatsApp</a></div>
     </div>
   </div>
@@ -871,11 +874,11 @@ h2{
       <div class="cat" onclick="filterTabSkill('pro','Compliance officers',this)"><span>🏛️</span>Compliance officers</div>
     </div>
     <div id="proLiveList"></div>
-    <h2>Featured firms</h2>
-    <div class="card g"><div class="f"><div class="av">MD</div><div style="flex:1"><div class="nm">Mokoena &amp; Dlamini Attorneys</div><div class="mt">Sandton · Commercial &amp; family law</div><div><span class="ch v">✓ Verified</span><span class="ch b">Fidelity Fund</span></div></div></div>
+    <h2>Featured firms <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">MD</div><div style="flex:1"><div class="nm">Mokoena &amp; Dlamini Attorneys</div><div class="mt">Sandton · Commercial &amp; family law</div><div><span class="ch ex">Example</span><span class="ch b">Fidelity Fund</span></div></div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_md','Mokoena & Dlamini Attorneys',850)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000006">WhatsApp</a></div>
     </div>
-    <div class="card"><div class="f"><div class="av">KD</div><div style="flex:1"><div class="nm">KD Accounting</div><div class="mt">Randburg · Tax &amp; books · From R450/mo</div><div><span class="ch v">✓ Verified</span><span class="ch b">SAIPA</span></div></div></div>
+    <div class="card"><div class="f"><div class="av">KD</div><div style="flex:1"><div class="nm">KD Accounting</div><div class="mt">Randburg · Tax &amp; books · From R450/mo</div><div><span class="ch ex">Example</span><span class="ch b">SAIPA</span></div></div></div>
       <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_kd','KD Accounting',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000018">WhatsApp</a></div>
     </div>
   </div>
@@ -909,7 +912,7 @@ h2{
         <input id="adLat" name="lat" type="number" step="any" value="-26.2041">
         <input id="adLng" name="lng" type="number" step="any" value="28.0473">
       </div>
-      <button type="submit" class="bt g">Submit Advert</button>
+      <button type="submit" class="bt g" id="adSubmitBtn">Submit Advert</button>
       <div class="status" id="adStatus"></div>
     </form>
 
@@ -962,7 +965,7 @@ h2{
       </div>
       <div class="row">
         <button type="button" class="bt gh" style="flex:1" onclick="pinCurrentLocation()">Use My GPS Pin</button>
-        <button type="submit" class="bt g" style="flex:1">Submit Registration</button>
+        <button type="submit" class="bt g" style="flex:1" id="regSubmitBtn">Submit Registration</button>
       </div>
       <div class="status" id="regStatus"></div>
     </form>
@@ -991,7 +994,7 @@ h2{
     <input id="quoteAmountInput" name="estimatedAmountZar" type="number" min="0" step="10" placeholder="Estimated budget / call-out (ZAR)">
     <textarea name="jobDescription" rows="3" placeholder="Describe the job you need quoted..."></textarea>
     <div class="mt">10% flat platform commission applies on confirmed bookings.</div>
-    <button type="submit" class="bt g">Request Quote</button>
+    <button type="submit" class="bt g" id="quoteSubmitBtn">Request Quote</button>
     <div class="status" id="quoteStatus"></div>
   </form>
 </div>
@@ -1028,6 +1031,14 @@ function el(tag, attrs = {}, ...children) {
     );
   }
   return node;
+}
+
+/* --- Idempotency key helper (Batch 4.5) --- */
+function newIdempotencyKey() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return "k-" + Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
 function dismissIntro(targetTab) {
@@ -1078,8 +1089,6 @@ function renderSponsorSlot() {
   banner.href = (wa ? `https://wa.me/${wa}` : (ad.ctaUrl || fallbackWa));
   banner.target = "_blank";
 
-  /* Sponsor dots: only numeric index + boolean comparison, not exploitable.
-     Left as innerHTML for simplicity; no API string data is interpolated. */
   document.getElementById("sponsorDots").innerHTML = rotatingAds.map((_, i) =>
     `<span class="sponsor-dot ${i === (adIndex % rotatingAds.length) ? "on" : ""}"></span>`
   ).join("");
@@ -1092,8 +1101,6 @@ setInterval(() => {
   }
 }, 5500);
 
-/* Move the single sponsor banner into whichever section is active,
-   so it appears centered on every page without duplicating it. */
 function placeSponsorBanner(activeId) {
   const target = document.getElementById(activeId);
   const banner = document.getElementById("sponsorBanner");
@@ -1121,6 +1128,12 @@ function initMaps() {
   homeMap = L.map("homeMap").setView([userCoords.lat, userCoords.lng], 11);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(homeMap);
   homeMarkers = L.layerGroup().addTo(homeMap);
+  /* Batch 4.7: tap home map to set search center */
+  homeMap.on("click", e => {
+    userCoords = { lat: e.latlng.lat, lng: e.latlng.lng };
+    document.getElementById("locBadge").textContent = "PIN";
+    loadLiveProviders();
+  });
 
   regMap = L.map("regMap").setView([userCoords.lat, userCoords.lng], 12);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(regMap);
@@ -1315,30 +1328,52 @@ function renderDynamicProviders() {
   });
 }
 
+/* --- Loading / error / empty states (Batch 4.3) --- */
+function renderFeedState(container, kind, message) {
+  if (!container) return;
+  container.replaceChildren();
+  const cls = kind === "error" ? "card status err" : "card status";
+  const node = el("div", { class: cls, style: "display:block" }, message);
+  container.appendChild(node);
+}
+
 async function loadLiveProviders() {
   const radiusKm = document.getElementById("homeRadius")?.value || "";
   const params = new URLSearchParams({ lat: userCoords.lat, lng: userCoords.lng });
   if (radiusKm) params.set("radiusKm", radiusKm);
 
+  const homeFeed = document.getElementById("liveProviderFeed");
+  renderFeedState(homeFeed, "info", "Loading providers…");
+
   try {
     const res = await fetch(`${API_BASE}/api/providers?${params.toString()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     liveProviders = data.providers || [];
     renderDynamicProviders();
+    if (!liveProviders.length && homeFeed) {
+      renderFeedState(homeFeed, "info", "No verified providers yet in this area. Register first or widen the distance.");
+    }
   } catch (e) {
     console.warn("Providers fetch fallback:", e);
+    renderFeedState(homeFeed, "error", "Could not load providers. Check your connection and try again.");
   }
 }
 
+/* --- Ads: prefer logoUrl, loading/error states (Batch 4.3, 4.6) --- */
 async function loadLiveAds() {
+  const listEl = document.getElementById("activeAdsList");
+  if (listEl) renderFeedState(listEl, "info", "Loading adverts…");
+
   try {
     const res = await fetch(`${API_BASE}/api/ads`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const backendAds = (data.ads || []).map(a => ({
       advertiserName: a.advertiserName,
       title: a.title,
       offerText: a.offerText,
-      logoUrl: a.ctaUrl && /\.(png|jpg|jpeg|webp|svg)$/i.test(a.ctaUrl) ? a.ctaUrl : KD_LOGO,
+      logoUrl: a.logoUrl || (a.ctaUrl && /\.(png|jpg|jpeg|webp|svg)$/i.test(a.ctaUrl) ? a.ctaUrl : KD_LOGO),
       ctaUrl: a.ctaUrl || "",
       whatsapp: a.whatsapp || "",
       ctaText: a.ctaText || "WhatsApp",
@@ -1347,7 +1382,6 @@ async function loadLiveAds() {
     rotatingAds = [rotatingAds[0], ...backendAds];
     renderSponsorSlot();
 
-    const listEl = document.getElementById("activeAdsList");
     if (listEl) {
       listEl.replaceChildren();
       rotatingAds.forEach(a => {
@@ -1366,12 +1400,23 @@ async function loadLiveAds() {
     }
   } catch (e) {
     renderSponsorSlot();
+    if (listEl) renderFeedState(listEl, "error", "Could not load adverts. Check your connection and try again.");
   }
+}
+
+/* --- Submission locks + Idempotency-Key (Batch 4.4, 4.5) --- */
+function lockButton(btn, lockText) {
+  if (!btn) return { unlock: () => {} };
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = lockText;
+  return { unlock: () => { btn.disabled = false; btn.textContent = prevText; } };
 }
 
 async function submitAd(e) {
   e.preventDefault();
   const statusEl = document.getElementById("adStatus");
+  const btn = document.getElementById("adSubmitBtn");
   const fd = new FormData(e.target);
   const cats = String(fd.get("targetCategories") || "").split(",").map(s => s.trim()).filter(Boolean);
   const logoUrl = String(fd.get("logoUrl") || "").trim();
@@ -1393,11 +1438,16 @@ async function submitAd(e) {
   };
 
   statusEl.style.display = "block";
+  statusEl.className = "status";
   statusEl.textContent = "Submitting advert...";
+  const lock = lockButton(btn, "Submitting…");
   try {
     const res = await fetch(`${API_BASE}/api/ads`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
       body: JSON.stringify(payload)
     });
     const out = await res.json();
@@ -1419,13 +1469,17 @@ async function submitAd(e) {
     statusEl.textContent = `Advert "${out.ad.title}" submitted and added to the rotating banner slot.`;
     loadLiveAds();
   } catch (err) {
+    statusEl.className = "status err";
     statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
   }
 }
 
 async function submitRegistration(e) {
   e.preventDefault();
   const statusEl = document.getElementById("regStatus");
+  const btn = document.getElementById("regSubmitBtn");
   const fd = new FormData(e.target);
   const rawCats = String(fd.get("categories") || "").split(",").map(s => s.trim()).filter(Boolean);
 
@@ -1446,11 +1500,16 @@ async function submitRegistration(e) {
   };
 
   statusEl.style.display = "block";
+  statusEl.className = "status";
   statusEl.textContent = "Submitting registration...";
+  const lock = lockButton(btn, "Submitting…");
   try {
     const res = await fetch(`${API_BASE}/api/providers/register`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
       body: JSON.stringify(payload)
     });
     const out = await res.json();
@@ -1460,7 +1519,10 @@ async function submitRegistration(e) {
     statusEl.textContent = `Registered ${out.provider.businessName} in ${out.provider.suburb}. Saved to Firestore and sent to ${out.notifiedEmail}.`;
     loadLiveProviders();
   } catch (err) {
+    statusEl.className = "status err";
     statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
   }
 }
 
@@ -1479,6 +1541,7 @@ function closeQuoteModal() {
 async function submitQuote(e) {
   e.preventDefault();
   const statusEl = document.getElementById("quoteStatus");
+  const btn = document.getElementById("quoteSubmitBtn");
   const fd = new FormData(e.target);
   const payload = {
     providerId: document.getElementById("quoteProviderId").value,
@@ -1491,11 +1554,16 @@ async function submitQuote(e) {
   };
 
   statusEl.style.display = "block";
+  statusEl.className = "status";
   statusEl.textContent = "Sending quote request...";
+  const lock = lockButton(btn, "Sending…");
   try {
     const res = await fetch(`${API_BASE}/api/quotes`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
       body: JSON.stringify(payload)
     });
     const out = await res.json();
@@ -1503,7 +1571,10 @@ async function submitQuote(e) {
     e.target.reset();
     statusEl.textContent = `Quote request sent! Est. R${out.quote.estimatedAmountZar} (10% platform fee: R${out.quote.commissionZar}).`;
   } catch (err) {
+    statusEl.className = "status err";
     statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
   }
 }
 
@@ -1517,7 +1588,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (params.get("view")) document.getElementById("introCurtain").classList.add("hide");
     go(view, document.querySelector(`[data-tab="${view}"]`));
   }
-  locateUser();
+  /* Batch 4.2: no automatic geolocation. Only the "My GPS" button triggers it. */
   loadLiveProviders();
   loadLiveAds();
 });
