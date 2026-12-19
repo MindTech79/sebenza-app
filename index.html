@@ -1,7 +1,1638 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8"><!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sebenza · Home & Trade · Motion Reel</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060911;
+  --surface:#0c1322;
+  --card:#11192d;
+  --card-2:#17223d;
+  --ink:#f8fafc;
+  --muted:#94a3b8;
+  --gold:#f5c542;
+  --gold-2:#d97706;
+  --cyan:#38bdf8;
+  --amber:#fb923c;
+  --emerald:#10b981;
+  --line:rgba(255,255,255,.09);
+  --glow:0 20px 50px rgba(245,197,66,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-bottom:70px;
+}
+
+/* RUNWAY-INSPIRED CINEMATIC OPENING */
+#introCurtain{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(251,146,60,.22), transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(245,197,66,.24), transparent 50%),
+    radial-gradient(circle at 55% 40%, rgba(56,189,248,.12), transparent 55%),
+    #050811;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  text-align:center;
+  transition:transform .85s cubic-bezier(.77,0,.175,1), opacity .65s ease;
+}
+#introCurtain.hide{
+  transform:translateY(-100%);
+  opacity:0;
+  pointer-events:none;
+}
+.intro-logo-ring{
+  width:120px;
+  height:120px;
+  border-radius:28px;
+  background:#050505;
+  border:2px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 65px rgba(245,197,66,.32), 0 0 28px rgba(251,146,60,.2);
+  animation:introFloat 3.4s ease-in-out infinite;
+  margin-bottom:22px;
+  overflow:hidden;
+  padding:0;
+}
+.intro-logo-ring img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+@keyframes introFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-8px) scale(1.03)}
+}
+.intro-kicker{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+.intro-headline{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,7vw,58px);
+  font-weight:700;
+  line-height:1.05;
+  max-width:760px;
+  letter-spacing:-.02em;
+  margin-bottom:14px;
+}
+.intro-headline span{
+  background:linear-gradient(90deg,#ffffff 0%,var(--gold) 52%,var(--amber) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.intro-sub{
+  max-width:580px;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--muted);
+  margin-bottom:24px;
+}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* HEADER WITH VISIBLE SEBENZA LOGO */
+header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(6,9,17,.84);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-inner{
+  max-width:940px;
+  margin:0 auto;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-wrap{display:flex;align-items:center;gap:11px;cursor:pointer}
+.brand-logo-box{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  background:#050505;
+  border:1.5px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:0;
+  box-shadow:0 0 22px rgba(245,197,66,.28);
+  flex-shrink:0;
+}
+.brand-logo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.brand-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:17px;
+  letter-spacing:-.01em;
+  line-height:1.1;
+}
+.brand-tag{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.4px}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.pill-badge{
+  background:rgba(245,197,66,.14);
+  border:1px solid rgba(245,197,66,.4);
+  color:var(--gold);
+  font-size:10.5px;
+  font-weight:800;
+  padding:5px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* LIVE KINETIC MARQUEE */
+.marquee-strip{
+  background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(251,146,60,.12),rgba(56,189,248,.1));
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:7px 0;
+}
+.marquee-track{
+  display:inline-flex;
+  gap:28px;
+  animation:marqueeMove 24s linear infinite;
+  font-size:11.5px;
+  font-weight:700;
+  color:#e2e8f0;
+}
+.marquee-track span b{color:var(--gold)}
+@keyframes marqueeMove{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+main{max-width:940px;margin:0 auto;padding:18px 16px 0}
+
+.tabs{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  margin-bottom:18px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex-shrink:0;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:#cbd5e1;
+  padding:10px 15px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  transition:all .22s ease;
+  white-space:nowrap;
+}
+.tabs button:hover{border-color:rgba(245,197,66,.45);color:#fff;transform:translateY(-1px)}
+.tabs button.on{
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  color:#060911;
+  border-color:transparent;
+  box-shadow:0 6px 20px rgba(245,197,66,.28);
+}
+
+/* HOME & TRADE MOTION SHOWREEL STAGE */
+.trade-stage{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(245,197,66,.34);
+  background:linear-gradient(135deg,#0f172a 0%,#1d1a11 52%,#0b1324 100%);
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.48);
+}
+.stage-glow{
+  position:absolute;
+  width:300px;height:300px;border-radius:50%;filter:blur(70px);
+  pointer-events:none;animation:orbDrift 8s ease-in-out infinite alternate;
+}
+.stage-glow.one{background:rgba(245,197,66,.2);top:-90px;right:-60px}
+.stage-glow.two{background:rgba(251,146,60,.16);bottom:-110px;left:-60px;animation-delay:-3s}
+@keyframes orbDrift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(-18px,16px) scale(1.1)}
+}
+.stage-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;
+}
+.stage-kicker{
+  font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(26px,4.8vw,38px);
+  font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px;
+}
+h1 em{font-style:normal;color:var(--gold)}
+h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;font-weight:700;color:#fff;margin:22px 0 11px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:14px}
+
+/* MOVING PICTURES / ANIMATED TRADE REEL */
+.motion-reel{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.reel-card{
+  border-radius:16px;
+  padding:13px;
+  border:1px solid rgba(255,255,255,.12);
+  position:relative;
+  overflow:hidden;
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:transform .28s ease,border-color .28s ease;
+}
+.reel-card:hover{transform:translateY(-4px) scale(1.015);border-color:var(--gold)}
+.reel-card.t1{background:linear-gradient(145deg,#192b4d,#0b1324)}
+.reel-card.t2{background:linear-gradient(145deg,#33220a,#140e06)}
+.reel-card.t3{background:linear-gradient(145deg,#2e1810,#140b08)}
+.reel-card.t4{background:linear-gradient(145deg,#0d2a38,#071620)}
+.pan-layer{
+  position:absolute;
+  inset:-35%;
+  background:radial-gradient(circle at 30% 30%, rgba(245,197,66,.18), transparent 45%),
+             radial-gradient(circle at 75% 70%, rgba(56,189,248,.14), transparent 45%);
+  animation:panShift 7s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes panShift{
+  0%{transform:translate(-8%,-6%) scale(1)}
+  100%{transform:translate(8%,6%) scale(1.08)}
+}
+.reel-top,.reel-bot{position:relative;z-index:2}
+.reel-icon{font-size:23px;display:inline-block;animation:iconPulse 2.8s ease-in-out infinite}
+@keyframes iconPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.08)}}
+.reel-title{font-size:12.5px;font-weight:800;color:#fff;margin-top:4px}
+.reel-sub{font-size:10.5px;color:#cbd5e1}
+
+/* KD CONCEPTS SPONSOR BANNER — centered placed ad, rotating logo left */
+.sponsor-banner{
+  background:
+    radial-gradient(circle at 12% 50%,rgba(245,197,66,.14),transparent 42%),
+    linear-gradient(125deg,#111b33 0%,#1d2948 55%,#271e0b 100%);
+  border:1.5px solid rgba(245,197,66,.58);
+  border-radius:20px;
+  width:min(100%,900px);
+  margin:16px auto 24px;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:18px;
+  text-align:left;
+  text-decoration:none;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  box-shadow:0 18px 48px rgba(0,0,0,.36),0 0 30px rgba(245,197,66,.13);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.sponsor-banner::after{
+  content:'';
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 25%,rgba(245,197,66,.13) 50%,transparent 75%);
+  background-size:220% 100%;
+  animation:sponsorShine 5s ease-in-out infinite;
+}
+@keyframes sponsorShine{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+.sponsor-banner:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:0 22px 56px rgba(0,0,0,.42),0 0 38px rgba(245,197,66,.22);
+}
+.sponsor-logo-wrap{
+  position:relative;
+  z-index:3;
+  width:112px;
+  height:112px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:visible;
+  padding:0;
+  flex-shrink:0;
+  perspective:600px;
+}
+.sponsor-logo{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.65))
+         drop-shadow(0 0 13px rgba(245,197,66,.42))
+         drop-shadow(0 0 24px rgba(56,189,248,.2));
+  transform-origin:center center;
+  animation:kdLogoRotate 7s linear infinite;
+  will-change:transform;
+}
+@keyframes kdLogoRotate{
+  0%{transform:rotateY(0deg) rotateZ(0deg) scale(1)}
+  25%{transform:rotateY(90deg) rotateZ(1.5deg) scale(1.04)}
+  50%{transform:rotateY(180deg) rotateZ(0deg) scale(1.06)}
+  75%{transform:rotateY(270deg) rotateZ(-1.5deg) scale(1.04)}
+  100%{transform:rotateY(360deg) rotateZ(0deg) scale(1)}
+}
+.sponsor-body{
+  flex:1;
+  min-width:0;
+  position:relative;
+  z-index:2;
+}
+.sponsor-kicker{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+.sponsor-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(15px,2.2vw,19px);
+  font-weight:700;
+  color:#fff;
+  line-height:1.3;
+}
+.sponsor-sub{
+  font-size:12px;
+  color:#cbd5e1;
+  margin-top:5px;
+  line-height:1.5;
+}
+.sponsor-dots{
+  display:flex;
+  justify-content:flex-start;
+  gap:6px;
+  margin-top:10px;
+}
+.sponsor-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.28)}
+.sponsor-dot.on{width:19px;background:var(--gold)}
+.sponsor-banner #sponsorCta{
+  position:relative;
+  z-index:2;
+  flex-shrink:0;
+  min-width:104px;
+  white-space:nowrap;
+}
+
+/* CATEGORY GRID & CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 10px;text-align:center;font-size:12px;font-weight:700;color:#e2e8f0;
+  cursor:pointer;transition:all .2s ease;
+}
+.cat:hover{border-color:rgba(245,197,66,.5);transform:translateY(-2px);background:var(--card-2)}
+.cat.sel{background:rgba(245,197,66,.16);border-color:var(--gold);color:var(--gold)}
+.cat span{display:block;font-size:21px;margin-bottom:5px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px;margin-bottom:10px;transition:transform .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+.card.g{border-color:rgba(245,197,66,.45);background:linear-gradient(165deg,#172038 0%,#1d190e 100%)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.f{display:flex;gap:12px;align-items:center;flex:1}
+.av{
+  width:46px;height:46px;border-radius:13px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  color:#060911;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13.5px;flex-shrink:0;
+}
+.nm{font-size:14.5px;font-weight:800;color:#fff}
+.mt{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ch{
+  display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,.08);color:#cbd5e1;margin-right:4px;margin-top:5px;
+}
+.ch.v{background:rgba(16,185,129,.18);color:#34d399}
+.ch.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
+.ch.b{background:rgba(56,189,248,.18);color:#7dd3fc}
+.ch.ex{background:rgba(148,163,184,.18);color:#94a3b8}
+.pr{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);font-size:14.5px;white-space:nowrap}
+
+.pf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}
+.pf div{
+  aspect-ratio:1.25;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;border:1px solid rgba(255,255,255,.08);transition:transform .25s ease;
+}
+.pf div:hover{transform:scale(1.04)}
+
+.nt{
+  background:linear-gradient(135deg,#111b33,#0b1120);border:1px solid rgba(245,197,66,.3);
+  color:#e2e8f0;border-radius:16px;padding:16px;font-size:12.5px;line-height:1.6;margin:18px 0;
+}
+.nt b{color:var(--gold)}
+
+.hd{display:none}
+.bt{
+  padding:10px 13px;border:0;border-radius:10px;font-weight:800;font-family:inherit;
+  font-size:12.5px;cursor:pointer;text-decoration:none;text-align:center;
+  display:inline-block;transition:transform .18s ease,filter .18s ease;
+}
+.bt:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.bt.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
+.bt.gh{background:rgba(255,255,255,.09);color:#f8fafc;border:1px solid var(--line)}
+.bt[disabled]{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+
+.map-box{height:250px;border-radius:16px;border:1px solid rgba(245,197,66,.3);margin:12px 0;z-index:1}
+.bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.bar input,.bar select,.fbox input,.fbox select,.fbox textarea,.modal input,.modal textarea{
+  width:100%;padding:11px 12px;border:1px solid rgba(255,255,255,.14);border-radius:11px;
+  font-family:inherit;font-size:13px;background:#0a1020;color:#fff;
+}
+.bar input,.bar select{width:auto;flex:1;min-width:120px}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status{font-size:12.5px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#e0f2fe;display:none}
+.status.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#fecaca}
+.share-box{background:rgba(245,197,66,.1);border:1px dashed rgba(245,197,66,.5);border-radius:12px;padding:11px 13px;font-size:12px;word-break:break-all;color:#fef08a;margin-bottom:12px}
+
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
+
+/* MINTECH FOOTER — warm gold / cyan animated light */
+.sebenza-footer{
+  width:min(100%,940px);
+  margin:28px auto 0;
+  padding:18px 16px 34px;
+  text-align:center;
+}
+.footer-rule{
+  width:min(100%,240px);
+  height:1px;
+  margin:0 auto 18px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,66,.7),rgba(56,189,248,.65),transparent);
+}
+.footer-credit{
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.55px;
+}
+.footer-credit a{text-decoration:none}
+.mindtech-light{
+  display:inline-block;
+  font-weight:900;
+  letter-spacing:.7px;
+  background:linear-gradient(100deg,#f5c542 0%,#fff2b3 28%,#38bdf8 56%,#f5c542 82%,#fff2b3 100%);
+  background-size:220% auto;
+  background-position:0% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 7px rgba(56,189,248,.34));
+  animation:mindtechLightSweep 3.8s linear infinite;
+}
+@keyframes mindtechLightSweep{
+  0%{background-position:0% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
+  50%{filter:drop-shadow(0 0 12px rgba(56,189,248,.72))}
+  100%{background-position:220% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
+}
+.footer-dot{color:var(--gold);padding:0 5px}
+
+@media(max-width:680px){
+  .stage-grid{grid-template-columns:1fr}
+  .grid,.two{grid-template-columns:1fr 1fr}
+  .sponsor-banner{
+    flex-direction:column;
+    text-align:center;
+    padding:16px 14px;
+    gap:10px;
+    margin:14px auto 22px;
+  }
+  .sponsor-logo-wrap{width:96px;height:96px}
+  .sponsor-body{width:100%}
+  .sponsor-dots{justify-content:center}
+  .sponsor-banner #sponsorCta{width:100%;max-width:220px}
+  .sebenza-footer{padding-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sponsor-banner::after,.sponsor-logo,.mindtech-light{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- RUNWAY-INSPIRED CINEMATIC OPENING -->
+<div id="introCurtain">
+  <div class="intro-logo-ring">
+    <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
+  </div>
+  <div class="intro-kicker">SEBENZA · HOME &amp; TRADE SHOWREEL</div>
+  <div class="intro-headline">Built for the Hustle. <span>Trusted Everywhere.</span></div>
+  <p class="intro-sub">Fast-response plumbers, electricians, builders, mobile mechanics, solar crews, and home pros—pinned live on the map with instant quotes and a flat 10% platform commission.</p>
+  <div class="intro-actions">
+    <button class="bt g" style="padding:12px 22px;font-size:13.5px" onclick="dismissIntro()">Launch Home &amp; Trade</button>
+    <button class="bt gh" style="padding:12px 18px;font-size:13.5px" onclick="dismissIntro('register')">Register Trade Skill</button>
+  </div>
+</div>
+
+<!-- STICKY TOP BAR WITH VISIBLE SEBENZA LOGO -->
+<header>
+  <div class="hdr-inner">
+    <div class="brand-wrap" onclick="go('trade',document.querySelector('[data-tab=trade]'))">
+      <div class="brand-logo-box">
+        <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
+      </div>
+      <div>
+        <div class="brand-name">Sebenza</div>
+        <div class="brand-tag">HOME &amp; TRADE · 10% COMMISSION</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill-badge" id="locBadge">JHB</span>
+      <button class="bt gh" style="padding:6px 10px;font-size:11px" onclick="openIntro()">Intro</button>
+    </div>
+  </div>
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span><b>PLUMBERS &amp; GEYSERS</b> · Fast call-outs across Gauteng</span>
+      <span><b>MOBILE MECHANICS</b> · Roadside &amp; driveway diagnostics</span>
+      <span><b>SOLAR &amp; ELECTRICAL</b> · Inverter installs, COC &amp; fault-finding</span>
+      <span><b>CONSTRUCTION &amp; RENOVATIONS</b> · Brickwork, tiling, roofing &amp; paint</span>
+      <span><b>PLUMBERS &amp; GEYSERS</b> · Fast call-outs across Gauteng</span>
+      <span><b>MOBILE MECHANICS</b> · Roadside &amp; driveway diagnostics</span>
+      <span><b>SOLAR &amp; ELECTRICAL</b> · Inverter installs, COC &amp; fault-finding</span>
+      <span><b>CONSTRUCTION &amp; RENOVATIONS</b> · Brickwork, tiling, roofing &amp; paint</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="on" data-tab="trade" onclick="go('trade',this)">Home &amp; Trade</button>
+    <button data-tab="home" onclick="go('home',this)">Home</button>
+    <button data-tab="creative" onclick="go('creative',this)">Creative</button>
+    <button data-tab="events" onclick="go('events',this)">Events</button>
+    <button data-tab="pro" onclick="go('pro',this)">Professional</button>
+    <button data-tab="advert" onclick="go('advert',this)">Advert</button>
+    <button data-tab="register" onclick="go('register',this)">Register</button>
+  </div>
+
+  <!-- KD CONCEPTS SPONSOR SLOT — placed mid-page by placeSponsorBanner() -->
+  <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
+    <div class="sponsor-logo-wrap">
+      <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
+    </div>
+    <div class="sponsor-body">
+      <div class="sponsor-kicker" id="sponsorKicker">SPONSORED PARTNER · KD CONCEPTS</div>
+      <div class="sponsor-title" id="sponsorTitle">KD Concepts — Tech-Research &amp; Market Intelligence Consultancy</div>
+      <div class="sponsor-sub" id="sponsorTagline">Research · Market Intelligence · Strategic Advisory</div>
+      <div class="sponsor-dots" id="sponsorDots"></div>
+    </div>
+    <span class="bt g" id="sponsorCta">WhatsApp</span>
+  </a>
+
+  <!-- HOME & TRADE -->
+  <div id="trade">
+    <section class="trade-stage">
+      <div class="stage-glow one"></div>
+      <div class="stage-glow two"></div>
+      <div class="stage-grid">
+        <div>
+          <div class="stage-kicker">LIVE TRADE MOTION · 18 SPECIALTIES</div>
+          <h1>Home &amp; Trade <em>in Full Motion.</em></h1>
+          <p class="sub">Plumbers, electricians, builders, mobile mechanics, solar, security — everything fixed fast with verified local pros and instant quote requests.</p>
+          <div class="row" style="justify-content:flex-start">
+            <button class="bt g" onclick="go('register',document.querySelector('[data-tab=register]'))">List Your Trade</button>
+            <button class="bt gh" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Quick Trade Quote</button>
+          </div>
+        </div>
+        <div class="motion-reel">
+          <div class="reel-card t1" onclick="selectTradeReel('Plumbers',this)">
+            <div class="pan-layer"></div>
+            <div class="reel-top"><span class="reel-icon">🔧</span></div>
+            <div class="reel-bot"><div class="reel-title">Plumbing &amp; Geysers</div><div class="reel-sub">Leaks · Burst pipes · Valves</div></div>
+          </div>
+          <div class="reel-card t2" onclick="selectTradeReel('Electricians',this)">
+            <div class="pan-layer"></div>
+            <div class="reel-top"><span class="reel-icon">⚡</span></div>
+            <div class="reel-bot"><div class="reel-title">Power &amp; Faults</div><div class="reel-sub">DB boards · Plugs · Tripping</div></div>
+          </div>
+          <div class="reel-card t3" onclick="selectTradeReel('Mobile services',this)">
+            <div class="pan-layer"></div>
+            <div class="reel-top"><span class="reel-icon">🚚</span></div>
+            <div class="reel-bot"><div class="reel-title">Mobile Mechanics</div><div class="reel-sub">Brakes · Service · On-site</div></div>
+          </div>
+          <div class="reel-card t4" onclick="selectTradeReel('Solar',this)">
+            <div class="pan-layer"></div>
+            <div class="reel-top"><span class="reel-icon">☀️</span></div>
+            <div class="reel-bot"><div class="reel-title">Solar &amp; Backup</div><div class="reel-sub">Inverters · Panels · Lithium</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>All trade services</h2>
+    <div class="grid" id="tradeCatGrid">
+      <div class="cat" onclick="filterTabSkill('trade','Plumbers',this)"><span>🔧</span>Plumbers</div>
+      <div class="cat" onclick="filterTabSkill('trade','Electricians',this)"><span>⚡</span>Electricians</div>
+      <div class="cat" onclick="filterTabSkill('trade','Construction',this)"><span>🧱</span>Construction</div>
+      <div class="cat" onclick="filterTabSkill('trade','Mobile services',this)"><span>🚚</span>Mobile services</div>
+      <div class="cat" onclick="filterTabSkill('trade','Appliance repair',this)"><span>❄️</span>Appliance repair</div>
+      <div class="cat" onclick="filterTabSkill('trade','Garden & cleaning',this)"><span>🌿</span>Garden &amp; cleaning</div>
+      <div class="cat" onclick="filterTabSkill('trade','Security',this)"><span>🔒</span>Security</div>
+      <div class="cat" onclick="filterTabSkill('trade','Solar',this)"><span>☀️</span>Solar</div>
+      <div class="cat" onclick="filterTabSkill('trade','Water tanks',this)"><span>🚰</span>Water tanks</div>
+      <div class="cat" onclick="filterTabSkill('trade','Painting',this)"><span>🎨</span>Painting</div>
+      <div class="cat" onclick="filterTabSkill('trade','Roofing',this)"><span>🏠</span>Roofing</div>
+      <div class="cat" onclick="filterTabSkill('trade','Locksmiths',this)"><span>🔑</span>Locksmiths</div>
+      <div class="cat" onclick="filterTabSkill('trade','Pest control',this)"><span>🐜</span>Pest control</div>
+      <div class="cat" onclick="filterTabSkill('trade','Movers',this)"><span>🚛</span>Movers</div>
+      <div class="cat" onclick="filterTabSkill('trade','Window & glass',this)"><span>🪟</span>Window &amp; glass</div>
+      <div class="cat" onclick="filterTabSkill('trade','Carpet cleaning',this)"><span>🧹</span>Carpet cleaning</div>
+      <div class="cat" onclick="filterTabSkill('trade','Garage doors',this)"><span>🚪</span>Garage doors</div>
+      <div class="cat" onclick="filterTabSkill('trade','Carpentry',this)"><span>🔨</span>Carpentry</div>
+    </div>
+
+    <div id="tradeLiveList"></div>
+
+    <h2>Top rated in Johannesburg <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · 12 jobs · From R350 call-out</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">ME</div><div style="flex:1"><div class="nm">Mokoena Electrical</div><div class="mt">Ivory Park · 31 jobs · From R400</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.7</span></div></div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000007">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_me','Mokoena Electrical',400)">Get quote</button></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">SM</div><div style="flex:1"><div class="nm">Solar Mates</div><div class="mt">Sandton · 47 installs · From R8,500</div><div><span class="ch ex">Example</span><span class="ch b">Insured</span></div></div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000008">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sm','Solar Mates',8500)">Get quote</button></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">SB</div><div style="flex:1"><div class="nm">Secure Build</div><div class="mt">Randburg · 89 jobs · From R2,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000009">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sb','Secure Build',2800)">Get quote</button></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">PW</div><div style="flex:1"><div class="nm">Pure Water Tanks</div><div class="mt">Kempton Park · 55 jobs · From R1,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.6</span></div></div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000010">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_pw','Pure Water Tanks',1800)">Get quote</button></div>
+    </div>
+    <div class="nt"><b>Sebenza Standard.</b> 10% flat commission. Every provider ID-verified before they can quote.</div>
+  </div>
+
+  <!-- HOME HUB WITH LIVE MAP -->
+  <div id="home" class="hd">
+    <h1>Every Skill. Every Street. <em>Live on the Map.</em></h1>
+    <p class="sub">Discover verified local talent across Home &amp; Trade, Creative, Events, and Professional services.</p>
+    <div class="grid">
+      <div class="cat" onclick="go('trade',document.querySelector('[data-tab=trade]'))"><span>🔧</span>Home &amp; Trade</div>
+      <div class="cat" onclick="go('creative',document.querySelector('[data-tab=creative]'))"><span>🎨</span>Creative</div>
+      <div class="cat" onclick="go('events',document.querySelector('[data-tab=events]'))"><span>🍲</span>Events</div>
+      <div class="cat" onclick="go('pro',document.querySelector('[data-tab=pro]'))"><span>⚖️</span>Professional</div>
+      <div class="cat" onclick="go('advert',document.querySelector('[data-tab=advert]'))"><span>📣</span>Advert</div>
+      <div class="cat" onclick="go('register',document.querySelector('[data-tab=register]'))"><span>📍</span>Register</div>
+    </div>
+
+    <h2>Live Geolocation Map</h2>
+    <div class="bar">
+      <input id="homeSearch" placeholder="Search skill, suburb, or name..." oninput="renderDynamicProviders()">
+      <select id="homeRadius" onchange="loadLiveProviders()">
+        <option value="">Any distance</option>
+        <option value="15">Within 15 km</option>
+        <option value="30">Within 30 km</option>
+        <option value="60">Within 60 km</option>
+      </select>
+      <button class="bt gh" onclick="locateUser()">My GPS</button>
+    </div>
+    <div id="homeMap" class="map-box"></div>
+    <div id="liveProviderFeed"></div>
+
+    <h2>Featured this week <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g">
+      <div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · Tattoo artist · 84 tattoos</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div><div class="pr">R800</div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button></div>
+    </div>
+    <div class="card">
+      <div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · Cake designer · 140 cakes</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div><div class="pr">R450</div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button></div>
+    </div>
+    <div class="card">
+      <div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · Plumber · 12 jobs</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div><div class="pr">R350</div></div>
+      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
+    </div>
+  </div>
+
+  <!-- CREATIVE -->
+  <div id="creative" class="hd">
+    <h1>Creative</h1>
+    <p class="sub">Tattoo artists, cake designers, illustrators, photographers — every creative hustle.</p>
+    <h2>All services</h2>
+    <div class="grid">
+      <div class="cat" onclick="filterTabSkill('creative','Tattoo artists',this)"><span>🎨</span>Tattoo artists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Cake designers',this)"><span>🎂</span>Cake designers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Drawing artists',this)"><span>✏️</span>Drawing artists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Photographers',this)"><span>📸</span>Photographers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Nail artists',this)"><span>💅</span>Nail artists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Fashion designers',this)"><span>👗</span>Fashion designers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Muralists',this)"><span>🖌️</span>Muralists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Jewellery makers',this)"><span>💍</span>Jewellery makers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Makeup artists',this)"><span>🎭</span>Makeup artists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Embroidery',this)"><span>🪡</span>Embroidery</div>
+      <div class="cat" onclick="filterTabSkill('creative','Graphic design',this)"><span>🖼️</span>Graphic design</div>
+      <div class="cat" onclick="filterTabSkill('creative','Videographers',this)"><span>🎬</span>Videographers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Hair stylists',this)"><span>💇</span>Hair stylists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Barbers',this)"><span>💈</span>Barbers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Interior decor',this)"><span>🛋️</span>Interior decor</div>
+      <div class="cat" onclick="filterTabSkill('creative','Florists',this)"><span>🪴</span>Florists</div>
+      <div class="cat" onclick="filterTabSkill('creative','Candle makers',this)"><span>🕯️</span>Candle makers</div>
+      <div class="cat" onclick="filterTabSkill('creative','Tailors',this)"><span>🧵</span>Tailors</div>
+    </div>
+    <div id="creativeLiveList"></div>
+    <h2>Featured creatives <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · 84 tattoos · From R800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
+      <div class="pf"><div style="background:#2b2b2b">🖤</div><div style="background:#5c3b0b">🐉</div><div style="background:#0b5c3b">🌹</div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · 140 cakes · From R450</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div></div>
+      <div class="pf"><div style="background:#4a2334">🎂</div><div style="background:#4a3918">🧁</div><div style="background:#2d1b47">🍰</div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div id="events" class="hd">
+    <h1>Events</h1>
+    <p class="sub">Weddings, birthdays, corporate functions. Everything for the day.</p>
+    <h2>All services</h2>
+    <div class="grid">
+      <div class="cat" onclick="filterTabSkill('events','Catering',this)"><span>🍲</span>Catering</div>
+      <div class="cat" onclick="filterTabSkill('events','Decor & styling',this)"><span>🎈</span>Decor &amp; styling</div>
+      <div class="cat" onclick="filterTabSkill('events','DJs',this)"><span>🎧</span>DJs</div>
+      <div class="cat" onclick="filterTabSkill('events','Event planners',this)"><span>🎪</span>Event planners</div>
+      <div class="cat" onclick="filterTabSkill('events','MCs',this)"><span>🎤</span>MCs</div>
+      <div class="cat" onclick="filterTabSkill('events','Tents & hire',this)"><span>⛺</span>Tents &amp; hire</div>
+      <div class="cat" onclick="filterTabSkill('events','Photographers',this)"><span>📸</span>Photographers</div>
+      <div class="cat" onclick="filterTabSkill('events','Videographers',this)"><span>🎬</span>Videographers</div>
+      <div class="cat" onclick="filterTabSkill('events','Live bands',this)"><span>🎺</span>Live bands</div>
+      <div class="cat" onclick="filterTabSkill('events','Sound & lighting',this)"><span>🔊</span>Sound &amp; lighting</div>
+      <div class="cat" onclick="filterTabSkill('events','Bartenders',this)"><span>🍸</span>Bartenders</div>
+      <div class="cat" onclick="filterTabSkill('events','Waiters',this)"><span>🍽️</span>Waiters</div>
+      <div class="cat" onclick="filterTabSkill('events','Venue hire',this)"><span>🏛️</span>Venue hire</div>
+      <div class="cat" onclick="filterTabSkill('events','Wedding cakes',this)"><span>🎂</span>Wedding cakes</div>
+      <div class="cat" onclick="filterTabSkill('events','Florists',this)"><span>💐</span>Florists</div>
+      <div class="cat" onclick="filterTabSkill('events','Wedding planners',this)"><span>💒</span>Wedding planners</div>
+      <div class="cat" onclick="filterTabSkill('events','Luxury car hire',this)"><span>🚗</span>Luxury car hire</div>
+      <div class="cat" onclick="filterTabSkill('events','Gift favours',this)"><span>🎁</span>Gift favours</div>
+    </div>
+    <div id="eventsLiveList"></div>
+    <h2>Featured event providers <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">ZK</div><div style="flex:1"><div class="nm">Zanele Catering</div><div class="mt">Kempton Park · 200 events · From R120/head</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_zanele','Zanele Catering',120)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000005">WhatsApp</a></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">DM</div><div style="flex:1"><div class="nm">DJ Mzansi</div><div class="mt">Sandton · 340 gigs · From R3,500</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_dj','DJ Mzansi',3500)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000014">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL -->
+  <div id="pro" class="hd">
+    <h1>Professional</h1>
+    <p class="sub">Law, finance, marketing, accounting — every professional service.</p>
+    <h2>All services</h2>
+    <div class="grid">
+      <div class="cat" onclick="filterTabSkill('pro','Law firms',this)"><span>⚖️</span>Law firms</div>
+      <div class="cat" onclick="filterTabSkill('pro','Financial advisors',this)"><span>💰</span>Financial advisors</div>
+      <div class="cat" onclick="filterTabSkill('pro','Marketing agencies',this)"><span>📈</span>Marketing agencies</div>
+      <div class="cat" onclick="filterTabSkill('pro','Accounting',this)"><span>🧾</span>Accounting</div>
+      <div class="cat" onclick="filterTabSkill('pro','Healthcare',this)"><span>🩺</span>Healthcare</div>
+      <div class="cat" onclick="filterTabSkill('pro','Property agents',this)"><span>🏠</span>Property agents</div>
+      <div class="cat" onclick="filterTabSkill('pro','Insurance brokers',this)"><span>🛡️</span>Insurance brokers</div>
+      <div class="cat" onclick="filterTabSkill('pro','HR consultants',this)"><span>👥</span>HR consultants</div>
+      <div class="cat" onclick="filterTabSkill('pro','IT support',this)"><span>💻</span>IT support</div>
+      <div class="cat" onclick="filterTabSkill('pro','Business consulting',this)"><span>📊</span>Business consulting</div>
+      <div class="cat" onclick="filterTabSkill('pro','Notaries',this)"><span>📝</span>Notaries</div>
+      <div class="cat" onclick="filterTabSkill('pro','Tax practitioners',this)"><span>🧮</span>Tax practitioners</div>
+      <div class="cat" onclick="filterTabSkill('pro','PR agencies',this)"><span>📢</span>PR agencies</div>
+      <div class="cat" onclick="filterTabSkill('pro','Brand strategy',this)"><span>🎯</span>Brand strategy</div>
+      <div class="cat" onclick="filterTabSkill('pro','Auditors',this)"><span>🔍</span>Auditors</div>
+      <div class="cat" onclick="filterTabSkill('pro','Bookkeepers',this)"><span>📚</span>Bookkeepers</div>
+      <div class="cat" onclick="filterTabSkill('pro','Company secretaries',this)"><span>💼</span>Company secretaries</div>
+      <div class="cat" onclick="filterTabSkill('pro','Compliance officers',this)"><span>🏛️</span>Compliance officers</div>
+    </div>
+    <div id="proLiveList"></div>
+    <h2>Featured firms <span class="ch ex" style="margin-top:0">Example</span></h2>
+    <div class="card g"><div class="f"><div class="av">MD</div><div style="flex:1"><div class="nm">Mokoena &amp; Dlamini Attorneys</div><div class="mt">Sandton · Commercial &amp; family law</div><div><span class="ch ex">Example</span><span class="ch b">Fidelity Fund</span></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_md','Mokoena & Dlamini Attorneys',850)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000006">WhatsApp</a></div>
+    </div>
+    <div class="card"><div class="f"><div class="av">KD</div><div style="flex:1"><div class="nm">KD Accounting</div><div class="mt">Randburg · Tax &amp; books · From R450/mo</div><div><span class="ch ex">Example</span><span class="ch b">SAIPA</span></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_kd','KD Accounting',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000018">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <!-- ADVERT PAGE -->
+  <div id="advert" class="hd">
+    <h1>Advert Space</h1>
+    <p class="sub">Promote your business, supplier shop, or hustle across Sebenza. Approved adverts can appear in the featured sponsor slot within Sebenza.</p>
+
+    <form class="fbox" id="adForm" onsubmit="submitAd(event)">
+      <div class="two">
+        <input name="advertiserName" placeholder="Business / Hustler name *" required>
+        <input name="title" placeholder="Ad headline (e.g. 15% Off Plumbing Parts) *" required>
+      </div>
+      <input name="offerText" placeholder="Offer or service description *" required>
+      <div class="two">
+        <input name="logoUrl" placeholder="Logo image URL (optional)">
+        <input name="ctaUrl" placeholder="Website or Facebook link (optional)">
+      </div>
+      <div class="two">
+        <input name="whatsapp" placeholder="WhatsApp number (e.g. 2782...)">
+        <input name="suburb" value="Johannesburg" placeholder="Target area / suburb">
+      </div>
+      <div class="two">
+        <input name="targetCategories" placeholder="Target categories (e.g. Plumbers, Painting)">
+        <input name="radiusKm" type="number" min="1" value="25" placeholder="Radius (km)">
+      </div>
+      <div class="mt">Tap map to pin your ad target area:</div>
+      <div id="adMap" class="map-box"></div>
+      <div class="two">
+        <input id="adLat" name="lat" type="number" step="any" value="-26.2041">
+        <input id="adLng" name="lng" type="number" step="any" value="28.0473">
+      </div>
+      <button type="submit" class="bt g" id="adSubmitBtn">Submit Advert</button>
+      <div class="status" id="adStatus"></div>
+    </form>
+
+    <h2>Active Rotating Adverts</h2>
+    <div id="activeAdsList"></div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="register" class="hd">
+    <h1>Register Your Skill</h1>
+    <p class="sub">Join Sebenza as a business or hustler. Share the link below on Facebook or WhatsApp so providers can pin their area and register:</p>
+    <div class="share-box">
+      Share link: <span id="shareLinkText"></span>
+      <button type="button" class="bt gh" style="padding:4px 8px;font-size:11px;margin-left:6px" onclick="copyShareLink()">Copy</button>
+    </div>
+
+    <form class="fbox" id="regForm" onsubmit="submitRegistration(event)">
+      <div class="two">
+        <input name="fullName" placeholder="Your full name *" required>
+        <input name="businessName" placeholder="Business / Hustle name">
+      </div>
+      <div class="two">
+        <input name="phone" placeholder="Phone number *" required>
+        <input name="whatsapp" placeholder="WhatsApp number">
+      </div>
+      <div class="two">
+        <input name="suburb" placeholder="Suburb / Area *" required>
+        <input name="city" value="Johannesburg" placeholder="City">
+      </div>
+      <div class="two">
+        <select name="group" required>
+          <option value="Home & Trade" selected>Home &amp; Trade</option>
+          <option value="Creative">Creative</option>
+          <option value="Events">Events</option>
+          <option value="Professional">Professional</option>
+        </select>
+        <input name="categories" placeholder="Skill (e.g. Plumbers, Mechanic) *" required>
+      </div>
+      <div class="two">
+        <input name="startingPriceZar" type="number" min="0" step="10" placeholder="Starting rate (ZAR)">
+        <input name="socialUrl" placeholder="Facebook / Instagram page link">
+      </div>
+      <textarea name="bio" rows="2" placeholder="Describe your skills, tools, or call-out area..."></textarea>
+
+      <div class="mt">Tap the map below to pin your area (or drag the marker):</div>
+      <div id="regMap" class="map-box"></div>
+      <div class="two">
+        <input id="regLat" name="lat" type="number" step="any" value="-26.2041" required>
+        <input id="regLng" name="lng" type="number" step="any" value="28.0473" required>
+      </div>
+      <div class="row">
+        <button type="button" class="bt gh" style="flex:1" onclick="pinCurrentLocation()">Use My GPS Pin</button>
+        <button type="submit" class="bt g" style="flex:1" id="regSubmitBtn">Submit Registration</button>
+      </div>
+      <div class="status" id="regStatus"></div>
+    </form>
+  </div>
+</main>
+
+<footer class="sebenza-footer">
+  <div class="footer-rule"></div>
+  <p class="footer-credit">© 2026 · Powered by
+    <a href="https://mindtech.africa" target="_blank" rel="noopener">
+      <span class="mindtech-light">MindTech</span>
+    </a>
+  </p>
+</footer>
+
+<!-- GET A QUOTE MODAL -->
+<div class="modal-bg" id="quoteModal">
+  <form class="modal" onsubmit="submitQuote(event)">
+    <div class="row">
+      <strong id="quoteModalTitle" style="color:#fff;font-size:15px">Get a Quote</strong>
+      <button type="button" class="bt gh" style="padding:5px 10px;font-size:11.5px" onclick="closeQuoteModal()">Close</button>
+    </div>
+    <input type="hidden" id="quoteProviderId">
+    <input name="customerName" placeholder="Your name *" required>
+    <input name="customerPhone" placeholder="Your phone / WhatsApp *" required>
+    <input id="quoteAmountInput" name="estimatedAmountZar" type="number" min="0" step="10" placeholder="Estimated budget / call-out (ZAR)">
+    <textarea name="jobDescription" rows="3" placeholder="Describe the job you need quoted..."></textarea>
+    <div class="mt">10% flat platform commission applies on confirmed bookings.</div>
+    <button type="submit" class="bt g" id="quoteSubmitBtn">Request Quote</button>
+    <div class="status" id="quoteStatus"></div>
+  </form>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const API_BASE = "https://sebenza-backend-ahex.onrender.com";
+const SEBENZA_LOGO = "https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png";
+const KD_LOGO = "https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png";
+const KD_WHATSAPP = "27603004859";
+
+let userCoords = { lat: -26.2041, lng: 28.0473 };
+let homeMap, homeMarkers, homePin, regMap, regMarker, adMap, adMarker;
+let liveProviders = [];
+let selectedSubSkill = { trade: "", creative: "", events: "", pro: "" };
+
+/* --- DOM helper (Batch 2) --- */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "dataset") Object.assign(node.dataset, v);
+    else if (k.startsWith("on") && typeof v === "function") {
+      node.addEventListener(k.slice(2).toLowerCase(), v);
+    } else node.setAttribute(k, v);
+  }
+  for (const child of children) {
+    if (child == null) continue;
+    node.appendChild(
+      typeof child === "string" || typeof child === "number"
+        ? document.createTextNode(String(child))
+        : child
+    );
+  }
+  return node;
+}
+
+/* --- Idempotency key helper (Batch 4.5) --- */
+function newIdempotencyKey() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return "k-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+function dismissIntro(targetTab) {
+  document.getElementById("introCurtain").classList.add("hide");
+  if (targetTab) {
+    go(targetTab, document.querySelector(`[data-tab="${targetTab}"]`));
+  }
+  setTimeout(() => {
+    if (homeMap) homeMap.invalidateSize();
+    if (regMap) regMap.invalidateSize();
+    if (adMap) adMap.invalidateSize();
+  }, 350);
+}
+function openIntro() {
+  document.getElementById("introCurtain").classList.remove("hide");
+}
+
+let rotatingAds = [
+  {
+    advertiserName: "KD Concepts",
+    title: "KD Concepts — Tech-Research & Market Intelligence Consultancy",
+    offerText: "Research · Market Intelligence · Strategic Advisory",
+    logoUrl: KD_LOGO,
+    ctaUrl: `https://wa.me/${KD_WHATSAPP}`,
+    whatsapp: KD_WHATSAPP,
+    ctaText: "WhatsApp",
+    suburb: "National"
+  }
+];
+let adIndex = 0;
+
+function renderSponsorSlot() {
+  if (!rotatingAds.length) return;
+  const ad = rotatingAds[adIndex % rotatingAds.length];
+  const banner = document.getElementById("sponsorBanner");
+  const logoEl = document.getElementById("sponsorLogo");
+
+  document.getElementById("sponsorKicker").textContent = `SPONSORED · ${ad.advertiserName.toUpperCase()} (${ad.suburb || "LOCAL"})`;
+  document.getElementById("sponsorTitle").textContent = ad.title;
+  document.getElementById("sponsorTagline").textContent = ad.offerText;
+  document.getElementById("sponsorCta").textContent = ad.ctaText || "WhatsApp";
+
+  logoEl.src = ad.logoUrl || KD_LOGO;
+  logoEl.onerror = () => { logoEl.src = SEBENZA_LOGO; };
+
+  const wa = (ad.whatsapp || "").replace(/\D/g, "");
+  const fallbackWa = `https://wa.me/${KD_WHATSAPP}`;
+  banner.href = (wa ? `https://wa.me/${wa}` : (ad.ctaUrl || fallbackWa));
+  banner.target = "_blank";
+
+  document.getElementById("sponsorDots").innerHTML = rotatingAds.map((_, i) =>
+    `<span class="sponsor-dot ${i === (adIndex % rotatingAds.length) ? "on" : ""}"></span>`
+  ).join("");
+}
+
+setInterval(() => {
+  if (rotatingAds.length > 1) {
+    adIndex = (adIndex + 1) % rotatingAds.length;
+    renderSponsorSlot();
+  }
+}, 5500);
+
+function placeSponsorBanner(activeId) {
+  const target = document.getElementById(activeId);
+  const banner = document.getElementById("sponsorBanner");
+  if (!target || !banner) return;
+
+  const anchors = {
+    trade:    document.getElementById("tradeLiveList"),
+    home:     document.getElementById("liveProviderFeed"),
+    creative: document.getElementById("creativeLiveList"),
+    events:   document.getElementById("eventsLiveList"),
+    pro:      document.getElementById("proLiveList"),
+    advert:   document.getElementById("adForm"),
+    register: document.getElementById("regForm")
+  };
+
+  const anchor = anchors[activeId];
+  if (anchor && anchor.parentNode) {
+    anchor.parentNode.insertBefore(banner, anchor.nextSibling);
+  } else {
+    target.appendChild(banner);
+  }
+}
+
+function go(id, btn) {
+  document.querySelectorAll("main > div").forEach(d => {
+    if (!d.classList.contains("tabs")) d.classList.add("hd");
+  });
+  document.getElementById(id).classList.remove("hd");
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  placeSponsorBanner(id);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => {
+    if (homeMap) homeMap.invalidateSize();
+    if (regMap) regMap.invalidateSize();
+    if (adMap) adMap.invalidateSize();
+  }, 120);
+}
+
+function initMaps() {
+  homeMap = L.map("homeMap").setView([userCoords.lat, userCoords.lng], 11);
+  homeMap.getContainer().style.cursor = "crosshair";
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(homeMap);
+  homeMarkers = L.layerGroup().addTo(homeMap);
+  homePin = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(homeMap);
+  homePin.on("dragend", () => {
+    const p = homePin.getLatLng();
+    userCoords = { lat: p.lat, lng: p.lng };
+    document.getElementById("locBadge").textContent = "PIN";
+    loadLiveProviders();
+  });
+  homeMap.on("click", e => {
+    userCoords = { lat: e.latlng.lat, lng: e.latlng.lng };
+    homePin.setLatLng([userCoords.lat, userCoords.lng]);
+    document.getElementById("locBadge").textContent = "PIN";
+    loadLiveProviders();
+  });
+
+  regMap = L.map("regMap").setView([userCoords.lat, userCoords.lng], 12);
+  regMap.getContainer().style.cursor = "crosshair";
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(regMap);
+  regMarker = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(regMap);
+  regMap.on("click", e => setPin("reg", e.latlng.lat, e.latlng.lng));
+  regMarker.on("dragend", () => { const p = regMarker.getLatLng(); setPin("reg", p.lat, p.lng); });
+
+  adMap = L.map("adMap").setView([userCoords.lat, userCoords.lng], 12);
+  adMap.getContainer().style.cursor = "crosshair";
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(adMap);
+  adMarker = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(adMap);
+  adMap.on("click", e => setPin("ad", e.latlng.lat, e.latlng.lng));
+  adMarker.on("dragend", () => { const p = adMarker.getLatLng(); setPin("ad", p.lat, p.lng); });
+}
+
+function setPin(which, lat, lng) {
+  const rLat = Number(lat.toFixed(6));
+  const rLng = Number(lng.toFixed(6));
+  if (which === "reg") {
+    regMarker.setLatLng([rLat, rLng]);
+    regMap.setView([rLat, rLng]);
+    document.getElementById("regLat").value = rLat;
+    document.getElementById("regLng").value = rLng;
+  } else {
+    adMarker.setLatLng([rLat, rLng]);
+    adMap.setView([rLat, rLng]);
+    document.getElementById("adLat").value = rLat;
+    document.getElementById("adLng").value = rLng;
+  }
+}
+
+function locateUser() {
+  if (!navigator.geolocation) {
+    document.getElementById("locBadge").textContent = "NO GPS";
+    alert("Geolocation is not supported by this browser.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      document.getElementById("locBadge").textContent = "GPS ON";
+      if (homeMap) homeMap.setView([userCoords.lat, userCoords.lng], 12);
+      if (homePin) homePin.setLatLng([userCoords.lat, userCoords.lng]);
+      setPin("reg", userCoords.lat, userCoords.lng);
+      setPin("ad", userCoords.lat, userCoords.lng);
+      loadLiveProviders();
+    },
+    (err) => {
+      document.getElementById("locBadge").textContent = "JHB";
+      console.warn("Geolocation error:", err.code, err.message);
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+function pinCurrentLocation() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    pos => setPin("reg", pos.coords.latitude, pos.coords.longitude),
+    (err) => console.warn("Geolocation error:", err.code, err.message),
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+function updateShareLink() {
+  const url = new URL(window.location.href);
+  url.searchParams.set("view", "register");
+  document.getElementById("shareLinkText").textContent = url.toString();
+}
+
+function copyShareLink() {
+  navigator.clipboard?.writeText(document.getElementById("shareLinkText").textContent);
+}
+
+/* --- Provider card: DOM construction, no innerHTML (Batch 2) --- */
+function providerCardElement(p) {
+  const name = p.businessName || p.fullName || "Provider";
+  const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const distText = p.distanceKm != null ? `${p.distanceKm} km · ` : "";
+  const wa = (p.whatsapp || p.phone || "").replace(/\D/g, "");
+  const price = Number(p.startingPriceZar || 0);
+
+  const card = el("div", { class: `card ${p.isBoosted ? "g" : ""}` });
+  const row = el("div", { class: "f" });
+
+  row.appendChild(el("div", { class: "av" }, initials));
+
+  const info = el("div", { style: "flex:1" });
+  info.appendChild(el("div", { class: "nm" }, name));
+  info.appendChild(
+    el("div", { class: "mt" }, `${p.suburb || "Gauteng"} · ${distText}${(p.categories || []).join(", ")}`)
+  );
+
+  const chips = el("div", {});
+  chips.appendChild(el("span", { class: `ch ${p.verified ? "v" : ""}` }, p.verified ? "✓ Verified" : "Pending ID"));
+  chips.appendChild(el("span", { class: "ch g" }, `★ ${p.rating || "5.0"}`));
+  info.appendChild(chips);
+  row.appendChild(info);
+
+  row.appendChild(el("div", { class: "pr" }, price > 0 ? `R${price}` : "Quote"));
+  card.appendChild(row);
+
+  const actions = el("div", { class: "row", style: "margin-top:12px" });
+  if (wa) {
+    actions.appendChild(
+      el("a", { class: "bt g", style: "flex:1", target: "_blank", href: `https://wa.me/${wa}` }, "WhatsApp")
+    );
+  }
+  actions.appendChild(
+    el("button", {
+      class: "bt gh",
+      style: "flex:1",
+      type: "button",
+      dataset: { providerId: p.id || "", providerName: name, price: String(price) },
+      onclick: (ev) => {
+        const d = ev.currentTarget.dataset;
+        openQuoteModal(d.providerId, d.providerName, Number(d.price));
+      },
+    }, "Get quote")
+  );
+  card.appendChild(actions);
+
+  return card;
+}
+
+function selectTradeReel(skillName, reelEl) {
+  const grid = document.getElementById("tradeCatGrid");
+  const matchingTile = Array.from(grid.querySelectorAll(".cat")).find(el =>
+    el.textContent.toLowerCase().includes(skillName.toLowerCase())
+  );
+  filterTabSkill("trade", skillName, matchingTile || reelEl);
+  document.getElementById("tradeLiveList").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function filterTabSkill(tabKey, skillName, tileEl) {
+  const parent = tileEl.closest(".grid") || document.getElementById(`${tabKey}CatGrid`);
+  const alreadySelected = selectedSubSkill[tabKey] === skillName;
+  if (parent) parent.querySelectorAll(".cat").forEach(c => c.classList.remove("sel"));
+  selectedSubSkill[tabKey] = alreadySelected ? "" : skillName;
+  if (!alreadySelected && tileEl && tileEl.classList.contains("cat")) tileEl.classList.add("sel");
+  renderDynamicProviders();
+}
+
+function renderDynamicProviders() {
+  const term = (document.getElementById("homeSearch")?.value || "").toLowerCase().trim();
+  if (homeMarkers) homeMarkers.clearLayers();
+
+  const filteredHome = liveProviders.filter(p => {
+    if (!term) return true;
+    return [p.businessName, p.fullName, p.suburb, p.city, ...(p.categories || [])]
+      .join(" ").toLowerCase().includes(term);
+  });
+
+  filteredHome.forEach(p => {
+    if (p.lat && p.lng && homeMarkers) {
+      const popup = el("div", {},
+        el("b", {}, p.businessName || p.fullName || "Provider"),
+        el("br"),
+        `${p.suburb || ""} · ${(p.categories || []).join(", ")}`
+      );
+      L.marker([p.lat, p.lng]).addTo(homeMarkers).bindPopup(popup);
+    }
+  });
+
+  const homeFeed = document.getElementById("liveProviderFeed");
+  if (homeFeed) {
+    homeFeed.replaceChildren();
+    if (filteredHome.length) {
+      homeFeed.appendChild(el("h2", {}, `Registered Nearby Providers (${filteredHome.length})`));
+      filteredHome.forEach(p => homeFeed.appendChild(providerCardElement(p)));
+    }
+  }
+
+  const groupMap = {
+    trade: "Home & Trade",
+    creative: "Creative",
+    events: "Events",
+    pro: "Professional"
+  };
+
+  Object.entries(groupMap).forEach(([tabKey, groupLabel]) => {
+    const targetEl = document.getElementById(`${tabKey}LiveList`);
+    if (!targetEl) return;
+    const subSkill = selectedSubSkill[tabKey].toLowerCase();
+    const matches = liveProviders.filter(p => {
+      const sameGroup = (p.group || "").toLowerCase() === groupLabel.toLowerCase();
+      const cats = (p.categories || []).map(c => c.toLowerCase());
+      if (subSkill) return cats.some(c => c.includes(subSkill) || subSkill.includes(c));
+      return sameGroup;
+    });
+    targetEl.replaceChildren();
+    if (matches.length) {
+      targetEl.appendChild(
+        el("h2", {}, `Registered ${selectedSubSkill[tabKey] || groupLabel} Providers (${matches.length})`)
+      );
+      matches.forEach(p => targetEl.appendChild(providerCardElement(p)));
+    } else if (selectedSubSkill[tabKey]) {
+      const empty = el("div", { class: "card", style: "margin-top:10px" },
+        "No registered providers yet for ",
+        el("b", {}, selectedSubSkill[tabKey]),
+        ". ",
+        el("a", { href: "?view=register", style: "color:var(--gold)" }, "Register first")
+      );
+      targetEl.appendChild(empty);
+    }
+  });
+}
+
+function renderFeedState(container, kind, message) {
+  if (!container) return;
+  container.replaceChildren();
+  const cls = kind === "error" ? "card status err" : "card status";
+  const node = el("div", { class: cls, style: "display:block" }, message);
+  container.appendChild(node);
+}
+
+async function loadLiveProviders() {
+  const radiusKm = document.getElementById("homeRadius")?.value || "";
+  const params = new URLSearchParams({ lat: userCoords.lat, lng: userCoords.lng });
+  if (radiusKm) params.set("radiusKm", radiusKm);
+
+  const homeFeed = document.getElementById("liveProviderFeed");
+  renderFeedState(homeFeed, "info", "Loading providers…");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/providers?${params.toString()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    liveProviders = data.providers || [];
+    renderDynamicProviders();
+    if (!liveProviders.length && homeFeed) {
+      renderFeedState(homeFeed, "info", "No verified providers yet in this area. Register first or widen the distance.");
+    }
+  } catch (e) {
+    console.warn("Providers fetch fallback:", e);
+    renderFeedState(homeFeed, "error", "Could not load providers. Check your connection and try again.");
+  }
+}
+
+async function loadLiveAds() {
+  const listEl = document.getElementById("activeAdsList");
+  if (listEl) renderFeedState(listEl, "info", "Loading adverts…");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/ads`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const backendAds = (data.ads || []).map(a => ({
+      advertiserName: a.advertiserName,
+      title: a.title,
+      offerText: a.offerText,
+      logoUrl: a.logoUrl || (a.ctaUrl && /\.(png|jpg|jpeg|webp|svg)$/i.test(a.ctaUrl) ? a.ctaUrl : KD_LOGO),
+      ctaUrl: a.ctaUrl || "",
+      whatsapp: a.whatsapp || "",
+      ctaText: a.ctaText || "WhatsApp",
+      suburb: a.suburb || "Local"
+    }));
+    rotatingAds = [rotatingAds[0], ...backendAds];
+    renderSponsorSlot();
+
+    if (listEl) {
+      listEl.replaceChildren();
+      rotatingAds.forEach(a => {
+        const card = el("div", { class: "card g" });
+        const row = el("div", { class: "f" });
+        row.appendChild(el("div", { class: "av" }, "AD"));
+        const info = el("div", { style: "flex:1" });
+        info.appendChild(el("div", { class: "nm" }, a.title || ""));
+        info.appendChild(el("div", { class: "mt" }, `${a.advertiserName || ""} · ${a.suburb || ""}`));
+        info.appendChild(el("div", { style: "font-size:12px;color:#cbd5e1;margin-top:4px" }, a.offerText || ""));
+        row.appendChild(info);
+        row.appendChild(el("span", { class: "ch g" }, "Active"));
+        card.appendChild(row);
+        listEl.appendChild(card);
+      });
+    }
+  } catch (e) {
+    renderSponsorSlot();
+    if (listEl) renderFeedState(listEl, "error", "Could not load adverts. Check your connection and try again.");
+  }
+}
+
+function lockButton(btn, lockText) {
+  if (!btn) return { unlock: () => {} };
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = lockText;
+  return { unlock: () => { btn.disabled = false; btn.textContent = prevText; } };
+}
+
+async function submitAd(e) {
+  e.preventDefault();
+  const statusEl = document.getElementById("adStatus");
+  const btn = document.getElementById("adSubmitBtn");
+  const fd = new FormData(e.target);
+  const cats = String(fd.get("targetCategories") || "").split(",").map(s => s.trim()).filter(Boolean);
+  const logoUrl = String(fd.get("logoUrl") || "").trim();
+  const ctaUrl = String(fd.get("ctaUrl") || "").trim();
+
+  const payload = {
+    advertiserName: fd.get("advertiserName"),
+    title: fd.get("title"),
+    offerText: fd.get("offerText"),
+    ctaText: "WhatsApp",
+    ctaUrl: ctaUrl || logoUrl,
+    whatsapp: fd.get("whatsapp") || "",
+    targetCategories: cats,
+    suburb: fd.get("suburb") || "Johannesburg",
+    radiusKm: Number(fd.get("radiusKm") || 25),
+    lat: Number(fd.get("lat")),
+    lng: Number(fd.get("lng")),
+    placementType: "banner"
+  };
+
+  statusEl.style.display = "block";
+  statusEl.className = "status";
+  statusEl.textContent = "Submitting advert...";
+  const lock = lockButton(btn, "Submitting…");
+  try {
+    const res = await fetch(`${API_BASE}/api/ads`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail || "Failed to submit advert");
+
+    rotatingAds.push({
+      advertiserName: payload.advertiserName,
+      title: payload.title,
+      offerText: payload.offerText,
+      logoUrl: logoUrl || KD_LOGO,
+      ctaUrl: ctaUrl,
+      whatsapp: payload.whatsapp,
+      ctaText: "WhatsApp",
+      suburb: payload.suburb
+    });
+    adIndex = rotatingAds.length - 1;
+    renderSponsorSlot();
+    e.target.reset();
+    statusEl.textContent = `Advert "${out.ad.title}" submitted and added to the rotating banner slot.`;
+    loadLiveAds();
+  } catch (err) {
+    statusEl.className = "status err";
+    statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
+  }
+}
+
+async function submitRegistration(e) {
+  e.preventDefault();
+  const statusEl = document.getElementById("regStatus");
+  const btn = document.getElementById("regSubmitBtn");
+  const fd = new FormData(e.target);
+  const rawCats = String(fd.get("categories") || "").split(",").map(s => s.trim()).filter(Boolean);
+
+  const payload = {
+    fullName: fd.get("fullName"),
+    businessName: fd.get("businessName"),
+    phone: fd.get("phone"),
+    whatsapp: fd.get("whatsapp"),
+    suburb: fd.get("suburb"),
+    city: fd.get("city") || "Johannesburg",
+    group: fd.get("group") || "Home & Trade",
+    categories: rawCats.length ? rawCats : ["General"],
+    startingPriceZar: Number(fd.get("startingPriceZar") || 0),
+    socialUrl: fd.get("socialUrl"),
+    bio: fd.get("bio"),
+    lat: Number(fd.get("lat")),
+    lng: Number(fd.get("lng"))
+  };
+
+  statusEl.style.display = "block";
+  statusEl.className = "status";
+  statusEl.textContent = "Submitting registration...";
+  const lock = lockButton(btn, "Submitting…");
+  try {
+    const res = await fetch(`${API_BASE}/api/providers/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail || "Registration failed");
+    e.target.reset();
+    setPin("reg", userCoords.lat, userCoords.lng);
+    statusEl.textContent = `Registered ${out.provider.businessName} in ${out.provider.suburb}. Saved to Firestore and sent to ${out.notifiedEmail}.`;
+    loadLiveProviders();
+  } catch (err) {
+    statusEl.className = "status err";
+    statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
+  }
+}
+
+function openQuoteModal(providerId, providerName, defaultPrice) {
+  document.getElementById("quoteProviderId").value = providerId;
+  document.getElementById("quoteModalTitle").textContent = `Get a Quote · ${providerName}`;
+  document.getElementById("quoteAmountInput").value = defaultPrice || "";
+  document.getElementById("quoteStatus").style.display = "none";
+  document.getElementById("quoteModal").classList.add("open");
+}
+
+function closeQuoteModal() {
+  document.getElementById("quoteModal").classList.remove("open");
+}
+
+async function submitQuote(e) {
+  e.preventDefault();
+  const statusEl = document.getElementById("quoteStatus");
+  const btn = document.getElementById("quoteSubmitBtn");
+  const fd = new FormData(e.target);
+  const payload = {
+    providerId: document.getElementById("quoteProviderId").value,
+    customerName: fd.get("customerName"),
+    customerPhone: fd.get("customerPhone"),
+    estimatedAmountZar: Number(fd.get("estimatedAmountZar") || 0),
+    jobDescription: fd.get("jobDescription"),
+    customerLat: userCoords.lat,
+    customerLng: userCoords.lng
+  };
+
+  statusEl.style.display = "block";
+  statusEl.className = "status";
+  statusEl.textContent = "Sending quote request...";
+  const lock = lockButton(btn, "Sending…");
+  try {
+    const res = await fetch(`${API_BASE}/api/quotes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": newIdempotencyKey()
+      },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail || "Could not send quote");
+    e.target.reset();
+    statusEl.textContent = `Quote request sent! Est. R${out.quote.estimatedAmountZar} (10% platform fee: R${out.quote.commissionZar}).`;
+  } catch (err) {
+    statusEl.className = "status err";
+    statusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    lock.unlock();
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderSponsorSlot();
+  initMaps();
+  updateShareLink();
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get("view") || "trade";
+  if (document.getElementById(view)) {
+    if (params.get("view")) document.getElementById("introCurtain").classList.add("hide");
+    go(view, document.querySelector(`[data-tab="${view}"]`));
+  }
+  loadLiveProviders();
+  loadLiveAds();
+});
+</script>
+</body>
+</html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sebenza · Home & Trade · Motion Reel</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
