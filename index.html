@@ -573,7 +573,6 @@ h2{
 </head>
 <body>
 
-<!-- RUNWAY-INSPIRED CINEMATIC OPENING -->
 <div id="introCurtain">
   <div class="intro-logo-ring">
     <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
@@ -587,7 +586,6 @@ h2{
   </div>
 </div>
 
-<!-- STICKY TOP BAR -->
 <header>
   <div class="hdr-inner">
     <div class="brand-wrap" id="brandHomeLink">
@@ -629,7 +627,6 @@ h2{
     <button data-tab="register" onclick="go('register',this)">Register</button>
   </div>
 
-  <!-- KD CONCEPTS SPONSOR SLOT — placed mid-page by placeSponsorBanner() -->
   <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
     <div class="sponsor-logo-wrap">
       <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
@@ -643,7 +640,6 @@ h2{
     <span class="bt g" id="sponsorCta">WhatsApp</span>
   </a>
 
-  <!-- HOME & TRADE -->
   <div id="trade">
     <section class="trade-stage">
       <div class="stage-glow one"></div>
@@ -726,7 +722,6 @@ h2{
     <div class="nt"><b>Sebenza Standard.</b> 10% flat commission. Every provider ID-verified before they can quote.</div>
   </div>
 
-  <!-- HOME HUB WITH LIVE MAP -->
   <div id="home" class="hd">
     <h1>Every Skill. Every Street. <em>Live on the Map.</em></h1>
     <p class="sub">Discover verified local talent across Home &amp; Trade, Creative, Events, and Professional services.</p>
@@ -768,7 +763,6 @@ h2{
     </div>
   </div>
 
-  <!-- CREATIVE -->
   <div id="creative" class="hd">
     <h1>Creative</h1>
     <p class="sub">Tattoo artists, cake designers, illustrators, photographers — every creative hustle.</p>
@@ -805,7 +799,6 @@ h2{
     </div>
   </div>
 
-  <!-- EVENTS -->
   <div id="events" class="hd">
     <h1>Events</h1>
     <p class="sub">Weddings, birthdays, corporate functions. Everything for the day.</p>
@@ -840,7 +833,6 @@ h2{
     </div>
   </div>
 
-  <!-- PROFESSIONAL -->
   <div id="pro" class="hd">
     <h1>Professional</h1>
     <p class="sub">Law, finance, marketing, accounting — every professional service.</p>
@@ -875,7 +867,6 @@ h2{
     </div>
   </div>
 
-  <!-- ADVERT PAGE -->
   <div id="advert" class="hd">
     <h1>Advert Space</h1>
     <p class="sub">Promote your business, supplier shop, or hustle across Sebenza. Approved adverts can appear in the featured sponsor slot within Sebenza.</p>
@@ -912,7 +903,6 @@ h2{
     <div id="activeAdsList"></div>
   </div>
 
-  <!-- REGISTER PAGE -->
   <div id="register" class="hd">
     <h1>Register Your Skill</h1>
     <p class="sub">Join Sebenza as a business or hustler. Share the link below on Facebook or WhatsApp so providers can pin their area and register:</p>
@@ -973,7 +963,6 @@ h2{
   </p>
 </footer>
 
-<!-- GET A QUOTE MODAL -->
 <div class="modal-bg" id="quoteModal">
   <form class="modal" onsubmit="submitQuote(event)">
     <div class="row">
@@ -1003,7 +992,6 @@ let homeMap, homeMarkers, homePin, regMap, regMarker, adMap, adMarker;
 let liveProviders = [];
 let selectedSubSkill = { trade: "", creative: "", events: "", pro: "" };
 
-/* --- DOM helper (Batch 2) --- */
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -1534,7 +1522,7 @@ async function submitRegistration(e) {
     if (!res.ok) throw new Error(out.detail || "Registration failed");
     e.target.reset();
     setPin("reg", userCoords.lat, userCoords.lng);
-    statusEl.textContent = "Registered " + out.provider.businessName + " in " + out.provider.suburb + ". Saved to Firestore and sent to " + out.notifiedEmail + ".";
+    statusEl.textContent = "Submission sent — you will receive a message shortly.";
     loadLiveProviders();
   } catch (err) {
     statusEl.className = "status err";
@@ -1622,6 +1610,23 @@ window.addEventListener("DOMContentLoaded", function () {
   loadLiveProviders();
   loadLiveAds();
 });
+
+/* Explicit global exposure — ensures every inline handler resolves
+   regardless of script order or future shadowing. */
+window.go = go;
+window.filterTabSkill = filterTabSkill;
+window.selectTradeReel = selectTradeReel;
+window.locateUser = locateUser;
+window.pinCurrentLocation = pinCurrentLocation;
+window.copyShareLink = copyShareLink;
+window.openQuoteModal = openQuoteModal;
+window.closeQuoteModal = closeQuoteModal;
+window.submitRegistration = submitRegistration;
+window.submitAd = submitAd;
+window.submitQuote = submitQuote;
+window.renderDynamicProviders = renderDynamicProviders;
+window.loadLiveProviders = loadLiveProviders;
+window.loadLiveAds = loadLiveAds;
 </script>
 </body>
 </html>
