@@ -1,10 +1,2909 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Customize
+
+More
+New notebook
+MindTech and Mayfield Square: A Partnership for Local Innovation
+Khensani AI and Sibanye-Stillwater Quantum Education Partnership
+Untitled notebook
+All notebooks
+Backend Form Alignment
+MindTech Industries Architectural Services Invoice
+MindTech Industries Architectural Services Invoice
+NPA Prosecutor Programme Study Guide
+analise and give IP value in ZAR before and post patent (ENSafrica) and give reasons and also give 10 companies that you are 100% SURE THEY CAN SPONSOR THIS IN 10 DAYS NO FLUFF-GIVE ME REALISTIC FIGIRES BASED ON GOV ENG AND SA QUANTUM POSITION
+Conversation with Gemini
+see if yoou understand what we are trying to achieve -read rgehe attached-the backend and html must be complatible deliver the forms subnmit emails proper enhance and advice on other improvements-no code yet give me game
+
+Yes—I read both files and have a clear picture of the target: Sebenza, a South African local-services and trade marketplace (Home & Trade, Creative, Events, Professional, plus rotating sponsors/ads and Leaflet map pinning) backed by FastAPI + Firestore on Render, where the frontend and backend actually align end-to-end, every form persists cleanly, and admin/stakeholder emails go out reliably.   
+html to emhane 1.txt
++ 1
+
+Right now, the two files are close on registration, but not yet truly compatible across all forms.   
+html to emhane 1.txt
++ 1
+
+Compatibility & Email Gaps I Spotted
+Ads submission is blocked by auth: POST /api/ads requires a Firebase admin bearer token (require_admin), while the HTML submitAd() posts without an Authorization header (and even optimistically pushes the ad into the local rotator).   
+html to emhane 1.txt
++ 1
+
+Email coverage is lopsided: Background email delivery only exists for provider registrations (POST /api/providers/register); quote requests (POST /api/quotes) and new ad submissions don't trigger emails, and there are no receipt/status emails for submitters.   
+html to emhane 1.txt
++ 1
+
+Origin, state, and query drift: CORS defaults to a single Render frontend origin, in-memory idempotency resets on restarts/scale-out, and the frontend's live ad/provider loads don't mirror all backend filter params (category, lat, lng, includeUnverified).   
+html to emhane 1.txt
++ 1
+
+Provider contact exposure: Public GET /api/providers returns full contact details (phone, whatsapp, socialUrl, coordinates) for verified listings rather than gating them behind an inquiry/booking step.   
+backend code plus last retired deepseek.txt
+
+Game Plan (No Code Yet)
+Lock the Contract & Auth Boundary (Phase 1)
+
+Decide who can submit ads: either wire a real admin sign-in/token flow for POST /api/ads, or split into a public POST /api/ads/submissions (pending review) plus an admin approval route.
+
+Align ALLOWED_ORIGINS, API_BASE, and error shapes so 401/403/422/500 responses map cleanly to human messages in all three forms (Register, Advert, Quote).
+
+Make Email Delivery Trustworthy (Phase 2)
+
+Standardize notifications across Registrations, Quotes, and Ad Submissions to ADMIN_NOTIFY_EMAILS, with clear subjects, metadata, and map links.
+
+Harden transport: use a transactional email provider or verified sender domain (SPF/DKIM/DMARC), add timeouts/retries + failure logging so silent SMTP drops don't look like success, and keep the neutral UI confirmation copy on registration.
+
+
+backend code plus last retired deepseek.txt
+Close the Moderation & Discovery Loop (Phase 3)
+
+Add a lightweight admin review workflow (verify/boost providers, approve/expire ads) so new submissions don't sit invisible or unvetted.   
+backend code plus last retired deepseek.txt
+
+Pass location/category filters consistently into live feeds, fix external link safety (noopener noreferrer), and handle offline/cold-start Render states gracefully.   
+html to emhane 1.txt
++ 1
+
+Product & Revenue Enhancements (Phase 4)
+
+Commission & quotes: Show clear ZAR quote states (pending, accepted, completed) and optionally gate raw phone numbers until a quote is opened or verified.   
+html to emhane 1.txt
++ 1
+
+Persistence & scale: Move idempotency and rate-limit state off local memory if you run multiple instances, and add basic click/impression tracking for sponsor ROI.   
+html to emhane 1.txt
++ 1
+
+Ops & trust: Add POPIA-aligned consent/retention notes for South African phone/GPS submissions, basic spam/honeypot protection, and synthetic smoke checks for /api/health and form flows.   
+html to emhane 1.txt
++ 1
+
+Quick Decisions to Confirm Before Building
+Ads flow: Should the public Advert form create a pending submission that emails admins for approval, or should only signed-in admins publish directly?   
+html to emhane 1.txt
++ 1
+
+Quote emails: Do you want quote emails to go only to admins, or also notify/BCC the provider (when an email exists)?   
+html to emhane 1.txt
++ 1
+
+Hosting origins: Where will the HTML be served in production (Render static/domain, custom domain, or local testing) so CORS and share links match?   
+html to emhane 1.txt
++ 1
+
+leets dicuss payment methods-I want to share with you yje whole picture-we are going tiktok-facebook(we have a 5million reach page we invited every group in evry town in Gauteng)-we are going to set up QR codes ad style where anyone can scan and register we want to gain adatability-and advice on the worth of this product-pre launch cost to replace and post launch-help us setup sebenza like the uber of services-correct payment system across all stakes-give me a timeline and GAME
+
+Big distribution like a 5M-reach Facebook page + Gauteng town groups + TikTok + QR registration changes everything about Sebenza: your bottleneck stops being "can we get eyeballs?" and becomes fraud/spam control, payment compliance, and turning scans into verified, bookable pros.   
+html to emhane 1.txt
++ 1
+
+1. Payment System Across All Stakes (South Africa)
+In a services marketplace, you cannot treat one gateway as a magic bullet—South African compliance (especially around holding client funds vs. split payouts) matters before you scale.
+
+Customer → Platform (Quotes, deposits, call-outs):
+
+Offer Pay-by-Bank / Instant EFT / Capitec Pay alongside cards—lower fees than cards for SA households, with Paystack (2.9% + R1 local cards ex-VAT, 2% Capitec Pay / Ozow EFT), Ozow (2.85% local cards, 1.5% Pay-by-Bank / PayShap Request), or Peach Payments (2.95% + R1.50 cards, 1.5% + R1.50 Pay-by-Bank / Capitec Pay) as strong online contenders.
+
+Platform → Provider (10% commission split & payouts):
+
+Use escrow/milestone deposits on bigger jobs (e.g., solar, building, events) rather than paying 100% upfront, and only release payouts after job confirmation + dispute window.
+
+Keep your 10% platform cut automated via ledger records, and budget transfer/payout fees (e.g., R3/transfer on Paystack, R3/payout on Ozow, or free standard batches where supported).
+
+Provider → Platform (Boosts, featured pins, ad slots):
+
+Charge upfront via recurring links/invoices for boosts and rotating sponsor slots so you don't chase unpaid ads.
+
+On-site / Walk-up / Cash reality:
+
+Support cash-job reporting (providers log cash jobs and settle commission monthly or via top-up balance, otherwise high-trust trades route off-platform) plus optional tap-to-pay/POS hardware like Yoco for pros who already take cards on-site.
+
+2. Worth of Sebenza & Cost Reality (Pre-Launch, Rebuild, Post-Launch)
+What it's actually worth: A 5M-reach Gauteng funnel + QR onboarding is real distribution leverage, not automatically enterprise valuation on day one. Early value comes from liquidity & repeat quotes (verified pros per suburb, response time, completed jobs, net 10% take rate), while unmoderated social traffic can spike hosting/moderation costs before revenue catches up.
+
+Pre-launch / Rebuild ("replace" cost): Mostly engineering & ops time + setup fees (gateways typically advertise R0 setup/monthly fees, plus domain, Firebase/Render tiers, transactional email, QR generation, and legal/POPIA terms). Expect low cash burn if lean, unless you buy paid ads or custom native apps immediately.
+
+Post-launch run cost: Scales with SMS/WhatsApp alerts, email volume, map/API usage, chargebacks/refunds, support hours, and fraud/ID checks—plus keeping the backend off single-node memory limits if traffic surges.
+
+3. Making Sebenza Feel Like the "Uber of Services" (Without Breaking)
+QR-to-Register funnel: Use dynamic QR codes (so you can swap destinations/campaigns without reprinting) pointing to town/trade-tagged links (?town=...&skill=...&src=qr) with a 60-second intake and staged verification (pending ID → limited quotes → full verified badge).
+
+Dispatch mechanics: Replace static "call everyone" directories with response-SLA routing (nearest 3–5 verified pros get the quote ping, deposit locks the slot, live ETA/check-in, post-job rating).
+
+Adaptability: Keep categories, commission rules, and sponsor placements data-driven so you can launch new Gauteng hubs or promos without redeploying HTML.   
+html to emhane 1.txt
++ 1
+
+4. Phased Timeline
+Days 1–5 (Lock & Fix Core): Align backend/frontend contracts, fix ad auth/submission flow, wire emails for register/quote/ad events, harden CORS/idempotency, and set legal/POPIA + escrow rules.   
+html to emhane 1.txt
++ 1
+
+Days 6–12 (Payments & QR Ops): Integrate one primary SA gateway (cards + Instant EFT/Capitec Pay), add ledger/commission tracking, generate dynamic QRs per town/trade, and build the admin verify/approve queue.
+
+Days 13–18 (Stress Test & Seed): Run load/webhook/idempotency tests, seed anchor pros in high-demand Gauteng corridors so first scanners see real coverage, and prep canned TikTok/FB scripts.
+
+Days 19–30 (Staggered Rollout): Launch in 2–3 pilot towns first before blasting all groups; monitor scan-to-register drop-off, fake/duplicate signups, quote response times, and payout disputes.
+
+5. The Game Plan (Growth + Anti-Fraud Loop)
+Town-by-town drops (not all-at-once): Release QR creatives one corridor at a time so supply matches demand and nobody bounces to an empty map.
+
+TikTok + Facebook mechanics: Short "before/after + price transparency + 10% standard" clips on TikTok; pinned town-specific QR cards in Facebook groups with a clear reason to scan (e.g., priority founder badge or first-quote visibility).
+
+Anti-leakage incentive: Reward on-platform bookings with verified reviews, dispute protection, and boost credits—and tie QR referral/ambassador perks to completed, paid jobs, not raw signups.
+
+Scoreboard to watch weekly: QR scan → started form → submitted → verified → first quote → paid completion → repeat 30-day rate.
+
+To tailor the exact payment architecture and rollout script, are you planning to hold/split customer deposits through your platform (escrow), or have customers pay providers directly while you bill commission/ads?
+
+Days 1–5 (Lock & Fix Core): Align backend/frontend contracts, fix ad auth/submission flow, wire emails for register/quote/ad events, harden CORS/idempotency, and set legal/POPIA + escrow rules-LETS WORK ON THIS GET THE APP RIGHT
+
+Let’s lock Days 1–5 so the frontend and backend stop disagreeing, every form actually lands in Firestore + email, and your Gauteng QR blast won’t blow up auth, CORS, or compliance.   
+html to emhane 1.txt
++ 1
+
+Day 1 — Contract Alignment (Frontend ↔ Backend)
+Right now the HTML and FastAPI backend drift in four places:   
+html to emhane 1.txt
++ 1
+
+Advert submission (POST /api/ads): The backend protects POST /api/ads with require_admin, while submitAd() in HTML sends no Authorization header and still mutates rotatingAds on error.   
+html to emhane 1.txt
++ 1
+
+Response & error shapes: Backend HTTPException returns {"detail": "..."}, which matches out.detail, except non-JSON 502/503 Render errors will throw inside await res.json(). Guard parsing with res.text() → JSON.parse fallback.   
+html to emhane 1.txt
++ 1
+
+Provider & Ad query filters: HTML loadLiveProviders() only sends lat, lng, and radiusKm, and loadLiveAds() sends no params—ignoring category, group, q, and includeUnverified.   
+html to emhane 1.txt
++ 1
+
+Share/QR attribution: HTML builds ?view=register, while QR/Facebook campaigns should preserve ?town=...&skill=...&src=qr into suburb/categories/metadata so you can measure town drops.
+
+Target contract rules:
+
+POST /api/providers/register → 201 (verified: false until admin approves).   
+backend code plus last retired deepseek.txt
+
+POST /api/quotes → 201 (computes 10% commissionZar & providerPayoutZar server-side).   
+backend code plus last retired deepseek.txt
+
+POST /api/ads/submissions (new public intake, 201, status: "pending_review") + POST /api/ads (admin-only direct publish) + PATCH /api/ads/{id}/approve (admin).   
+backend code plus last retired deepseek.txt
+
+External links (wa.me, sponsor CTA, footer) → add rel="noopener noreferrer".   
+html to emhane 1.txt
+
+Day 2 — Fix Ad Auth & Submission Flow
+Do not make public users log into Firebase just to pitch an ad or sponsor slot—that kills QR/Facebook conversion.
+
+Split public intake from live rotation:
+
+Public #adForm posts to /api/ads/submissions with Idempotency-Key.   
+html to emhane 1.txt
++ 1
+
+Store with status: "pending_review" and verified: false so unvetted links/logos never auto-hijack the rotating sponsor banner.   
+html to emhane 1.txt
++ 1
+
+Remove the optimistic rotatingAds.push(...) inside submitAd(); only show "Submitted for review — we'll contact you shortly.".   
+html to emhane 1.txt
++ 1
+
+Keep admin routes strict:
+
+Keep Firebase ID-token admin: true checks on PATCH /api/providers/{id}/verify, POST /api/ads, and approval/boost endpoints.
+
+Reject includeUnverified=true without a valid admin token.
+
+
+backend code plus last retired deepseek.txt
+Day 3 — Wire Emails for Register, Quote & Ad Events
+Your current main.py only emails admins on provider registration. Wire all three:   
+backend code plus last retired deepseek.txt
+
+Recipients: Keep ADMIN_NOTIFY_EMAILS = ["salaryplantec@gmail.com", "mindtech.industriesai@gmail.com"].   
+backend code plus last retired deepseek.txt
+
+Events to notify:
+
+Provider Registration: name, business, phone/WhatsApp, group/skills, suburb, OSM pin link, verified: false.   
+backend code plus last retired deepseek.txt
+
+Quote Request: quoteId, providerId / providerName, customer name & phone, ZAR estimate, 10% commission breakdown, job description, customer coords.   
+backend code plus last retired deepseek.txt
+
+Ad Submission: advertiser, headline, offer, WhatsApp/URL, target categories, radius/suburb, pin link, pending_review.
+
+Reliability upgrades:
+
+Run email sends in BackgroundTasks with a socket timeout (e.g., 10s) and explicit log output on failure.   
+backend code plus last retired deepseek.txt
+
+Add a honeypot field + server-side rate limits on public POST routes so bots don't drain your inbox.   
+backend code plus last retired deepseek.txt
+
+Keep frontend confirmation copy neutral (no raw admin email leakage).   
+html to emhane 1.txt
++ 1
+
+Day 4 — Harden CORS, Idempotency & Persistence
+CORS: Lock ALLOWED_ORIGINS via env vars to exact production origins (your Render/custom frontend domains—never * with credentials).   
+backend code plus last retired deepseek.txt
+
+Idempotency: Keep Idempotency-Key on POST /api/providers/register, POST /api/quotes, and POST /api/ads/submissions. Note that MemoryBackend() resets on Render restarts and won't dedupe across multiple instances; when scaling past 1 worker/instance, move idempotency + rate-limit storage to Firestore or Redis.   
+html to emhane 1.txt
++ 1
+
+Firestore safety: Keep client writes denied on providers, quotes, ads, and ad_submissions; add a pending_review deny rule for any new submission collection before the fallback deny.   
+backend code plus last retired deepseek.txt
+
+Day 5 — Legal, POPIA & Escrow Rules (Baseline for Launch)
+Before blasting 5M-reach Facebook/TikTok traffic with GPS pins and money:
+
+POPIA notice (at form submit): Disclose what is collected (name, phone/WhatsApp, skill, suburb/GPS pin, job notes), why (matching, verification, fraud prevention, admin review), who receives it (admins + matched provider/quote flow), retention/deletion contact, and optional marketing consent.
+
+Contact-exposure policy: Decide upfront whether public cards show raw phone/whatsapp immediately or mask/gate them until quote/booking—and document that in your terms.   
+backend code plus last retired deepseek.txt
+
+Escrow & payout wording (until a licensed SA escrow/gateway flow is live):
+
+Explicitly state 10% flat platform commission on confirmed bookings.   
+html to emhane 1.txt
++ 1
+
+Clarify call-out fees vs. milestone deposits: e.g., refundable/non-refundable call-out rules, no off-platform "100% upfront cash to unverified accounts," proof-of-completion before release, dispute window, and chargeback/refund responsibility.
+
+Keep Example badges clearly separated from verified live providers.   
+html to emhane 1.txt
++ 1
+
+Exit Criteria for Day 5 (Sign-Off Checklist)
+GET /api/health returns 200.   
+backend code plus last retired deepseek.txt
+
+Register form → 201 in Firestore (verified: false) + email in both inboxes + neutral UI message.   
+html to emhane 1.txt
++ 1
+
+Quote modal → 201 in Firestore with server-calculated 10% fee + email in both inboxes.   
+html to emhane 1.txt
++ 1
+
+Advert form → 201 in pending queue + email in both inboxes + does not auto-publish to public sponsor slot without admin approval.   
+html to emhane 1.txt
++ 1
+
+Duplicate POST with the same Idempotency-Key does not create duplicate Firestore docs or double-email.   
+html to emhane 1.txt
++ 1
+
+Disallowed origin POST is blocked by CORS.   
+backend code plus last retired deepseek.txt
+
+When you’re ready for the actual edits, say “apply Days 1–5 code” (or tell me which file you want first: main.py, index.html, or firestore.rules).
+
+lets use a new firestore account from another gmail we will also allow app to login with google in2 hours we should have the thre files and a working prototype-worth i meant in ZAR
+
+Your code files are ready:
+
+PY icon
+main
+ PY 
+HTML icon
+index
+ HTML 
+firestore.rules was also created, though the sandbox exporter does not attach .rules files directly—its full contents are below so you can copy-paste straight into Firebase Console or your repo.
+
+1. firestore.rules (Dedicated New Gmail Project)
+Code snippet
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Dedicated Sebenza Firestore Project:
+    // All reads/writes go through the FastAPI backend (Firebase Admin SDK).
+    // Client SDK access is explicitly denied to protect phone numbers, quotes, and ad moderation.
+    match /providers/{providerId} {
+      allow read, write: if false;
+    }
+    match /quotes/{quoteId} {
+      allow read, write: if false;
+    }
+    match /ads/{adId} {
+      allow read, write: if false;
+    }
+    match /ad_submissions/{submissionId} {
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+2. What Changed in main.py & index.html
+Google Sign-In wired end-to-end: index.html loads Firebase Auth (Google Sign-In popup) and attaches Authorization: Bearer <idToken> automatically to POST requests when signed in. main.py verifies the Firebase ID token via require_user_optional (so QR/guest traffic still converts) and require_admin (which allows either the custom admin: true claim or an email listed in ADMIN_NOTIFY_EMAILS).
+
+Public Ad Submissions unblocked: #adForm now posts to POST /api/ads/submissions (status pending_review) instead of failing 401 against the admin-only POST /api/ads. Admins approve via PATCH /api/ads/submissions/{id}/approve.
+
+All 3 emails wired to both inboxes: Background SMTP emails with a 10s timeout now fire for Provider Registrations, Quote Requests, and Ad Submissions to ADMIN_NOTIFY_EMAILS (salaryplantec@gmail.com,mindtech.industriesai@gmail.com by default).
+
+POPIA, honeypot & QR attribution: Added required POPIA consent checkboxes on Register and Advert forms, hidden website honeypot fields checked server-side, safe JSON parsing for non-JSON Render cold-start errors, and ?town=...&skill=...&src=qr URL pre-fill on Register.
+
+Clean registration copy: Success message reads "Submission sent — you will receive a message shortly." with no admin email leaked.
+
+3. 2-Hour Setup Checklist (New Gmail Account)
+Create the new Firebase project under the new Gmail account → enable Firestore Database (production mode) → paste the firestore.rules above and publish.
+
+Enable Google Sign-In: Firebase Console → Authentication → Sign-in method → enable Google and add your frontend domain (e.g. sebenza-app.onrender.com and localhost) under Authorized domains.
+
+Swap credentials:
+
+Backend (Render): Download the new project's Service Account JSON → configure FIREBASE_SERVICE_ACCOUNT_PATH (or env credentials), SMTP_USER + Gmail App Password in SMTP_PASS, and ALLOWED_ORIGINS.
+
+Frontend (index.html): Replace the 4 FIREBASE_CONFIG placeholders (apiKey, authDomain, projectId, appId) with the new project's Web App config from Firebase Console → Project Settings.
+
+4. Rough Worth & Replacement Cost in ZAR (Pre-Launch vs. Post-Launch)
+These are practical South African ballpark ranges based on typical lean build costs vs. marketplace traction:
+
+Pre-launch / Rebuild ("replace") cost: R35,000 – R120,000 for a lean custom web prototype like this (FastAPI + Firestore + Leaflet maps + Google Auth + dual-email flows + responsive UI + QA). Using a full agency or adding native iOS/Android apps pushes that to R200,000 – R600,000+.
+
+Early post-launch run cost (monthly): R1,500 – R8,000/month while lean (Render/hosting upgrades, domain, transactional email/SMS, WhatsApp API notifications, basic moderation) — excluding gateway transaction fees (typically ~1.5%–3% per online payment) and paid marketing.
+
+What Sebenza is worth (ZAR):
+
+Pre-revenue prototype (today): Roughly R50,000 – R250,000 in replacement/IP value—investors don't pay much for reach alone until scans convert.
+
+With proven pilot traction (e.g., active verified Gauteng pros, repeatable weekly paid quotes, clean 10% commission ledger): Early-stage SA marketplaces typically move into the R500,000 – R3,000,000+ band, scaling quickly once monthly net commission revenue is consistent and defensible.
+
+1600+ lines-give me the entire thing
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+This keeps your entire original 1,632-line app intact—the intro curtain, marquee, 7 tabs, Home & Trade motion reel, all 4×18 category grids, example cards, rotating 3D sponsor banner, Leaflet maps, and footer—now upgraded to 1,715 lines to match main.py:   
+main.py
++ 1
+
+Google Sign-In wired: Added the Firebase Auth SDKs, the header Google Sign-In button, FIREBASE_CONFIG placeholders for your new Gmail Firebase project, and automatic Authorization: Bearer <idToken> headers on submissions when signed in.   
+main.py
++ 1
+
+Advert flow fixed: #adForm now submits to POST /api/ads/submissions (pending_review) instead of failing against the admin-only POST /api/ads, and no longer optimistically pushes unapproved ads into the live sponsor banner.   
+main.py
++ 1
+
+POPIA & spam protection: Added required POPIA consent checkboxes on Register and Advert, plus hidden website honeypot fields across Register, Advert, and Quote.   
+main.py
++ 1
+
+QR attribution & resilience: Share links include src=qr, ?town=...&skill=...&src=qr pre-fills the Register form on load, external links use rel="noopener noreferrer", and parseJsonSafe() prevents crashes on non-JSON cold-start responses.   
+main.py
++ 1
+
+Before deploying, replace the 4 REPLACE_WITH_NEW_* values in FIREBASE_CONFIG inside index.html with your new Firebase project's Web App config.
+
+give me firestore instructions for new blaze pay as you go and link
+
+To use Cloud Firestore on a new Blaze (pay-as-you-go) project, you first link a Google Cloud Billing account to upgrade the project, then provision your Firestore database and lock down its rules before wiring it to your app. Blaze keeps the Spark no-cost quotas and only bills metered usage above them (with exact operation/storage rates depending on database location).
+
+Official Links
+Firebase Pricing (Spark vs. Blaze)
+
+Firebase Pricing Plans Guide
+
+Cloud Firestore Quickstart
+
+Firestore in Native Mode Docs
+
+Step-by-Step Setup
+Create the project & upgrade to Blaze
+
+Open the Firebase Console, create your project, and switch the plan from Spark to Blaze by linking a Cloud Billing account (eligible new Google Cloud accounts may qualify for free trial credit).
+
+Verify: The project settings/billing view shows Blaze with an active Cloud Billing account attached.
+
+Create the Firestore database
+
+Go to Build → Firestore Database → Create database, choose Native mode, pick a location (multi-region vs. regional affects pricing), and start in production mode (recommended over open test mode).
+
+Verify: The default database appears in the Firestore console with Rules and Data tabs active.
+
+Add Firestore Security Rules
+
+Because your index.html already uses Firebase Auth (firebase-auth-compat.js), keep client writes gated behind request.auth != null and never leave production collections public:
+
+JavaScript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /providers/{docId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if false;
+    }
+    match /quotes/{docId} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if false;
+    }
+    match /ad_submissions/{docId} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if false;
+    }
+  }
+}
+Verify: Rules publish without syntax errors, and an unauthenticated write test is rejected.
+
+Connect your app
+
+Browser (index.html): Load firebase-firestore-compat.js alongside your existing compat scripts, initialize const db = firebase.firestore();, and replace the FIREBASE_CONFIG placeholders with your new project's Web App config.
+
+Server / Admin (main.py on Render): In Project settings → Service accounts, generate a private key JSON for server-side writes/moderation (store it as an env var/secret on Render, never commit it to Git).
+
+Verify: A test document writes and reads back cleanly in the Firestore Data tab.
+
+Set billing guardrails
+
+Configure budget alerts on the linked Cloud Billing account (for example, at 50%, 90%, and 100% of a monthly cap) so runaway queries or listener loops don't surprise you.
+
+Verify: Alert thresholds and recipient emails are saved under Billing Budgets & alerts.
+
+Note for Your Current Sebenza Stack
+Your main.py / index.html setup currently points to [https://sebenza-backend-ahex.onrender.com](https://sebenza-backend-ahex.onrender.com) with Idempotency-Key headers and POPIA/honeypot checks. If you move registrations, quotes, or ad submissions into Firestore directly from the browser, keep admin ad approval and idempotency/rate-limiting on your backend (or Cloud Functions) rather than trusting client-side status updates.
+
+rules_version = '2';
+
+service cloud.firestore {
+
+match /databases/{database}/documents {
+
+
+
+function isSignedIn() {
+
+return request.auth != null;
+
+}
+
+
+
+// ============================================================
+
+// CORE IDENTITY
+
+// ============================================================
+
+match /users/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+
+
+// ============================================================
+
+// 1. PELO — COMMUNITY SAFETY + WASTE MANAGEMENT
+
+// ============================================================
+
+match /collectors/{collectorId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /entries/{entryId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /quantum_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /payment_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /carbon_credits/{creditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /quantum_state/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 2. SALARYPLAN — FINANCIAL INTELLIGENCE
+
+// ============================================================
+
+match /salary_users/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /salary_plans/{planId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;
+
+allow create: if isSignedIn();
+
+}
+
+match /salary_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /debts/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /borrows/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /lends/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+
+
+// ============================================================
+
+// 3. LUVUNO QUANTUM OS
+
+// ============================================================
+
+match /luvuno_sessions/{sessionId} {
+
+allow read, update: if isSignedIn() && request.auth.uid == resource.data.userId;
+
+allow create: if isSignedIn();
+
+}
+
+match /luvuno_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 4. KHENSANI AI — EDUCATION STACK
+
+// ============================================================
+
+match /classes/{classId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+match /students/{studentId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+}
+
+match /teacher_videos/{videoId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_work/{workId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_documents/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_student_links/{linkId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /student_videos/{videoId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn();
+
+allow update: if isSignedIn()
+
+&& (request.auth.uid == resource.data.studentUid
+
+|| get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher');
+
+}
+
+
+
+// ============================================================
+
+// 5. PELO v2.3.2 — WASTE ENGINE, INDUSTRIAL, DRIVER & VERIFY
+
+// ============================================================
+
+match /certificates/{certHash} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /containers/{containerId} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /generators/{generatorId} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /idempotency_keys/{keyId} {
+
+allow read, write: if false;
+
+}
+
+match /audit_logs/{logId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /pelo_master_ledger/{docId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn() && request.resource.data.popiaConsent == true;
+
+allow delete: if false;
+
+}
+
+match /drivers/{driverId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /suppliers/{supplierId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /driver_proofs/{proofId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn()
+
+&& request.resource.data.driverId is string
+
+&& request.resource.data.downloadURL is string;
+
+allow update, delete: if false;
+
+}
+
+
+
+// ============================================================
+
+// 6. TENSORA / MOLECULEMIND — DRUG DISCOVERY
+
+// ============================================================
+
+match /moleculemind/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /quantum_predictions/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+
+
+// ============================================================
+
+// 7. BLACKSKY QPAY + QMAPS
+
+// ============================================================
+
+match /transactions/{txnId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn();
+
+allow update, delete: if false;
+
+}
+
+match /qmaps_locations/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+
+
+// ============================================================
+
+// 8. SEBENZA — CLIENT ACCESS DENIED
+
+// All reads and writes go through the FastAPI backend
+
+// (Firebase Admin SDK bypasses these rules by design).
+
+// Denying client access closes the direct-SDK bypass that
+
+// would otherwise expose pending providers, private contact
+
+// details, and exact coordinates.
+
+// ============================================================
+
+match /providers/{providerId} {
+
+allow read, write: if false;
+
+}
+
+match /ads/{adId} {
+
+allow read, write: if false;
+
+}
+
+match /quotes/{quoteId} {
+
+allow read, write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 9. FALLBACK DENY FOR UNMATCHED COLLECTIONS
+
+// ============================================================
+
+match /{document=**} {
+
+allow read, write: if false;
+
+}
+
+}
+
+}-my bad lets go back to the old account-rules_version = '2';
+
+service cloud.firestore {
+
+match /databases/{database}/documents {
+
+
+
+function isSignedIn() {
+
+return request.auth != null;
+
+}
+
+
+
+// ============================================================
+
+// CORE IDENTITY
+
+// ============================================================
+
+match /users/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+
+
+// ============================================================
+
+// 1. PELO — COMMUNITY SAFETY + WASTE MANAGEMENT
+
+// ============================================================
+
+match /collectors/{collectorId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /entries/{entryId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /quantum_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /payment_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /carbon_credits/{creditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /quantum_state/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 2. SALARYPLAN — FINANCIAL INTELLIGENCE
+
+// ============================================================
+
+match /salary_users/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /salary_plans/{planId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;
+
+allow create: if isSignedIn();
+
+}
+
+match /salary_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /debts/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /borrows/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+match /lends/{userId} {
+
+allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+}
+
+
+
+// ============================================================
+
+// 3. LUVUNO QUANTUM OS
+
+// ============================================================
+
+match /luvuno_sessions/{sessionId} {
+
+allow read, update: if isSignedIn() && request.auth.uid == resource.data.userId;
+
+allow create: if isSignedIn();
+
+}
+
+match /luvuno_audits/{auditId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 4. KHENSANI AI — EDUCATION STACK
+
+// ============================================================
+
+match /classes/{classId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+match /students/{studentId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+}
+
+match /teacher_videos/{videoId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_work/{workId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_documents/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn() && request.auth.uid == resource.data.teacherUid;
+
+allow create: if isSignedIn();
+
+}
+
+match /teacher_student_links/{linkId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /student_videos/{videoId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn();
+
+allow update: if isSignedIn()
+
+&& (request.auth.uid == resource.data.studentUid
+
+|| get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher');
+
+}
+
+
+
+// ============================================================
+
+// 5. PELO v2.3.2 — WASTE ENGINE, INDUSTRIAL, DRIVER & VERIFY
+
+// ============================================================
+
+match /certificates/{certHash} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /containers/{containerId} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /generators/{generatorId} {
+
+allow read: if false;
+
+allow write: if false;
+
+}
+
+match /idempotency_keys/{keyId} {
+
+allow read, write: if false;
+
+}
+
+match /audit_logs/{logId} {
+
+allow read: if isSignedIn();
+
+allow write: if false;
+
+}
+
+match /pelo_master_ledger/{docId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn() && request.resource.data.popiaConsent == true;
+
+allow delete: if false;
+
+}
+
+match /drivers/{driverId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /suppliers/{supplierId} {
+
+allow read: if isSignedIn();
+
+allow create, update: if isSignedIn();
+
+allow delete: if false;
+
+}
+
+match /driver_proofs/{proofId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn()
+
+&& request.resource.data.driverId is string
+
+&& request.resource.data.downloadURL is string;
+
+allow update, delete: if false;
+
+}
+
+
+
+// ============================================================
+
+// 6. TENSORA / MOLECULEMIND — DRUG DISCOVERY
+
+// ============================================================
+
+match /moleculemind/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+match /quantum_predictions/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+
+
+// ============================================================
+
+// 7. BLACKSKY QPAY + QMAPS
+
+// ============================================================
+
+match /transactions/{txnId} {
+
+allow read: if isSignedIn();
+
+allow create: if isSignedIn();
+
+allow update, delete: if false;
+
+}
+
+match /qmaps_locations/{docId} {
+
+allow read: if isSignedIn();
+
+allow write: if isSignedIn();
+
+}
+
+
+
+// ============================================================
+
+// 8. SEBENZA — CLIENT ACCESS DENIED
+
+// All reads and writes go through the FastAPI backend
+
+// (Firebase Admin SDK bypasses these rules by design).
+
+// Denying client access closes the direct-SDK bypass that
+
+// would otherwise expose pending providers, private contact
+
+// details, and exact coordinates.
+
+// ============================================================
+
+match /providers/{providerId} {
+
+allow read, write: if false;
+
+}
+
+match /ads/{adId} {
+
+allow read, write: if false;
+
+}
+
+match /quotes/{quoteId} {
+
+allow read, write: if false;
+
+}
+
+
+
+// ============================================================
+
+// 9. FALLBACK DENY FOR UNMATCHED COLLECTIONS
+
+// ============================================================
+
+match /{document=**} {
+
+allow read, write: if false;
+
+}
+
+}
+
+}-Skip to main content
+
+Firebase logo
+
+Search for products
+
+Project Overview
+
+Settings
+
+Project shortcuts
+
+Realtime Database
+
+
+
+
+
+Storage
+
+
+
+
+
+Firestore
+
+
+
+
+
+Events
+
+
+
+
+
+Analytics Dashboard
+
+
+
+
+
+
+
+Show all
+
+Product categories
+
+Databases & Storage
+
+Security
+
+AI services
+
+Hosting & Serverless
+
+DevOps & Engagement
+
+Analytics
+
+Billing plan:Blaze
+
+Pay as you go
+
+mindflow-ai-education
+
+Project settings
+
+General
+
+Cloud Messaging
+
+Integrations
+
+Service accounts
+
+Data privacy
+
+Users and permissions
+
+Alerts
+
+Your project
+
+Project name
+
+mindflow-ai-education
+
+Project ID
+
+mindflow-ai-education
+
+Project number
+
+157615197603
+
+Environment
+
+This setting customizes your project for different stages of the app lifecycle
+
+Environment type
+
+Unspecified
+
+Public settings
+
+These settings control instances of your project shown to the public
+
+Public-facing name
+
+project-157615197603
+
+Support email
+
+backtoubuntu@gmail.com
+
+Your apps
+
+Web apps
+
+mindflow-web-app
+
+Web App
+
+tshaka-m-academy
+
+Web App
+
+App nickname
+
+mindflow-web-app
+
+App ID
+
+1:157615197603:web:540d67781fc55d04c11e16
+
+SDK setup and configuration
+
+
+
+npm
+
+
+
+CDN
+
+
+
+Config
+
+If you're already using npm and a module bundler such as webpack or Rollup, you can run the following command to install the latest SDK (Learn more):
+
+
+
+npm install firebase
+
+Then, initialize Firebase and begin using the SDKs for the products you'd like to use.
+
+
+
+// Import the functions you need from the SDKs you need
+
+import { initializeApp } from "firebase/app";
+
+// TODO: Add SDKs for Firebase products that you want to use
+
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+
+
+// Your web app's Firebase configuration
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyD5OB59lG6bAsmQ7A97zXP_MfQ5AM3BYaw",
+
+authDomain: "mindflow-ai-education.firebaseapp.com",
+
+projectId: "mindflow-ai-education",
+
+storageBucket: "mindflow-ai-education.firebasestorage.app",
+
+messagingSenderId: "157615197603",
+
+appId: "1:157615197603:web:540d67781fc55d04c11e16"
+
+};
+
+
+
+// Initialize Firebase
+
+const app = initializeApp(firebaseConfig);
+
+Note: This option uses the modular JavaScript SDK, which provides reduced SDK size.
+
+
+
+Learn more about Firebase for web: Get Started, Web SDK API Reference, Samples
+
+
+
+Supercharge your development! Try Cloud Shell to access the built-in Firebase CLI and run Firebase emulators directly in a virtual machine.-rewrite all rules then we rewrite the back and frontend afterwrds
+
+Got it — back to mindflow-ai-education (Blaze plan, 157615197603).
+
+Here is the rewritten firestore.rules keeping all of your existing collections (Pelo, SalaryPlan, Luvuno, Khensani AI, Pelo v2.3.2, Tensora/MoleculeMind, BlackSky QPay/QMaps, and Sebenza) while fixing the biggest security gaps in the old ruleset:
+
+Tightened allow write on shared/financial/identity collections: replaced open allow write: if isSignedIn() on collectors, suppliers, drivers, moleculemind, quantum_predictions, and qmaps_locations with ownership/role checks or server-only writes (if false), and added request.resource.data.userId == request.auth.uid on salary_plans / luvuno_sessions creates.
+
+Khensani AI hardening: checked request.resource.data.teacherUid == request.auth.uid on creates/writes and scoped student_videos reads/creates to the owner or a teacher.
+
+Sebenza backend-only posture: kept providers, ads, and quotes locked to allow read, write: if false for client SDKs (plus added ad_submissions as false so pending adverts stay off the client), since your FastAPI Admin SDK bypasses rules.
+
+Fallback deny: kept /{document=**} locked down.
+
+JavaScript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasRole(role) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    // ============================================================
+    // CORE IDENTITY
+    // ============================================================
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // ============================================================
+    // 1. PELO — COMMUNITY SAFETY + WASTE MANAGEMENT
+    // ============================================================
+    match /collectors/{collectorId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && (request.auth.uid == collectorId || request.resource.data.userId == request.auth.uid);
+      allow delete: if false;
+    }
+    match /entries/{entryId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+    match /quantum_audits/{auditId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+    match /payment_audits/{auditId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+    match /carbon_credits/{creditId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+    match /quantum_state/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ============================================================
+    // 2. SALARYPLAN — FINANCIAL INTELLIGENCE
+    // ============================================================
+    match /salary_users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    match /salary_plans/{planId} {
+      allow read, update, delete: if isSignedIn() && request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+    match /salary_audits/{auditId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+    }
+    match /debts/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    match /borrows/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    match /lends/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // ============================================================
+    // 3. LUVUNO QUANTUM OS
+    // ============================================================
+    match /luvuno_sessions/{sessionId} {
+      allow read, update: if isSignedIn() && request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+    match /luvuno_audits/{auditId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+    }
+
+    // ============================================================
+    // 4. KHENSANI AI — EDUCATION STACK
+    // ============================================================
+    match /classes/{classId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+
+      match /students/{studentId} {
+        allow read: if isSignedIn();
+        allow create, update: if isSignedIn()
+          && (request.auth.uid == studentId || hasRole('teacher'));
+        allow delete: if hasRole('teacher');
+      }
+    }
+    match /teacher_videos/{videoId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+    }
+    match /teacher_work/{workId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+    }
+    match /teacher_documents/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+    }
+    match /teacher_student_links/{linkId} {
+      allow read: if isSignedIn()
+        && (resource.data.teacherUid == request.auth.uid
+            || resource.data.studentUid == request.auth.uid
+            || hasRole('teacher'));
+      allow create: if isSignedIn()
+        && (request.resource.data.teacherUid == request.auth.uid || hasRole('teacher'));
+      allow update, delete: if isSignedIn()
+        && (resource.data.teacherUid == request.auth.uid || hasRole('teacher'));
+    }
+    match /student_videos/{videoId} {
+      allow read: if isSignedIn()
+        && (resource.data.studentUid == request.auth.uid || hasRole('teacher'));
+      allow create: if isSignedIn()
+        && request.resource.data.studentUid == request.auth.uid;
+      allow update: if isSignedIn()
+        && (request.auth.uid == resource.data.studentUid || hasRole('teacher'));
+      allow delete: if hasRole('teacher');
+    }
+
+    // ============================================================
+    // 5. PELO v2.3.2 — WASTE ENGINE, INDUSTRIAL, DRIVER & VERIFY
+    // ============================================================
+    match /certificates/{certHash} {
+      allow read, write: if false;
+    }
+    match /containers/{containerId} {
+      allow read, write: if false;
+    }
+    match /generators/{generatorId} {
+      allow read, write: if false;
+    }
+    match /idempotency_keys/{keyId} {
+      allow read, write: if false;
+    }
+    match /audit_logs/{logId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+    match /pelo_master_ledger/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.popiaConsent == true;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.popiaConsent == true;
+      allow delete: if false;
+    }
+    match /drivers/{driverId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && (request.auth.uid == driverId || request.resource.data.userId == request.auth.uid);
+      allow delete: if false;
+    }
+    match /suppliers/{supplierId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && (request.auth.uid == supplierId || request.resource.data.ownerUid == request.auth.uid);
+      allow delete: if false;
+    }
+    match /driver_proofs/{proofId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.driverId is string
+        && request.resource.data.downloadURL is string
+        && request.resource.data.uploadedBy == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ============================================================
+    // 6. TENSORA / MOLECULEMIND — DRUG DISCOVERY
+    // ============================================================
+    match /moleculemind/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+    match /quantum_predictions/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ============================================================
+    // 7. BLACKSKY QPAY + QMAPS
+    // ============================================================
+    match /transactions/{txnId} {
+      allow read: if isSignedIn()
+        && (resource.data.userId == request.auth.uid
+            || resource.data.senderUid == request.auth.uid
+            || resource.data.recipientUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && (request.resource.data.userId == request.auth.uid
+            || request.resource.data.senderUid == request.auth.uid);
+      allow update, delete: if false;
+    }
+    match /qmaps_locations/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ============================================================
+    // 8. SEBENZA — CLIENT ACCESS DENIED
+    // All reads and writes go through the FastAPI backend
+    // (Firebase Admin SDK bypasses these rules by design).
+    // ============================================================
+    match /providers/{providerId} {
+      allow read, write: if false;
+    }
+    match /ads/{adId} {
+      allow read, write: if false;
+    }
+    match /ad_submissions/{subId} {
+      allow read, write: if false;
+    }
+    match /quotes/{quoteId} {
+      allow read, write: if false;
+    }
+
+    // ============================================================
+    // 9. FALLBACK DENY FOR UNMATCHED COLLECTIONS
+    // ============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+Quick check before you publish
+If any older client writes to entries, transactions, drivers, or suppliers omit userId / ownerUid / uploadedBy, either add those fields in the backend/client write or relax that one collection's create check to match your exact schema.
+
+Make sure your index.html FIREBASE_CONFIG uses the mindflow-ai-education values you pasted (apiKey, authDomain, projectId, appId).
+
+Ready for the backend (main.py) rewrite next?
+
+import os
+
+import math
+
+import smtplib
+
+from datetime import datetime, timezone
+
+from email.message import EmailMessage
+
+from typing import List, Optional
+
+
+
+import firebase_admin
+
+from firebase_admin import credentials, firestore, auth as firebase_auth
+
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Depends, status, Request
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+
+from pydantic import BaseModel, Field, field_validator
+
+from dotenv import load_dotenv
+
+from slowapi import Limiter, _rate_limit_exceeded_handler
+
+from slowapi.util import get_remote_address
+
+from slowapi.errors import RateLimitExceeded
+
+from fastapi_idempotency_key import IdempotencyMiddleware, MemoryBackend
+
+
+
+load_dotenv()
+
+
+
+# --- Firebase Initialization ---
+
+if not firebase_admin._apps:
+
+cred_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_PATH", "serviceAccountKey.json")
+
+if os.path.exists(cred_path):
+
+cred = credentials.Certificate(cred_path)
+
+firebase_admin.initialize_app(cred)
+
+else:
+
+firebase_admin.initialize_app()
+
+
+
+db = firestore.client()
+
+
+
+app = FastAPI(title="Sebenza API", version="1.0.0")
+
+
+
+# --- Rate Limiting ---
+
+limiter = Limiter(key_func=get_remote_address, default_limits=["200/hour"])
+
+app.state.limiter = limiter
+
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+
+
+# --- Idempotency ---
+
+idempotency_backend = MemoryBackend()
+
+
+
+# --- CORS ---
+
+ALLOWED_ORIGINS = [
+
+origin.strip()
+
+for origin in os.getenv(
+
+"ALLOWED_ORIGINS",
+
+"https://sebenza-app.onrender.com",
+
+).split(",")
+
+if origin.strip()
+
+]
+
+
+
+app.add_middleware(
+
+CORSMiddleware,
+
+allow_origins=ALLOWED_ORIGINS,
+
+allow_credentials=True,
+
+allow_methods=["GET", "POST", "PATCH"],
+
+allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+
+)
+
+
+
+app.add_middleware(
+
+IdempotencyMiddleware,
+
+backend=idempotency_backend,
+
+header_name="Idempotency-Key",
+
+default_ttl=86400,
+
+enforce_methods=("POST", "PATCH"),
+
+)
+
+
+
+COMMISSION_RATE = 0.10
+
+
+
+# --- Admin notification recipients (both) ---
+
+ADMIN_NOTIFY_EMAILS = [
+
+"salaryplantec@gmail.com",
+
+"mindtech.industriesai@gmail.com",
+
+]
+
+# Kept for response payload compatibility
+
+ADMIN_NOTIFY_EMAIL = ADMIN_NOTIFY_EMAILS[0]
+
+
+
+# --- Auth ---
+
+security = HTTPBearer(auto_error=False)
+
+
+
+
+
+async def require_admin(
+
+credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+
+) -> dict:
+
+if credentials is None or not credentials.credentials:
+
+raise HTTPException(
+
+status_code=status.HTTP_401_UNAUTHORIZED,
+
+detail="Missing authentication token",
+
+)
+
+try:
+
+decoded = firebase_auth.verify_id_token(credentials.credentials)
+
+except Exception:
+
+raise HTTPException(
+
+status_code=status.HTTP_401_UNAUTHORIZED,
+
+detail="Invalid or expired token",
+
+)
+
+if not decoded.get("admin", False):
+
+raise HTTPException(
+
+status_code=status.HTTP_403_FORBIDDEN,
+
+detail="Admin privileges required",
+
+)
+
+return decoded
+
+
+
+
+
+async def require_admin_optional(
+
+credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+
+) -> Optional[dict]:
+
+if credentials is None or not credentials.credentials:
+
+return None
+
+try:
+
+decoded = firebase_auth.verify_id_token(credentials.credentials)
+
+except Exception:
+
+return None
+
+if not decoded.get("admin", False):
+
+return None
+
+return decoded
+
+
+
+
+
+# --- Helpers ---
+
+def _validate_https_url(v: Optional[str]) -> Optional[str]:
+
+if not v:
+
+return v
+
+if not v.startswith(("https://", "http://")):
+
+raise ValueError("URL must start with https:// or http://")
+
+return v
+
+
+
+
+
+# --- Pydantic Models ---
+
+class ProviderRegistration(BaseModel):
+
+fullName: str = Field(..., min_length=2, max_length=100)
+
+businessName: Optional[str] = Field("", max_length=120)
+
+phone: str = Field(..., min_length=7, max_length=20, pattern=r"^[0-9+\-\s()]+$")
+
+whatsapp: Optional[str] = Field("", max_length=20, pattern=r"^[0-9+\-\s()]*$")
+
+socialUrl: Optional[str] = Field("", max_length=300)
+
+group: str = Field("Home & Trade", max_length=50)
+
+categories: List[str] = Field(..., min_length=1, max_length=20)
+
+suburb: str = Field(..., min_length=2, max_length=100)
+
+city: str = Field("Johannesburg", max_length=100)
+
+lat: float = Field(..., ge=-90, le=90)
+
+lng: float = Field(..., ge=-180, le=180)
+
+startingPriceZar: float = Field(0, ge=0, le=1_000_000)
+
+bio: Optional[str] = Field("", max_length=1000)
+
+onCallNow: bool = False
+
+
+
+@field_validator("socialUrl")
+
+@classmethod
+
+def validate_social_url(cls, v):
+
+return _validate_https_url(v)
+
+
+
+
+
+class QuoteRequest(BaseModel):
+
+providerId: str = Field(..., min_length=1, max_length=128)
+
+categoryId: Optional[str] = Field(None, max_length=100)
+
+customerName: str = Field(..., min_length=2, max_length=100)
+
+customerPhone: str = Field(..., min_length=7, max_length=20, pattern=r"^[0-9+\-\s()]+$")
+
+jobDescription: Optional[str] = Field("", max_length=1000)
+
+customerLat: Optional[float] = Field(None, ge=-90, le=90)
+
+customerLng: Optional[float] = Field(None, ge=-180, le=180)
+
+estimatedAmountZar: float = Field(0, ge=0, le=1_000_000)
+
+
+
+
+
+class AdPlacementCreate(BaseModel):
+
+advertiserName: str = Field(..., min_length=2, max_length=120)
+
+title: str = Field(..., min_length=2, max_length=150)
+
+offerText: str = Field(..., min_length=2, max_length=500)
+
+logoUrl: Optional[str] = Field("", max_length=500)
+
+ctaText: str = Field("Claim Offer", max_length=50)
+
+ctaUrl: Optional[str] = Field("", max_length=500)
+
+whatsapp: Optional[str] = Field("", max_length=20, pattern=r"^[0-9+\-\s()]*$")
+
+targetCategories: List[str] = Field(default_factory=list, max_length=20)
+
+suburb: str = Field("All", max_length=100)
+
+lat: Optional[float] = Field(None, ge=-90, le=90)
+
+lng: Optional[float] = Field(None, ge=-180, le=180)
+
+radiusKm: float = Field(25.0, gt=0, le=500)
+
+placementType: str = Field("native_card", pattern=r"^(banner|native_card|boosted_pin)$")
+
+
+
+@field_validator("logoUrl")
+
+@classmethod
+
+def validate_logo_url(cls, v):
+
+return _validate_https_url(v)
+
+
+
+@field_validator("ctaUrl")
+
+@classmethod
+
+def validate_cta_url(cls, v):
+
+return _validate_https_url(v)
+
+
+
+
+
+# --- Helpers ---
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+
+r = 6371.0
+
+p1, p2 = math.radians(lat1), math.radians(lat2)
+
+dp = math.radians(lat2 - lat1)
+
+dl = math.radians(lon2 - lon1)
+
+a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+
+return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+
+
+
+def send_registration_email(provider_id: str, data: dict):
+
+smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+
+smtp_port = int(os.getenv("SMTP_PORT", "587"))
+
+smtp_user = os.getenv("SMTP_USER")
+
+smtp_pass = os.getenv("SMTP_PASS")
+
+
+
+if not smtp_user or not smtp_pass:
+
+print(f"[EMAIL SKIPPED - Configure SMTP_USER/SMTP_PASS] New provider {provider_id}: {data['fullName']}")
+
+return
+
+
+
+maps_link = f"https://www.openstreetmap.org/?mlat={data['lat']}&mlon={data['lng']}#map=16/{data['lat']}/{data['lng']}"
+
+msg = EmailMessage()
+
+msg["Subject"] = f"New Sebenza Provider Registration: {data.get('businessName') or data['fullName']} ({data['suburb']})"
+
+msg["From"] = smtp_user
+
+msg["To"] = ", ".join(ADMIN_NOTIFY_EMAILS)
+
+
+
+body = f"""New Skill Provider Registration on Sebenza
+
+
+
+Provider ID: {provider_id}
+
+Full Name: {data['fullName']}
+
+Business Name: {data.get('businessName') or 'N/A'}
+
+Phone: {data['phone']}
+
+WhatsApp: {data.get('whatsapp') or data['phone']}
+
+Social / Facebook Link: {data.get('socialUrl') or 'Not provided'}
+
+
+
+Group: {data['group']}
+
+Skills / Categories: {', '.join(data['categories'])}
+
+Starting Rate: R{data['startingPriceZar']}
+
+On-Call Available Now: {'Yes' if data.get('onCallNow') else 'No'}
+
+
+
+Area / Suburb: {data['suburb']}, {data['city']}
+
+Pinned Coordinates: {data['lat']}, {data['lng']}
+
+Map Pin Link: {maps_link}
+
+
+
+Bio / Notes:
+
+{data.get('bio') or 'None'}
+
+
+
+Status: Pending ID Verification (verified = False)
+
+"""
+
+msg.set_content(body)
+
+
+
+try:
+
+with smtplib.SMTP(smtp_host, smtp_port) as server:
+
+server.starttls()
+
+server.login(smtp_user, smtp_pass)
+
+server.send_message(msg)
+
+except Exception as exc:
+
+print(f"[EMAIL ERROR] Failed to notify {ADMIN_NOTIFY_EMAILS}: {exc}")
+
+
+
+
+
+# --- Routes ---
+
+@app.get("/api/health")
+
+def health():
+
+return {"ok": True, "service": "sebenza-firestore-api", "commissionRate": COMMISSION_RATE}
+
+
+
+
+
+@app.post("/api/providers/register", status_code=201)
+
+@limiter.limit("5/minute")
+
+def register_provider(request: Request, payload: ProviderRegistration, background_tasks: BackgroundTasks):
+
+doc_ref = db.collection("providers").document()
+
+now_iso = datetime.now(timezone.utc).isoformat()
+
+
+
+record = {
+
+"id": doc_ref.id,
+
+"fullName": payload.fullName.strip(),
+
+"businessName": (payload.businessName or payload.fullName).strip(),
+
+"phone": payload.phone.strip(),
+
+"whatsapp": (payload.whatsapp or payload.phone).strip(),
+
+"socialUrl": (payload.socialUrl or "").strip(),
+
+"group": payload.group.strip(),
+
+"categories": [c.strip().lower() for c in payload.categories],
+
+"suburb": payload.suburb.strip(),
+
+"city": payload.city.strip(),
+
+"lat": payload.lat,
+
+"lng": payload.lng,
+
+"startingPriceZar": payload.startingPriceZar,
+
+"priceLabel": f"From R{int(payload.startingPriceZar)}" if payload.startingPriceZar > 0 else "Quote on request",
+
+"bio": (payload.bio or "").strip(),
+
+"onCallNow": payload.onCallNow,
+
+"verified": False,
+
+"isBoosted": False,
+
+"rating": 5.0,
+
+"jobsCompleted": 0,
+
+"commissionRate": COMMISSION_RATE,
+
+"createdAt": now_iso,
+
+}
+
+
+
+doc_ref.set(record)
+
+background_tasks.add_task(send_registration_email, doc_ref.id, record)
+
+return {"ok": True, "provider": record, "notifiedEmail": ", ".join(ADMIN_NOTIFY_EMAILS)}
+
+
+
+
+
+@app.get("/api/providers")
+
+@limiter.limit("60/minute")
+
+def list_providers(
+
+request: Request,
+
+category: Optional[str] = None,
+
+group: Optional[str] = None,
+
+q: Optional[str] = None,
+
+lat: Optional[float] = None,
+
+lng: Optional[float] = None,
+
+radiusKm: Optional[float] = Query(default=None, gt=0),
+
+includeUnverified: bool = False,
+
+_admin: Optional[dict] = Depends(require_admin_optional),
+
+):
+
+if includeUnverified and not _admin:
+
+raise HTTPException(status_code=403, detail="Admin required for includeUnverified")
+
+
+
+query = db.collection("providers")
+
+if not includeUnverified:
+
+query = query.where("verified", "==", True)
+
+query = query.limit(200)
+
+docs = query.stream()
+
+
+
+results = []
+
+
+
+for doc in docs:
+
+p = doc.to_dict()
+
+if not includeUnverified and not p.get("verified", False):
+
+continue
+
+
+
+if category and category.lower() not in [c.lower() for c in p.get("categories", [])]:
+
+continue
+
+
+
+if group and p.get("group", "").lower() != group.lower():
+
+continue
+
+
+
+if q:
+
+term = q.lower().strip()
+
+haystack = " ".join([
+
+p.get("businessName", ""),
+
+p.get("fullName", ""),
+
+p.get("suburb", ""),
+
+p.get("city", ""),
+
+" ".join(p.get("categories", [])),
+
+]).lower()
+
+if term not in haystack:
+
+continue
+
+
+
+if lat is not None and lng is not None and p.get("lat") is not None and p.get("lng") is not None:
+
+dist = round(haversine_km(lat, lng, float(p["lat"]), float(p["lng"])), 1)
+
+if radiusKm is not None and dist > radiusKm:
+
+continue
+
+p["distanceKm"] = dist
+
+else:
+
+p["distanceKm"] = None
+
+
+
+results.append(p)
+
+
+
+results.sort(
+
+key=lambda item: (
+
+0 if item.get("isBoosted") else 1,
+
+item["distanceKm"] if item["distanceKm"] is not None else 999999,
+
+)
+
+)
+
+return {"providers": results}
+
+
+
+
+
+@app.patch("/api/providers/{provider_id}/verify")
+
+def verify_provider(
+
+provider_id: str,
+
+verified: bool = True,
+
+isBoosted: Optional[bool] = None,
+
+_admin: dict = Depends(require_admin),
+
+):
+
+doc_ref = db.collection("providers").document(provider_id)
+
+snap = doc_ref.get()
+
+if not snap.exists:
+
+raise HTTPException(status_code=404, detail="Provider not found")
+
+
+
+updates = {"verified": verified}
+
+if isBoosted is not None:
+
+updates["isBoosted"] = isBoosted
+
+doc_ref.update(updates)
+
+return {"ok": True, "id": provider_id, **updates}
+
+
+
+
+
+@app.post("/api/quotes", status_code=201)
+
+@limiter.limit("10/minute")
+
+def create_quote(request: Request, payload: QuoteRequest):
+
+prov_snap = db.collection("providers").document(payload.providerId).get()
+
+if not prov_snap.exists:
+
+raise HTTPException(status_code=404, detail="Provider not found")
+
+
+
+provider = prov_snap.to_dict()
+
+amount = payload.estimatedAmountZar or float(provider.get("startingPriceZar", 0))
+
+commission = round(amount * COMMISSION_RATE, 2)
+
+
+
+quote_ref = db.collection("quotes").document()
+
+quote_record = {
+
+"id": quote_ref.id,
+
+"providerId": provider["id"],
+
+"providerName": provider.get("businessName") or provider.get("fullName"),
+
+"categoryId": payload.categoryId or (provider.get("categories") or [None])[0],
+
+"customerName": payload.customerName.strip(),
+
+"customerPhone": payload.customerPhone.strip(),
+
+"jobDescription": (payload.jobDescription or "").strip(),
+
+"customerLat": payload.customerLat,
+
+"customerLng": payload.customerLng,
+
+"estimatedAmountZar": amount,
+
+"commissionRate": COMMISSION_RATE,
+
+"commissionZar": commission,
+
+"providerPayoutZar": round(amount - commission, 2),
+
+"status": "pending",
+
+"createdAt": datetime.now(timezone.utc).isoformat(),
+
+}
+
+quote_ref.set(quote_record)
+
+return {"ok": True, "quote": quote_record}
+
+
+
+
+
+@app.post("/api/ads", status_code=201)
+
+@limiter.limit("5/minute")
+
+def create_ad(
+
+request: Request,
+
+payload: AdPlacementCreate,
+
+_admin: dict = Depends(require_admin),
+
+):
+
+ad_ref = db.collection("ads").document()
+
+ad_record = {
+
+"id": ad_ref.id,
+
+**payload.model_dump(),
+
+"targetCategories": [c.strip().lower() for c in payload.targetCategories],
+
+"status": "active",
+
+"impressions": 0,
+
+"clicks": 0,
+
+"createdAt": datetime.now(timezone.utc).isoformat(),
+
+}
+
+ad_ref.set(ad_record)
+
+return {"ok": True, "ad": ad_record}
+
+
+
+
+
+@app.get("/api/ads")
+
+@limiter.limit("60/minute")
+
+def get_ads(request: Request, category: Optional[str] = None, lat: Optional[float] = None, lng: Optional[float] = None):
+
+docs = db.collection("ads").where("status", "==", "active").stream()
+
+ads = []
+
+for doc in docs:
+
+ad = doc.to_dict()
+
+targets = ad.get("targetCategories", [])
+
+if category and targets and category.lower() not in targets:
+
+continue
+
+if lat is not None and lng is not None and ad.get("lat") is not None and ad.get("lng") is not None:
+
+dist = haversine_km(lat, lng, float(ad["lat"]), float(ad["lng"]))
+
+if dist > float(ad.get("radiusKm", 25)):
+
+continue
+
+ads.append(ad)
+
+return {"ads": ads}-yes sir rewrite remeber verything 100% functional and communicating with 1 another
+
+Both main.py and index.html are rewritten and aligned with mindflow-ai-education and your Firestore rules:
+
+main.py 
+
+PY icon
+main
+ PY 
+Pins Firebase Admin to mindflow-ai-education (via FIREBASE_PROJECT_ID / FIREBASE_SERVICE_ACCOUNT_PATH).
+
+Adds POST /api/ads/submissions (writes pending_review docs to ad_submissions and emails both admin addresses) and PATCH /api/ads/submissions/{submission_id}/approve (admin-gated promotion into ads).
+
+Accepts and enforces popiaConsent, sourceTag, and website honeypot checks on registrations, quotes, and ad submissions.
+
+Expands default ALLOWED_ORIGINS to include mindflow-ai-education.web.app and mindflow-ai-education.firebaseapp.com alongside sebenza-app.onrender.com.
+
+index.html 
+
+HTML icon
+index
+ HTML 
+Embeds your mindflow-ai-education FIREBASE_CONFIG (apiKey, authDomain, projectId, storageBucket, appId).
+
+Keeps all 1,715 lines of the Sebenza UI/motion reel wired to [https://sebenza-backend-ahex.onrender.com](https://sebenza-backend-ahex.onrender.com), POST /api/ads/submissions, Idempotency-Key, POPIA checkboxes, honeypots, and QR ?town=...&skill=...&src=qr pre-fill.
+
+Quick deploy check
+On Render, set FIREBASE_PROJECT_ID=mindflow-ai-education, provide the mindflow-ai-education service account credentials, and set ALLOWED_ORIGINS to match the exact URL where index.html is hosted.
+
+In Firebase Console, ensure Authentication → Sign-in method → Google is enabled and your hosting domain is in Authorized domains.
+
+Sebenza API
+
+1.1.0
+
+OAS 3.1
+
+/openapi.json
+
+
+
+Authorize
+
+default
+
+
+
+
+
+GET
+
+/api/health
+
+Health
+
+
+
+
+
+
+
+POST
+
+/api/providers/register
+
+Register Provider
+
+
+
+
+
+
+
+GET
+
+/api/providers
+
+List Providers
+
+
+
+
+
+
+
+
+
+PATCH
+
+/api/providers/{provider_id}/verify
+
+Verify Provider
+
+
+
+
+
+
+
+
+
+POST
+
+/api/quotes
+
+Create Quote
+
+
+
+
+
+
+
+POST
+
+/api/ads/submissions
+
+Submit Ad
+
+
+
+
+
+
+
+PATCH
+
+/api/ads/submissions/{submission_id}/approve
+
+Approve Ad Submission
+
+
+
+
+
+
+
+
+
+POST
+
+/api/ads
+
+Create Ad
+
+
+
+
+
+
+
+
+
+GET
+
+/api/ads
+
+Get Ads
+
+
+
+
+
+
+
+Schemas
+
+AdPlacementCreateExpand allobject
+
+AdSubmissionCreateExpand allobject
+
+HTTPValidationErrorExpand allobject
+
+ProviderRegistrationExpand allobject
+
+QuoteRequestExpand allobject
+
+ValidationErrorExpand allobject-openin page on front end not clickable rewrire entire html
+
+Rewrote the entire index.html  so the opening curtain, tabs, maps, forms, and Sebenza API v1.1.0 endpoints are all clickable and wired together:   
+main.py
++ 1
+
+HTML icon
+index
+ HTML 
+Opening curtain clickability: Added explicit pointer-events: auto / visibility: visible on #introCurtain, pointer-events: none / visibility: hidden on #introCurtain.hide, and Escape key dismissal alongside the Launch Home & Trade and Register Trade Skill buttons.   
+index.html
+
+API & Admin tab: Added a live API & Admin console wired to /api/health, /openapi.json Swagger link, GET /api/providers?includeUnverified=true, PATCH /api/providers/{provider_id}/verify, and PATCH /api/ads/submissions/{submission_id}/approve using either the pasted Bearer token or the signed-in Google user's Firebase ID token.   
+main.py
++ 1
+
+End-to-end flow: Preserved FIREBASE_CONFIG for mindflow-ai-education, Idempotency-Key headers, POPIA consent, honeypots, and ?view=register&src=qr pre-fill.   
+main.py
++ 1
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sebenza · Home & Trade · Motion Reel</title>
-<link rel="stylesheet" href="https://unpkg.com/l<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -44,6 +2943,8 @@ body{
   position:fixed;
   inset:0;
   z-index:200;
+  pointer-events:auto;
+  visibility:visible;
   background:
     radial-gradient(circle at 18% 22%, rgba(251,146,60,.22), transparent 45%),
     radial-gradient(circle at 82% 76%, rgba(245,197,66,.24), transparent 50%),
@@ -61,6 +2962,7 @@ body{
   transform:translateY(-100%);
   opacity:0;
   pointer-events:none;
+  visibility:hidden;
 }
 .intro-logo-ring{
   width:120px;
@@ -636,6 +3538,7 @@ h2{
     <button data-tab="pro" onclick="go('pro',this)">Professional</button>
     <button data-tab="advert" onclick="go('advert',this)">Advert</button>
     <button data-tab="register" onclick="go('register',this)">Register</button>
+    <button data-tab="api" onclick="go('api',this)">API &amp; Admin</button>
   </div>
 
   <a href="https://wa.me/27603004859" target="_blank" rel="noopener noreferrer" id="sponsorBanner" class="sponsor-banner">
@@ -973,6 +3876,50 @@ h2{
       <div class="status" id="regStatus"></div>
     </form>
   </div>
+
+  <div id="api" class="hd">
+    <h1>Sebenza API <em>v1.1.0</em></h1>
+    <p class="sub">OAS 3.1 live console wired to <code>/openapi.json</code> and admin moderation endpoints.</p>
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="nm">Backend Health &amp; Spec</div>
+          <div class="mt" id="apiHealthText">Checking /api/health...</div>
+        </div>
+        <div class="row">
+          <button type="button" class="bt gh" onclick="checkApiHealth()">Ping Health</button>
+          <a class="bt g" href="https://sebenza-backend-ahex.onrender.com/docs" target="_blank" rel="noopener noreferrer">Open Swagger</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Admin Moderation (Bearer Token)</h2>
+    <form class="fbox" id="adminModForm" onsubmit="runAdminAction(event)">
+      <input id="adminTokenInput" type="password" placeholder="Firebase Admin ID Token (or sign in with Google Admin)">
+      <div class="two">
+        <select id="adminActionSelect" onchange="toggleAdminFields()">
+          <option value="verify">PATCH /api/providers/{id}/verify</option>
+          <option value="approve_ad">PATCH /api/ads/submissions/{id}/approve</option>
+          <option value="list_pending">GET /api/providers?includeUnverified=true</option>
+        </select>
+        <input id="adminTargetId" placeholder="Provider ID or Submission ID">
+      </div>
+      <div class="two" id="adminVerifyOpts">
+        <select id="adminVerifiedVal">
+          <option value="true">verified = true</option>
+          <option value="false">verified = false</option>
+        </select>
+        <select id="adminBoostedVal">
+          <option value="">isBoosted (unchanged)</option>
+          <option value="true">isBoosted = true</option>
+          <option value="false">isBoosted = false</option>
+        </select>
+      </div>
+      <button type="submit" class="bt g" id="adminRunBtn">Execute Admin Endpoint</button>
+      <div class="status" id="adminStatus"></div>
+    </form>
+  </div>
+
 </main>
 
 <footer class="sebenza-footer">
@@ -1185,7 +4132,8 @@ function placeSponsorBanner(activeId) {
     events:   document.getElementById("eventsLiveList"),
     pro:      document.getElementById("proLiveList"),
     advert:   document.getElementById("adForm"),
-    register: document.getElementById("regForm")
+    register: document.getElementById("regForm"),
+    api:      document.getElementById("adminModForm")
   };
 
   var anchor = anchors[activeId];
@@ -1700,6 +4648,8 @@ window.addEventListener("DOMContentLoaded", function () {
   }
   loadLiveProviders();
   loadLiveAds();
+  checkApiHealth();
+  toggleAdminFields();
 });
 
 /* Explicit global exposure — ensures every inline handler resolves
@@ -1718,1480 +4668,78 @@ window.submitQuote = submitQuote;
 window.renderDynamicProviders = renderDynamicProviders;
 window.loadLiveProviders = loadLiveProviders;
 window.loadLiveAds = loadLiveAds;
-</script>
-</body>
-</html>eaflet@1.9.4/dist/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#060911;
-  --surface:#0c1322;
-  --card:#11192d;
-  --card-2:#17223d;
-  --ink:#f8fafc;
-  --muted:#94a3b8;
-  --gold:#f5c542;
-  --gold-2:#d97706;
-  --cyan:#38bdf8;
-  --amber:#fb923c;
-  --emerald:#10b981;
-  --line:rgba(255,255,255,.09);
-  --glow:0 20px 50px rgba(245,197,66,.18);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  min-height:100vh;
-  overflow-x:hidden;
-  padding-bottom:70px;
-}
 
-#introCurtain{
-  position:fixed;
-  inset:0;
-  z-index:200;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(251,146,60,.22), transparent 45%),
-    radial-gradient(circle at 82% 76%, rgba(245,197,66,.24), transparent 50%),
-    radial-gradient(circle at 55% 40%, rgba(56,189,248,.12), transparent 55%),
-    #050811;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:28px;
-  text-align:center;
-  transition:transform .85s cubic-bezier(.77,0,.175,1), opacity .65s ease;
-}
-#introCurtain.hide{
-  transform:translateY(-100%);
-  opacity:0;
-  pointer-events:none;
-}
-.intro-logo-ring{
-  width:120px;
-  height:120px;
-  border-radius:28px;
-  background:#050505;
-  border:2px solid var(--gold);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 0 65px rgba(245,197,66,.32), 0 0 28px rgba(251,146,60,.2);
-  animation:introFloat 3.4s ease-in-out infinite;
-  margin-bottom:22px;
-  overflow:hidden;
-  padding:0;
-}
-.intro-logo-ring img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-}
-@keyframes introFloat{
-  0%,100%{transform:translateY(0) scale(1)}
-  50%{transform:translateY(-8px) scale(1.03)}
-}
-.intro-kicker{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2.4px;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:10px;
-}
-.intro-headline{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(30px,7vw,58px);
-  font-weight:700;
-  line-height:1.05;
-  max-width:760px;
-  letter-spacing:-.02em;
-  margin-bottom:14px;
-}
-.intro-headline span{
-  background:linear-gradient(90deg,#ffffff 0%,var(--gold) 52%,var(--amber) 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.intro-sub{
-  max-width:580px;
-  font-size:14px;
-  line-height:1.6;
-  color:var(--muted);
-  margin-bottom:24px;
-}
-.intro-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:40;
-  background:rgba(6,9,17,.84);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-}
-.hdr-inner{
-  max-width:940px;
-  margin:0 auto;
-  padding:10px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.brand-wrap{display:flex;align-items:center;gap:11px;cursor:pointer}
-.brand-logo-box{
-  width:48px;
-  height:48px;
-  border-radius:13px;
-  background:#050505;
-  border:1.5px solid var(--gold);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  padding:0;
-  box-shadow:0 0 22px rgba(245,197,66,.28);
-  flex-shrink:0;
-}
-.brand-logo-box img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-}
-.brand-name{
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:700;
-  font-size:17px;
-  letter-spacing:-.01em;
-  line-height:1.1;
-}
-.brand-tag{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.4px}
-.hdr-right{display:flex;align-items:center;gap:8px}
-.pill-badge{
-  background:rgba(245,197,66,.14);
-  border:1px solid rgba(245,197,66,.4);
-  color:var(--gold);
-  font-size:10.5px;
-  font-weight:800;
-  padding:5px 10px;
-  border-radius:999px;
-  white-space:nowrap;
-}
-
-.marquee-strip{
-  background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(251,146,60,.12),rgba(56,189,248,.1));
-  border-bottom:1px solid var(--line);
-  overflow:hidden;
-  white-space:nowrap;
-  padding:7px 0;
-}
-.marquee-track{
-  display:inline-flex;
-  gap:28px;
-  animation:marqueeMove 24s linear infinite;
-  font-size:11.5px;
-  font-weight:700;
-  color:#e2e8f0;
-}
-.marquee-track span b{color:var(--gold)}
-@keyframes marqueeMove{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-
-main{max-width:940px;margin:0 auto;padding:18px 16px 0}
-
-.tabs{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding-bottom:6px;
-  margin-bottom:18px;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{
-  flex-shrink:0;
-  background:var(--card);
-  border:1px solid var(--line);
-  color:#cbd5e1;
-  padding:10px 15px;
-  border-radius:999px;
-  font-size:12.5px;
-  font-weight:700;
-  font-family:inherit;
-  cursor:pointer;
-  transition:all .22s ease;
-  white-space:nowrap;
-}
-.tabs button:hover{border-color:rgba(245,197,66,.45);color:#fff;transform:translateY(-1px)}
-.tabs button.on{
-  background:linear-gradient(135deg,var(--gold),var(--gold-2));
-  color:#060911;
-  border-color:transparent;
-  box-shadow:0 6px 20px rgba(245,197,66,.28);
-}
-
-.trade-stage{
-  position:relative;
-  border-radius:22px;
-  overflow:hidden;
-  border:1px solid rgba(245,197,66,.34);
-  background:linear-gradient(135deg,#0f172a 0%,#1d1a11 52%,#0b1324 100%);
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:0 24px 60px rgba(0,0,0,.48);
-}
-.stage-glow{
-  position:absolute;
-  width:300px;height:300px;border-radius:50%;filter:blur(70px);
-  pointer-events:none;animation:orbDrift 8s ease-in-out infinite alternate;
-}
-.stage-glow.one{background:rgba(245,197,66,.2);top:-90px;right:-60px}
-.stage-glow.two{background:rgba(251,146,60,.16);bottom:-110px;left:-60px;animation-delay:-3s}
-@keyframes orbDrift{
-  0%{transform:translate(0,0) scale(1)}
-  100%{transform:translate(-18px,16px) scale(1.1)}
-}
-.stage-grid{
-  position:relative;z-index:2;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;
-}
-.stage-kicker{
-  font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:6px;
-}
-h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(26px,4.8vw,38px);
-  font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px;
-}
-h1 em{font-style:normal;color:var(--gold)}
-h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:17px;font-weight:700;color:#fff;margin:22px 0 11px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:14px}
-
-.motion-reel{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.reel-card{
-  border-radius:16px;
-  padding:13px;
-  border:1px solid rgba(255,255,255,.12);
-  position:relative;
-  overflow:hidden;
-  min-height:112px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  cursor:pointer;
-  transition:transform .28s ease,border-color .28s ease;
-}
-.reel-card:hover{transform:translateY(-4px) scale(1.015);border-color:var(--gold)}
-.reel-card.t1{background:linear-gradient(145deg,#192b4d,#0b1324)}
-.reel-card.t2{background:linear-gradient(145deg,#33220a,#140e06)}
-.reel-card.t3{background:linear-gradient(145deg,#2e1810,#140b08)}
-.reel-card.t4{background:linear-gradient(145deg,#0d2a38,#071620)}
-.pan-layer{
-  position:absolute;
-  inset:-35%;
-  background:radial-gradient(circle at 30% 30%, rgba(245,197,66,.18), transparent 45%),
-             radial-gradient(circle at 75% 70%, rgba(56,189,248,.14), transparent 45%);
-  animation:panShift 7s ease-in-out infinite alternate;
-  pointer-events:none;
-}
-@keyframes panShift{
-  0%{transform:translate(-8%,-6%) scale(1)}
-  100%{transform:translate(8%,6%) scale(1.08)}
-}
-.reel-top,.reel-bot{position:relative;z-index:2}
-.reel-icon{font-size:23px;display:inline-block;animation:iconPulse 2.8s ease-in-out infinite}
-@keyframes iconPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.08)}}
-.reel-title{font-size:12.5px;font-weight:800;color:#fff;margin-top:4px}
-.reel-sub{font-size:10.5px;color:#cbd5e1}
-
-.sponsor-banner{
-  background:
-    radial-gradient(circle at 12% 50%,rgba(245,197,66,.14),transparent 42%),
-    linear-gradient(125deg,#111b33 0%,#1d2948 55%,#271e0b 100%);
-  border:1.5px solid rgba(245,197,66,.58);
-  border-radius:20px;
-  width:min(100%,900px);
-  margin:16px auto 24px;
-  padding:18px 20px;
-  display:flex;
-  flex-direction:row;
-  align-items:center;
-  justify-content:flex-start;
-  gap:18px;
-  text-align:left;
-  text-decoration:none;
-  color:#fff;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  box-shadow:0 18px 48px rgba(0,0,0,.36),0 0 30px rgba(245,197,66,.13);
-  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
-}
-.sponsor-banner::after{
-  content:'';
-  position:absolute;
-  z-index:0;
-  inset:0;
-  border-radius:inherit;
-  pointer-events:none;
-  background:linear-gradient(105deg,transparent 25%,rgba(245,197,66,.13) 50%,transparent 75%);
-  background-size:220% 100%;
-  animation:sponsorShine 5s ease-in-out infinite;
-}
-@keyframes sponsorShine{
-  0%{background-position:120% 0}
-  100%{background-position:-120% 0}
-}
-.sponsor-banner:hover{
-  transform:translateY(-3px);
-  border-color:var(--gold);
-  box-shadow:0 22px 56px rgba(0,0,0,.42),0 0 38px rgba(245,197,66,.22);
-}
-.sponsor-logo-wrap{
-  position:relative;
-  z-index:3;
-  width:112px;
-  height:112px;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:visible;
-  padding:0;
-  flex-shrink:0;
-  perspective:600px;
-}
-.sponsor-logo{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-  filter:drop-shadow(0 5px 10px rgba(0,0,0,.65))
-         drop-shadow(0 0 13px rgba(245,197,66,.42))
-         drop-shadow(0 0 24px rgba(56,189,248,.2));
-  transform-origin:center center;
-  animation:kdLogoRotate 7s linear infinite;
-  will-change:transform;
-}
-@keyframes kdLogoRotate{
-  0%{transform:rotateY(0deg) rotateZ(0deg) scale(1)}
-  25%{transform:rotateY(90deg) rotateZ(1.5deg) scale(1.04)}
-  50%{transform:rotateY(180deg) rotateZ(0deg) scale(1.06)}
-  75%{transform:rotateY(270deg) rotateZ(-1.5deg) scale(1.04)}
-  100%{transform:rotateY(360deg) rotateZ(0deg) scale(1)}
-}
-.sponsor-body{
-  flex:1;
-  min-width:0;
-  position:relative;
-  z-index:2;
-}
-.sponsor-kicker{
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:6px;
-}
-.sponsor-title{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(15px,2.2vw,19px);
-  font-weight:700;
-  color:#fff;
-  line-height:1.3;
-}
-.sponsor-sub{
-  font-size:12px;
-  color:#cbd5e1;
-  margin-top:5px;
-  line-height:1.5;
-}
-.sponsor-dots{
-  display:flex;
-  justify-content:flex-start;
-  gap:6px;
-  margin-top:10px;
-}
-.sponsor-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.28)}
-.sponsor-dot.on{width:19px;background:var(--gold)}
-.sponsor-banner #sponsorCta{
-  position:relative;
-  z-index:2;
-  flex-shrink:0;
-  min-width:104px;
-  white-space:nowrap;
-}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cat{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:14px 10px;text-align:center;font-size:12px;font-weight:700;color:#e2e8f0;
-  cursor:pointer;transition:all .2s ease;
-}
-.cat:hover{border-color:rgba(245,197,66,.5);transform:translateY(-2px);background:var(--card-2)}
-.cat.sel{background:rgba(245,197,66,.16);border-color:var(--gold);color:var(--gold)}
-.cat span{display:block;font-size:21px;margin-bottom:5px}
-
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:15px;margin-bottom:10px;transition:transform .22s ease,border-color .22s ease;
-}
-.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
-.card.g{border-color:rgba(245,197,66,.45);background:linear-gradient(165deg,#172038 0%,#1d190e 100%)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.f{display:flex;gap:12px;align-items:center;flex:1}
-.av{
-  width:46px;height:46px;border-radius:13px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-2));
-  color:#060911;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:13.5px;flex-shrink:0;
-}
-.nm{font-size:14.5px;font-weight:800;color:#fff}
-.mt{font-size:11.5px;color:var(--muted);margin-top:2px}
-.ch{
-  display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
-  background:rgba(255,255,255,.08);color:#cbd5e1;margin-right:4px;margin-top:5px;
-}
-.ch.v{background:rgba(16,185,129,.18);color:#34d399}
-.ch.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
-.ch.b{background:rgba(56,189,248,.18);color:#7dd3fc}
-.ch.ex{background:rgba(148,163,184,.18);color:#94a3b8}
-.pr{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);font-size:14.5px;white-space:nowrap}
-
-.pf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}
-.pf div{
-  aspect-ratio:1.25;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  font-size:22px;border:1px solid rgba(255,255,255,.08);transition:transform .25s ease;
-}
-.pf div:hover{transform:scale(1.04)}
-
-.nt{
-  background:linear-gradient(135deg,#111b33,#0b1120);border:1px solid rgba(245,197,66,.3);
-  color:#e2e8f0;border-radius:16px;padding:16px;font-size:12.5px;line-height:1.6;margin:18px 0;
-}
-.nt b{color:var(--gold)}
-
-.hd{display:none}
-.bt{
-  padding:10px 13px;border:0;border-radius:10px;font-weight:800;font-family:inherit;
-  font-size:12.5px;cursor:pointer;text-decoration:none;text-align:center;
-  display:inline-block;transition:transform .18s ease,filter .18s ease;
-}
-.bt:hover{transform:translateY(-1px);filter:brightness(1.05)}
-.bt.g{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#060911}
-.bt.gh{background:rgba(255,255,255,.09);color:#f8fafc;border:1px solid var(--line)}
-.bt[disabled]{opacity:.55;cursor:not-allowed;transform:none;filter:none}
-
-.map-box{height:250px;border-radius:16px;border:1px solid rgba(245,197,66,.3);margin:12px 0;z-index:1}
-.bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.bar input,.bar select,.fbox input,.fbox select,.fbox textarea,.modal input,.modal textarea{
-  width:100%;padding:11px 12px;border:1px solid rgba(255,255,255,.14);border-radius:11px;
-  font-family:inherit;font-size:13px;background:#0a1020;color:#fff;
-}
-.bar input,.bar select{width:auto;flex:1;min-width:120px}
-.fbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.status{font-size:12.5px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#e0f2fe;display:none}
-.status.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#fecaca}
-.share-box{background:rgba(245,197,66,.1);border:1px dashed rgba(245,197,66,.5);border-radius:12px;padding:11px 13px;font-size:12px;word-break:break-all;color:#fef08a;margin-bottom:12px}
-
-.modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
-.modal-bg.open{display:flex}
-.modal{background:var(--card);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
-
-.sebenza-footer{
-  width:min(100%,940px);
-  margin:28px auto 0;
-  padding:18px 16px 34px;
-  text-align:center;
-}
-.footer-rule{
-  width:min(100%,240px);
-  height:1px;
-  margin:0 auto 18px;
-  background:linear-gradient(90deg,transparent,rgba(245,197,66,.7),rgba(56,189,248,.65),transparent);
-}
-.footer-credit{
-  color:#cbd5e1;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.55px;
-}
-.footer-credit a{text-decoration:none}
-.mindtech-light{
-  display:inline-block;
-  font-weight:900;
-  letter-spacing:.7px;
-  background:linear-gradient(100deg,#f5c542 0%,#fff2b3 28%,#38bdf8 56%,#f5c542 82%,#fff2b3 100%);
-  background-size:220% auto;
-  background-position:0% center;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 7px rgba(56,189,248,.34));
-  animation:mindtechLightSweep 3.8s linear infinite;
-}
-@keyframes mindtechLightSweep{
-  0%{background-position:0% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
-  50%{filter:drop-shadow(0 0 12px rgba(56,189,248,.72))}
-  100%{background-position:220% center;filter:drop-shadow(0 0 5px rgba(245,197,66,.35))}
-}
-.footer-dot{color:var(--gold);padding:0 5px}
-
-@media(max-width:680px){
-  .stage-grid{grid-template-columns:1fr}
-  .grid,.two{grid-template-columns:1fr 1fr}
-  .sponsor-banner{
-    flex-direction:column;
-    text-align:center;
-    padding:16px 14px;
-    gap:10px;
-    margin:14px auto 22px;
-  }
-  .sponsor-logo-wrap{width:96px;height:96px}
-  .sponsor-body{width:100%}
-  .sponsor-dots{justify-content:center}
-  .sponsor-banner #sponsorCta{width:100%;max-width:220px}
-  .sebenza-footer{padding-bottom:26px}
-}
-@media(prefers-reduced-motion:reduce){
-  .sponsor-banner::after,.sponsor-logo,.mindtech-light{animation:none}
-}
-</style>
-</head>
-<body>
-
-<div id="introCurtain">
-  <div class="intro-logo-ring">
-    <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
-  </div>
-  <div class="intro-kicker">SEBENZA · HOME &amp; TRADE SHOWREEL</div>
-  <div class="intro-headline">Built for the Hustle. <span>Trusted Everywhere.</span></div>
-  <p class="intro-sub">Fast-response plumbers, electricians, builders, mobile mechanics, solar crews, and home pros—pinned live on the map with instant quotes and a flat 10% platform commission.</p>
-  <div class="intro-actions">
-    <button class="bt g" id="introLaunchBtn" style="padding:12px 22px;font-size:13.5px">Launch Home &amp; Trade</button>
-    <button class="bt gh" id="introRegisterBtn" style="padding:12px 18px;font-size:13.5px">Register Trade Skill</button>
-  </div>
-</div>
-
-<header>
-  <div class="hdr-inner">
-    <div class="brand-wrap" id="brandHomeLink">
-      <div class="brand-logo-box">
-        <img src="https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png" alt="Sebenza Logo">
-      </div>
-      <div>
-        <div class="brand-name">Sebenza</div>
-        <div class="brand-tag">HOME &amp; TRADE · 10% COMMISSION</div>
-      </div>
-    </div>
-    <div class="hdr-right">
-      <span class="pill-badge" id="locBadge">JHB</span>
-      <button class="bt gh" style="padding:6px 10px;font-size:11px" id="openIntroBtn">Intro</button>
-    </div>
-  </div>
-  <div class="marquee-strip">
-    <div class="marquee-track">
-      <span><b>PLUMBERS &amp; GEYSERS</b> · Fast call-outs across Gauteng</span>
-      <span><b>MOBILE MECHANICS</b> · Roadside &amp; driveway diagnostics</span>
-      <span><b>SOLAR &amp; ELECTRICAL</b> · Inverter installs, COC &amp; fault-finding</span>
-      <span><b>CONSTRUCTION &amp; RENOVATIONS</b> · Brickwork, tiling, roofing &amp; paint</span>
-      <span><b>PLUMBERS &amp; GEYSERS</b> · Fast call-outs across Gauteng</span>
-      <span><b>MOBILE MECHANICS</b> · Roadside &amp; driveway diagnostics</span>
-      <span><b>SOLAR &amp; ELECTRICAL</b> · Inverter installs, COC &amp; fault-finding</span>
-      <span><b>CONSTRUCTION &amp; RENOVATIONS</b> · Brickwork, tiling, roofing &amp; paint</span>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="tabs">
-    <button class="on" data-tab="trade" onclick="go('trade',this)">Home &amp; Trade</button>
-    <button data-tab="home" onclick="go('home',this)">Home</button>
-    <button data-tab="creative" onclick="go('creative',this)">Creative</button>
-    <button data-tab="events" onclick="go('events',this)">Events</button>
-    <button data-tab="pro" onclick="go('pro',this)">Professional</button>
-    <button data-tab="advert" onclick="go('advert',this)">Advert</button>
-    <button data-tab="register" onclick="go('register',this)">Register</button>
-  </div>
-
-  <a href="https://wa.me/27603004859" target="_blank" rel="noopener" id="sponsorBanner" class="sponsor-banner">
-    <div class="sponsor-logo-wrap">
-      <img id="sponsorLogo" src="https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png" alt="KD Concepts Logo" class="sponsor-logo">
-    </div>
-    <div class="sponsor-body">
-      <div class="sponsor-kicker" id="sponsorKicker">SPONSORED PARTNER · KD CONCEPTS</div>
-      <div class="sponsor-title" id="sponsorTitle">KD Concepts — Tech-Research &amp; Market Intelligence Consultancy</div>
-      <div class="sponsor-sub" id="sponsorTagline">Research · Market Intelligence · Strategic Advisory</div>
-      <div class="sponsor-dots" id="sponsorDots"></div>
-    </div>
-    <span class="bt g" id="sponsorCta">WhatsApp</span>
-  </a>
-
-  <div id="trade">
-    <section class="trade-stage">
-      <div class="stage-glow one"></div>
-      <div class="stage-glow two"></div>
-      <div class="stage-grid">
-        <div>
-          <div class="stage-kicker">LIVE TRADE MOTION · 18 SPECIALTIES</div>
-          <h1>Home &amp; Trade <em>in Full Motion.</em></h1>
-          <p class="sub">Plumbers, electricians, builders, mobile mechanics, solar, security — everything fixed fast with verified local pros and instant quote requests.</p>
-          <div class="row" style="justify-content:flex-start">
-            <button class="bt g" onclick="go('register',document.querySelector('[data-tab=register]'))">List Your Trade</button>
-            <button class="bt gh" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Quick Trade Quote</button>
-          </div>
-        </div>
-        <div class="motion-reel">
-          <div class="reel-card t1" onclick="selectTradeReel('Plumbers',this)">
-            <div class="pan-layer"></div>
-            <div class="reel-top"><span class="reel-icon">🔧</span></div>
-            <div class="reel-bot"><div class="reel-title">Plumbing &amp; Geysers</div><div class="reel-sub">Leaks · Burst pipes · Valves</div></div>
-          </div>
-          <div class="reel-card t2" onclick="selectTradeReel('Electricians',this)">
-            <div class="pan-layer"></div>
-            <div class="reel-top"><span class="reel-icon">⚡</span></div>
-            <div class="reel-bot"><div class="reel-title">Power &amp; Faults</div><div class="reel-sub">DB boards · Plugs · Tripping</div></div>
-          </div>
-          <div class="reel-card t3" onclick="selectTradeReel('Mobile services',this)">
-            <div class="pan-layer"></div>
-            <div class="reel-top"><span class="reel-icon">🚚</span></div>
-            <div class="reel-bot"><div class="reel-title">Mobile Mechanics</div><div class="reel-sub">Brakes · Service · On-site</div></div>
-          </div>
-          <div class="reel-card t4" onclick="selectTradeReel('Solar',this)">
-            <div class="pan-layer"></div>
-            <div class="reel-top"><span class="reel-icon">☀️</span></div>
-            <div class="reel-bot"><div class="reel-title">Solar &amp; Backup</div><div class="reel-sub">Inverters · Panels · Lithium</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <h2>All trade services</h2>
-    <div class="grid" id="tradeCatGrid">
-      <div class="cat" onclick="filterTabSkill('trade','Plumbers',this)"><span>🔧</span>Plumbers</div>
-      <div class="cat" onclick="filterTabSkill('trade','Electricians',this)"><span>⚡</span>Electricians</div>
-      <div class="cat" onclick="filterTabSkill('trade','Construction',this)"><span>🧱</span>Construction</div>
-      <div class="cat" onclick="filterTabSkill('trade','Mobile services',this)"><span>🚚</span>Mobile services</div>
-      <div class="cat" onclick="filterTabSkill('trade','Appliance repair',this)"><span>❄️</span>Appliance repair</div>
-      <div class="cat" onclick="filterTabSkill('trade','Garden & cleaning',this)"><span>🌿</span>Garden &amp; cleaning</div>
-      <div class="cat" onclick="filterTabSkill('trade','Security',this)"><span>🔒</span>Security</div>
-      <div class="cat" onclick="filterTabSkill('trade','Solar',this)"><span>☀️</span>Solar</div>
-      <div class="cat" onclick="filterTabSkill('trade','Water tanks',this)"><span>🚰</span>Water tanks</div>
-      <div class="cat" onclick="filterTabSkill('trade','Painting',this)"><span>🎨</span>Painting</div>
-      <div class="cat" onclick="filterTabSkill('trade','Roofing',this)"><span>🏠</span>Roofing</div>
-      <div class="cat" onclick="filterTabSkill('trade','Locksmiths',this)"><span>🔑</span>Locksmiths</div>
-      <div class="cat" onclick="filterTabSkill('trade','Pest control',this)"><span>🐜</span>Pest control</div>
-      <div class="cat" onclick="filterTabSkill('trade','Movers',this)"><span>🚛</span>Movers</div>
-      <div class="cat" onclick="filterTabSkill('trade','Window & glass',this)"><span>🪟</span>Window &amp; glass</div>
-      <div class="cat" onclick="filterTabSkill('trade','Carpet cleaning',this)"><span>🧹</span>Carpet cleaning</div>
-      <div class="cat" onclick="filterTabSkill('trade','Garage doors',this)"><span>🚪</span>Garage doors</div>
-      <div class="cat" onclick="filterTabSkill('trade','Carpentry',this)"><span>🔨</span>Carpentry</div>
-    </div>
-
-    <div id="tradeLiveList"></div>
-
-    <h2>Top rated in Johannesburg <span class="ch ex" style="margin-top:0">Example</span></h2>
-    <div class="card g"><div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · 12 jobs · From R350 call-out</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">ME</div><div style="flex:1"><div class="nm">Mokoena Electrical</div><div class="mt">Ivory Park · 31 jobs · From R400</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.7</span></div></div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000007">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_me','Mokoena Electrical',400)">Get quote</button></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">SM</div><div style="flex:1"><div class="nm">Solar Mates</div><div class="mt">Sandton · 47 installs · From R8,500</div><div><span class="ch ex">Example</span><span class="ch b">Insured</span></div></div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000008">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sm','Solar Mates',8500)">Get quote</button></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">SB</div><div style="flex:1"><div class="nm">Secure Build</div><div class="mt">Randburg · 89 jobs · From R2,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000009">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sb','Secure Build',2800)">Get quote</button></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">PW</div><div style="flex:1"><div class="nm">Pure Water Tanks</div><div class="mt">Kempton Park · 55 jobs · From R1,800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.6</span></div></div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000010">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_pw','Pure Water Tanks',1800)">Get quote</button></div>
-    </div>
-    <div class="nt"><b>Sebenza Standard.</b> 10% flat commission. Every provider ID-verified before they can quote.</div>
-  </div>
-
-  <div id="home" class="hd">
-    <h1>Every Skill. Every Street. <em>Live on the Map.</em></h1>
-    <p class="sub">Discover verified local talent across Home &amp; Trade, Creative, Events, and Professional services.</p>
-    <div class="grid">
-      <div class="cat" onclick="go('trade',document.querySelector('[data-tab=trade]'))"><span>🔧</span>Home &amp; Trade</div>
-      <div class="cat" onclick="go('creative',document.querySelector('[data-tab=creative]'))"><span>🎨</span>Creative</div>
-      <div class="cat" onclick="go('events',document.querySelector('[data-tab=events]'))"><span>🍲</span>Events</div>
-      <div class="cat" onclick="go('pro',document.querySelector('[data-tab=pro]'))"><span>⚖️</span>Professional</div>
-      <div class="cat" onclick="go('advert',document.querySelector('[data-tab=advert]'))"><span>📣</span>Advert</div>
-      <div class="cat" onclick="go('register',document.querySelector('[data-tab=register]'))"><span>📍</span>Register</div>
-    </div>
-
-    <h2>Live Geolocation Map</h2>
-    <div class="bar">
-      <input id="homeSearch" placeholder="Search skill, suburb, or name..." oninput="renderDynamicProviders()">
-      <select id="homeRadius" onchange="loadLiveProviders()">
-        <option value="">Any distance</option>
-        <option value="15">Within 15 km</option>
-        <option value="30">Within 30 km</option>
-        <option value="60">Within 60 km</option>
-      </select>
-      <button class="bt gh" onclick="locateUser()">My GPS</button>
-    </div>
-    <div id="homeMap" class="map-box"></div>
-    <div id="liveProviderFeed"></div>
-
-    <h2>Featured this week <span class="ch ex" style="margin-top:0">Example</span></h2>
-    <div class="card g">
-      <div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · Tattoo artist · 84 tattoos</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div><div class="pr">R800</div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button></div>
-    </div>
-    <div class="card">
-      <div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · Cake designer · 140 cakes</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div><div class="pr">R450</div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button></div>
-    </div>
-    <div class="card">
-      <div class="f"><div class="av">TP</div><div style="flex:1"><div class="nm">Thabo's Plumbing</div><div class="mt">Tembisa · Plumber · 12 jobs</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.8</span></div></div><div class="pr">R350</div></div>
-      <div class="row" style="margin-top:12px"><a class="bt g" style="flex:1" target="_blank" href="https://wa.me/27820000001">WhatsApp</a><button class="bt gh" style="flex:1" onclick="openQuoteModal('prov_thabo','Thabo\'s Plumbing',350)">Get quote</button></div>
-    </div>
-  </div>
-
-  <div id="creative" class="hd">
-    <h1>Creative</h1>
-    <p class="sub">Tattoo artists, cake designers, illustrators, photographers — every creative hustle.</p>
-    <h2>All services</h2>
-    <div class="grid">
-      <div class="cat" onclick="filterTabSkill('creative','Tattoo artists',this)"><span>🎨</span>Tattoo artists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Cake designers',this)"><span>🎂</span>Cake designers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Drawing artists',this)"><span>✏️</span>Drawing artists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Photographers',this)"><span>📸</span>Photographers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Nail artists',this)"><span>💅</span>Nail artists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Fashion designers',this)"><span>👗</span>Fashion designers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Muralists',this)"><span>🖌️</span>Muralists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Jewellery makers',this)"><span>💍</span>Jewellery makers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Makeup artists',this)"><span>🎭</span>Makeup artists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Embroidery',this)"><span>🪡</span>Embroidery</div>
-      <div class="cat" onclick="filterTabSkill('creative','Graphic design',this)"><span>🖼️</span>Graphic design</div>
-      <div class="cat" onclick="filterTabSkill('creative','Videographers',this)"><span>🎬</span>Videographers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Hair stylists',this)"><span>💇</span>Hair stylists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Barbers',this)"><span>💈</span>Barbers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Interior decor',this)"><span>🛋️</span>Interior decor</div>
-      <div class="cat" onclick="filterTabSkill('creative','Florists',this)"><span>🪴</span>Florists</div>
-      <div class="cat" onclick="filterTabSkill('creative','Candle makers',this)"><span>🕯️</span>Candle makers</div>
-      <div class="cat" onclick="filterTabSkill('creative','Tailors',this)"><span>🧵</span>Tailors</div>
-    </div>
-    <div id="creativeLiveList"></div>
-    <h2>Featured creatives <span class="ch ex" style="margin-top:0">Example</span></h2>
-    <div class="card g"><div class="f"><div class="av">SI</div><div style="flex:1"><div class="nm">Sipho Ink</div><div class="mt">Rosebank · 84 tattoos · From R800</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
-      <div class="pf"><div style="background:#2b2b2b">🖤</div><div style="background:#5c3b0b">🐉</div><div style="background:#0b5c3b">🌹</div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_sipho','Sipho Ink',800)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000003">WhatsApp</a></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">NB</div><div style="flex:1"><div class="nm">Nomsa Bakes</div><div class="mt">Midrand · 140 cakes · From R450</div><div><span class="ch ex">Example</span><span class="ch g">★ 5.0</span></div></div></div>
-      <div class="pf"><div style="background:#4a2334">🎂</div><div style="background:#4a3918">🧁</div><div style="background:#2d1b47">🍰</div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_nomsa','Nomsa Bakes',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000004">WhatsApp</a></div>
-    </div>
-  </div>
-
-  <div id="events" class="hd">
-    <h1>Events</h1>
-    <p class="sub">Weddings, birthdays, corporate functions. Everything for the day.</p>
-    <h2>All services</h2>
-    <div class="grid">
-      <div class="cat" onclick="filterTabSkill('events','Catering',this)"><span>🍲</span>Catering</div>
-      <div class="cat" onclick="filterTabSkill('events','Decor & styling',this)"><span>🎈</span>Decor &amp; styling</div>
-      <div class="cat" onclick="filterTabSkill('events','DJs',this)"><span>🎧</span>DJs</div>
-      <div class="cat" onclick="filterTabSkill('events','Event planners',this)"><span>🎪</span>Event planners</div>
-      <div class="cat" onclick="filterTabSkill('events','MCs',this)"><span>🎤</span>MCs</div>
-      <div class="cat" onclick="filterTabSkill('events','Tents & hire',this)"><span>⛺</span>Tents &amp; hire</div>
-      <div class="cat" onclick="filterTabSkill('events','Photographers',this)"><span>📸</span>Photographers</div>
-      <div class="cat" onclick="filterTabSkill('events','Videographers',this)"><span>🎬</span>Videographers</div>
-      <div class="cat" onclick="filterTabSkill('events','Live bands',this)"><span>🎺</span>Live bands</div>
-      <div class="cat" onclick="filterTabSkill('events','Sound & lighting',this)"><span>🔊</span>Sound &amp; lighting</div>
-      <div class="cat" onclick="filterTabSkill('events','Bartenders',this)"><span>🍸</span>Bartenders</div>
-      <div class="cat" onclick="filterTabSkill('events','Waiters',this)"><span>🍽️</span>Waiters</div>
-      <div class="cat" onclick="filterTabSkill('events','Venue hire',this)"><span>🏛️</span>Venue hire</div>
-      <div class="cat" onclick="filterTabSkill('events','Wedding cakes',this)"><span>🎂</span>Wedding cakes</div>
-      <div class="cat" onclick="filterTabSkill('events','Florists',this)"><span>💐</span>Florists</div>
-      <div class="cat" onclick="filterTabSkill('events','Wedding planners',this)"><span>💒</span>Wedding planners</div>
-      <div class="cat" onclick="filterTabSkill('events','Luxury car hire',this)"><span>🚗</span>Luxury car hire</div>
-      <div class="cat" onclick="filterTabSkill('events','Gift favours',this)"><span>🎁</span>Gift favours</div>
-    </div>
-    <div id="eventsLiveList"></div>
-    <h2>Featured event providers <span class="ch ex" style="margin-top:0">Example</span></h2>
-    <div class="card g"><div class="f"><div class="av">ZK</div><div style="flex:1"><div class="nm">Zanele Catering</div><div class="mt">Kempton Park · 200 events · From R120/head</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_zanele','Zanele Catering',120)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000005">WhatsApp</a></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">DM</div><div style="flex:1"><div class="nm">DJ Mzansi</div><div class="mt">Sandton · 340 gigs · From R3,500</div><div><span class="ch ex">Example</span><span class="ch g">★ 4.9</span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_dj','DJ Mzansi',3500)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000014">WhatsApp</a></div>
-    </div>
-  </div>
-
-  <div id="pro" class="hd">
-    <h1>Professional</h1>
-    <p class="sub">Law, finance, marketing, accounting — every professional service.</p>
-    <h2>All services</h2>
-    <div class="grid">
-      <div class="cat" onclick="filterTabSkill('pro','Law firms',this)"><span>⚖️</span>Law firms</div>
-      <div class="cat" onclick="filterTabSkill('pro','Financial advisors',this)"><span>💰</span>Financial advisors</div>
-      <div class="cat" onclick="filterTabSkill('pro','Marketing agencies',this)"><span>📈</span>Marketing agencies</div>
-      <div class="cat" onclick="filterTabSkill('pro','Accounting',this)"><span>🧾</span>Accounting</div>
-      <div class="cat" onclick="filterTabSkill('pro','Healthcare',this)"><span>🩺</span>Healthcare</div>
-      <div class="cat" onclick="filterTabSkill('pro','Property agents',this)"><span>🏠</span>Property agents</div>
-      <div class="cat" onclick="filterTabSkill('pro','Insurance brokers',this)"><span>🛡️</span>Insurance brokers</div>
-      <div class="cat" onclick="filterTabSkill('pro','HR consultants',this)"><span>👥</span>HR consultants</div>
-      <div class="cat" onclick="filterTabSkill('pro','IT support',this)"><span>💻</span>IT support</div>
-      <div class="cat" onclick="filterTabSkill('pro','Business consulting',this)"><span>📊</span>Business consulting</div>
-      <div class="cat" onclick="filterTabSkill('pro','Notaries',this)"><span>📝</span>Notaries</div>
-      <div class="cat" onclick="filterTabSkill('pro','Tax practitioners',this)"><span>🧮</span>Tax practitioners</div>
-      <div class="cat" onclick="filterTabSkill('pro','PR agencies',this)"><span>📢</span>PR agencies</div>
-      <div class="cat" onclick="filterTabSkill('pro','Brand strategy',this)"><span>🎯</span>Brand strategy</div>
-      <div class="cat" onclick="filterTabSkill('pro','Auditors',this)"><span>🔍</span>Auditors</div>
-      <div class="cat" onclick="filterTabSkill('pro','Bookkeepers',this)"><span>📚</span>Bookkeepers</div>
-      <div class="cat" onclick="filterTabSkill('pro','Company secretaries',this)"><span>💼</span>Company secretaries</div>
-      <div class="cat" onclick="filterTabSkill('pro','Compliance officers',this)"><span>🏛️</span>Compliance officers</div>
-    </div>
-    <div id="proLiveList"></div>
-    <h2>Featured firms <span class="ch ex" style="margin-top:0">Example</span></h2>
-    <div class="card g"><div class="f"><div class="av">MD</div><div style="flex:1"><div class="nm">Mokoena &amp; Dlamini Attorneys</div><div class="mt">Sandton · Commercial &amp; family law</div><div><span class="ch ex">Example</span><span class="ch b">Fidelity Fund</span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_md','Mokoena & Dlamini Attorneys',850)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000006">WhatsApp</a></div>
-    </div>
-    <div class="card"><div class="f"><div class="av">KD</div><div style="flex:1"><div class="nm">KD Accounting</div><div class="mt">Randburg · Tax &amp; books · From R450/mo</div><div><span class="ch ex">Example</span><span class="ch b">SAIPA</span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="bt g" style="flex:1" onclick="openQuoteModal('prov_kd','KD Accounting',450)">Get quote</button><a class="bt gh" style="flex:1" target="_blank" href="https://wa.me/27820000018">WhatsApp</a></div>
-    </div>
-  </div>
-
-  <div id="advert" class="hd">
-    <h1>Advert Space</h1>
-    <p class="sub">Promote your business, supplier shop, or hustle across Sebenza. Approved adverts can appear in the featured sponsor slot within Sebenza.</p>
-
-    <form class="fbox" id="adForm" onsubmit="submitAd(event)">
-      <div class="two">
-        <input name="advertiserName" placeholder="Business / Hustler name *" required>
-        <input name="title" placeholder="Ad headline (e.g. 15% Off Plumbing Parts) *" required>
-      </div>
-      <input name="offerText" placeholder="Offer or service description *" required>
-      <div class="two">
-        <input name="logoUrl" placeholder="Logo image URL (optional)">
-        <input name="ctaUrl" placeholder="Website or Facebook link (optional)">
-      </div>
-      <div class="two">
-        <input name="whatsapp" placeholder="WhatsApp number (e.g. 2782...)">
-        <input name="suburb" value="Johannesburg" placeholder="Target area / suburb">
-      </div>
-      <div class="two">
-        <input name="targetCategories" placeholder="Target categories (e.g. Plumbers, Painting)">
-        <input name="radiusKm" type="number" min="1" value="25" placeholder="Radius (km)">
-      </div>
-      <div class="mt">Tap map to pin your ad target area:</div>
-      <div id="adMap" class="map-box"></div>
-      <div class="two">
-        <input id="adLat" name="lat" type="number" step="any" value="-26.2041">
-        <input id="adLng" name="lng" type="number" step="any" value="28.0473">
-      </div>
-      <button type="submit" class="bt g" id="adSubmitBtn">Submit Advert</button>
-      <div class="status" id="adStatus"></div>
-    </form>
-
-    <h2>Active Rotating Adverts</h2>
-    <div id="activeAdsList"></div>
-  </div>
-
-  <div id="register" class="hd">
-    <h1>Register Your Skill</h1>
-    <p class="sub">Join Sebenza as a business or hustler. Share the link below on Facebook or WhatsApp so providers can pin their area and register:</p>
-    <div class="share-box">
-      Share link: <span id="shareLinkText"></span>
-      <button type="button" class="bt gh" style="padding:4px 8px;font-size:11px;margin-left:6px" onclick="copyShareLink()">Copy</button>
-    </div>
-
-    <form class="fbox" id="regForm" onsubmit="submitRegistration(event)">
-      <div class="two">
-        <input name="fullName" placeholder="Your full name *" required>
-        <input name="businessName" placeholder="Business / Hustle name">
-      </div>
-      <div class="two">
-        <input name="phone" placeholder="Phone number *" required>
-        <input name="whatsapp" placeholder="WhatsApp number">
-      </div>
-      <div class="two">
-        <input name="suburb" placeholder="Suburb / Area *" required>
-        <input name="city" value="Johannesburg" placeholder="City">
-      </div>
-      <div class="two">
-        <select name="group" required>
-          <option value="Home & Trade" selected>Home &amp; Trade</option>
-          <option value="Creative">Creative</option>
-          <option value="Events">Events</option>
-          <option value="Professional">Professional</option>
-        </select>
-        <input name="categories" placeholder="Skill (e.g. Plumbers, Mechanic) *" required>
-      </div>
-      <div class="two">
-        <input name="startingPriceZar" type="number" min="0" step="10" placeholder="Starting rate (ZAR)">
-        <input name="socialUrl" placeholder="Facebook / Instagram page link">
-      </div>
-      <textarea name="bio" rows="2" placeholder="Describe your skills, tools, or call-out area..."></textarea>
-
-      <div class="mt">Tap the map below to pin your area (or drag the marker):</div>
-      <div id="regMap" class="map-box"></div>
-      <div class="two">
-        <input id="regLat" name="lat" type="number" step="any" value="-26.2041" required>
-        <input id="regLng" name="lng" type="number" step="any" value="28.0473" required>
-      </div>
-      <div class="row">
-        <button type="button" class="bt gh" style="flex:1" onclick="pinCurrentLocation()">Use My GPS Pin</button>
-        <button type="submit" class="bt g" style="flex:1" id="regSubmitBtn">Submit Registration</button>
-      </div>
-      <div class="status" id="regStatus"></div>
-    </form>
-  </div>
-</main>
-
-<footer class="sebenza-footer">
-  <div class="footer-rule"></div>
-  <p class="footer-credit">© 2026 · Powered by
-    <a href="https://mindtech.africa" target="_blank" rel="noopener">
-      <span class="mindtech-light">MindTech</span>
-    </a>
-  </p>
-</footer>
-
-<div class="modal-bg" id="quoteModal">
-  <form class="modal" onsubmit="submitQuote(event)">
-    <div class="row">
-      <strong id="quoteModalTitle" style="color:#fff;font-size:15px">Get a Quote</strong>
-      <button type="button" class="bt gh" style="padding:5px 10px;font-size:11.5px" onclick="closeQuoteModal()">Close</button>
-    </div>
-    <input type="hidden" id="quoteProviderId">
-    <input name="customerName" placeholder="Your name *" required>
-    <input name="customerPhone" placeholder="Your phone / WhatsApp *" required>
-    <input id="quoteAmountInput" name="estimatedAmountZar" type="number" min="0" step="10" placeholder="Estimated budget / call-out (ZAR)">
-    <textarea name="jobDescription" rows="3" placeholder="Describe the job you need quoted..."></textarea>
-    <div class="mt">10% flat platform commission applies on confirmed bookings.</div>
-    <button type="submit" class="bt g" id="quoteSubmitBtn">Request Quote</button>
-    <div class="status" id="quoteStatus"></div>
-  </form>
-</div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const API_BASE = "https://sebenza-backend-ahex.onrender.com";
-const SEBENZA_LOGO = "https://i.postimg.cc/XYW6fK8M/sebenza-image-1.png";
-const KD_LOGO = "https://i.postimg.cc/T3ytnBqN/KD-LOGO-IMAGE-removebg-preview.png";
-const KD_WHATSAPP = "27603004859";
-
-let userCoords = { lat: -26.2041, lng: 28.0473 };
-let homeMap, homeMarkers, homePin, regMap, regMarker, adMap, adMarker;
-let liveProviders = [];
-let selectedSubSkill = { trade: "", creative: "", events: "", pro: "" };
-
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v == null || v === false) continue;
-    if (k === "class") node.className = v;
-    else if (k === "dataset") Object.assign(node.dataset, v);
-    else if (k.startsWith("on") && typeof v === "function") {
-      node.addEventListener(k.slice(2).toLowerCase(), v);
-    } else node.setAttribute(k, v);
-  }
-  for (const child of children) {
-    if (child == null) continue;
-    node.appendChild(
-      typeof child === "string" || typeof child === "number"
-        ? document.createTextNode(String(child))
-        : child
-    );
-  }
-  return node;
-}
-
-function newIdempotencyKey() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return "k-" + Date.now() + "-" + Math.random().toString(36).slice(2);
-}
-
-function dismissIntro(targetTab) {
-  var c = document.getElementById("introCurtain");
-  if (c) c.classList.add("hide");
-  if (targetTab) {
-    go(targetTab, document.querySelector('[data-tab="' + targetTab + '"]'));
-  }
-  setTimeout(function () {
-    if (homeMap) homeMap.invalidateSize();
-    if (regMap) regMap.invalidateSize();
-    if (adMap) adMap.invalidateSize();
-  }, 350);
-}
-
-function openIntro() {
-  var c = document.getElementById("introCurtain");
-  if (c) c.classList.remove("hide");
-}
-
-window.dismissIntro = dismissIntro;
-window.openIntro = openIntro;
-
-var rotatingAds = [
-  {
-    advertiserName: "KD Concepts",
-    title: "KD Concepts — Tech-Research & Market Intelligence Consultancy",
-    offerText: "Research · Market Intelligence · Strategic Advisory",
-    logoUrl: KD_LOGO,
-    ctaUrl: "https://wa.me/" + KD_WHATSAPP,
-    whatsapp: KD_WHATSAPP,
-    ctaText: "WhatsApp",
-    suburb: "National"
-  }
-];
-var adIndex = 0;
-
-function renderSponsorSlot() {
-  if (!rotatingAds.length) return;
-  var ad = rotatingAds[adIndex % rotatingAds.length];
-  var banner = document.getElementById("sponsorBanner");
-  var logoEl = document.getElementById("sponsorLogo");
-  if (!banner || !logoEl) return;
-
-  document.getElementById("sponsorKicker").textContent = "SPONSORED · " + (ad.advertiserName || "").toUpperCase() + " (" + (ad.suburb || "LOCAL") + ")";
-  document.getElementById("sponsorTitle").textContent = ad.title || "";
-  document.getElementById("sponsorTagline").textContent = ad.offerText || "";
-  document.getElementById("sponsorCta").textContent = ad.ctaText || "WhatsApp";
-
-  logoEl.src = ad.logoUrl || KD_LOGO;
-  logoEl.onerror = function () { logoEl.src = SEBENZA_LOGO; };
-
-  var wa = (ad.whatsapp || "").replace(/\D/g, "");
-  var fallbackWa = "https://wa.me/" + KD_WHATSAPP;
-  banner.href = wa ? ("https://wa.me/" + wa) : (ad.ctaUrl || fallbackWa);
-  banner.target = "_blank";
-
-  document.getElementById("sponsorDots").innerHTML = rotatingAds.map(function (_, i) {
-    return '<span class="sponsor-dot ' + (i === (adIndex % rotatingAds.length) ? "on" : "") + '"></span>';
-  }).join("");
-}
-
-setInterval(function () {
-  if (rotatingAds.length > 1) {
-    adIndex = (adIndex + 1) % rotatingAds.length;
-    renderSponsorSlot();
-  }
-}, 5500);
-
-function placeSponsorBanner(activeId) {
-  var target = document.getElementById(activeId);
-  var banner = document.getElementById("sponsorBanner");
-  if (!target || !banner) return;
-
-  var anchors = {
-    trade:    document.getElementById("tradeLiveList"),
-    home:     document.getElementById("liveProviderFeed"),
-    creative: document.getElementById("creativeLiveList"),
-    events:   document.getElementById("eventsLiveList"),
-    pro:      document.getElementById("proLiveList"),
-    advert:   document.getElementById("adForm"),
-    register: document.getElementById("regForm")
-  };
-
-  var anchor = anchors[activeId];
-  if (anchor && anchor.parentNode) {
-    anchor.parentNode.insertBefore(banner, anchor.nextSibling);
-  } else {
-    target.appendChild(banner);
-  }
-}
-
-function go(id, btn) {
-  document.querySelectorAll("main > div").forEach(function (d) {
-    if (!d.classList.contains("tabs")) d.classList.add("hd");
-  });
-  var elTarget = document.getElementById(id);
-  if (elTarget) elTarget.classList.remove("hd");
-  document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.remove("on"); });
-  if (btn) btn.classList.add("on");
-  placeSponsorBanner(id);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  setTimeout(function () {
-    if (homeMap) homeMap.invalidateSize();
-    if (regMap) regMap.invalidateSize();
-    if (adMap) adMap.invalidateSize();
-  }, 120);
-}
-
-function initMaps() {
-  homeMap = L.map("homeMap").setView([userCoords.lat, userCoords.lng], 11);
-  homeMap.getContainer().style.cursor = "crosshair";
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(homeMap);
-  homeMarkers = L.layerGroup().addTo(homeMap);
-  homePin = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(homeMap);
-  homePin.on("dragend", function () {
-    var p = homePin.getLatLng();
-    userCoords = { lat: p.lat, lng: p.lng };
-    document.getElementById("locBadge").textContent = "PIN";
-    loadLiveProviders();
-  });
-  homeMap.on("click", function (e) {
-    userCoords = { lat: e.latlng.lat, lng: e.latlng.lng };
-    homePin.setLatLng([userCoords.lat, userCoords.lng]);
-    document.getElementById("locBadge").textContent = "PIN";
-    loadLiveProviders();
-  });
-
-  regMap = L.map("regMap").setView([userCoords.lat, userCoords.lng], 12);
-  regMap.getContainer().style.cursor = "crosshair";
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(regMap);
-  regMarker = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(regMap);
-  regMap.on("click", function (e) { setPin("reg", e.latlng.lat, e.latlng.lng); });
-  regMarker.on("dragend", function () { var p = regMarker.getLatLng(); setPin("reg", p.lat, p.lng); });
-
-  adMap = L.map("adMap").setView([userCoords.lat, userCoords.lng], 12);
-  adMap.getContainer().style.cursor = "crosshair";
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(adMap);
-  adMarker = L.marker([userCoords.lat, userCoords.lng], { draggable: true }).addTo(adMap);
-  adMap.on("click", function (e) { setPin("ad", e.latlng.lat, e.latlng.lng); });
-  adMarker.on("dragend", function () { var p = adMarker.getLatLng(); setPin("ad", p.lat, p.lng); });
-}
-
-function setPin(which, lat, lng) {
-  var rLat = Number(lat.toFixed(6));
-  var rLng = Number(lng.toFixed(6));
-  if (which === "reg") {
-    regMarker.setLatLng([rLat, rLng]);
-    regMap.setView([rLat, rLng]);
-    document.getElementById("regLat").value = rLat;
-    document.getElementById("regLng").value = rLng;
-  } else {
-    adMarker.setLatLng([rLat, rLng]);
-    adMap.setView([rLat, rLng]);
-    document.getElementById("adLat").value = rLat;
-    document.getElementById("adLng").value = rLng;
-  }
-}
-
-function locateUser() {
-  if (!navigator.geolocation) {
-    document.getElementById("locBadge").textContent = "NO GPS";
-    alert("Geolocation is not supported by this browser.");
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    function (pos) {
-      userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      document.getElementById("locBadge").textContent = "GPS ON";
-      if (homeMap) homeMap.setView([userCoords.lat, userCoords.lng], 12);
-      if (homePin) homePin.setLatLng([userCoords.lat, userCoords.lng]);
-      setPin("reg", userCoords.lat, userCoords.lng);
-      setPin("ad", userCoords.lat, userCoords.lng);
-      loadLiveProviders();
-    },
-    function (err) {
-      document.getElementById("locBadge").textContent = "JHB";
-      console.warn("Geolocation error:", err.code, err.message);
-    },
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-  );
-}
-
-function pinCurrentLocation() {
-  if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(
-    function (pos) { setPin("reg", pos.coords.latitude, pos.coords.longitude); },
-    function (err) { console.warn("Geolocation error:", err.code, err.message); },
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-  );
-}
-
-function updateShareLink() {
-  var url = new URL(window.location.href);
-  url.searchParams.set("view", "register");
-  document.getElementById("shareLinkText").textContent = url.toString();
-}
-
-function copyShareLink() {
-  if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("shareLinkText").textContent);
-}
-
-function providerCardElement(p) {
-  var name = p.businessName || p.fullName || "Provider";
-  var initials = name.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
-  var distText = p.distanceKm != null ? p.distanceKm + " km · " : "";
-  var wa = (p.whatsapp || p.phone || "").replace(/\D/g, "");
-  var price = Number(p.startingPriceZar || 0);
-
-  var card = el("div", { class: "card " + (p.isBoosted ? "g" : "") });
-  var row = el("div", { class: "f" });
-  row.appendChild(el("div", { class: "av" }, initials));
-
-  var info = el("div", { style: "flex:1" });
-  info.appendChild(el("div", { class: "nm" }, name));
-  info.appendChild(el("div", { class: "mt" }, (p.suburb || "Gauteng") + " · " + distText + (p.categories || []).join(", ")));
-
-  var chips = el("div", {});
-  chips.appendChild(el("span", { class: "ch " + (p.verified ? "v" : "") }, p.verified ? "✓ Verified" : "Pending ID"));
-  chips.appendChild(el("span", { class: "ch g" }, "★ " + (p.rating || "5.0")));
-  info.appendChild(chips);
-  row.appendChild(info);
-
-  row.appendChild(el("div", { class: "pr" }, price > 0 ? ("R" + price) : "Quote"));
-  card.appendChild(row);
-
-  var actions = el("div", { class: "row", style: "margin-top:12px" });
-  if (wa) {
-    actions.appendChild(el("a", { class: "bt g", style: "flex:1", target: "_blank", href: "https://wa.me/" + wa }, "WhatsApp"));
-  }
-  actions.appendChild(
-    el("button", {
-      class: "bt gh",
-      style: "flex:1",
-      type: "button",
-      dataset: { providerId: p.id || "", providerName: name, price: String(price) },
-      onclick: function (ev) {
-        var d = ev.currentTarget.dataset;
-        openQuoteModal(d.providerId, d.providerName, Number(d.price));
-      }
-    }, "Get quote")
-  );
-  card.appendChild(actions);
-  return card;
-}
-
-function selectTradeReel(skillName, reelEl) {
-  var grid = document.getElementById("tradeCatGrid");
-  var matchingTile = Array.from(grid.querySelectorAll(".cat")).find(function (el) {
-    return el.textContent.toLowerCase().includes(skillName.toLowerCase());
-  });
-  filterTabSkill("trade", skillName, matchingTile || reelEl);
-  document.getElementById("tradeLiveList").scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function filterTabSkill(tabKey, skillName, tileEl) {
-  var parent = tileEl.closest(".grid") || document.getElementById(tabKey + "CatGrid");
-  var alreadySelected = selectedSubSkill[tabKey] === skillName;
-  if (parent) parent.querySelectorAll(".cat").forEach(function (c) { c.classList.remove("sel"); });
-  selectedSubSkill[tabKey] = alreadySelected ? "" : skillName;
-  if (!alreadySelected && tileEl && tileEl.classList.contains("cat")) tileEl.classList.add("sel");
-  renderDynamicProviders();
-}
-
-function renderDynamicProviders() {
-  var searchEl = document.getElementById("homeSearch");
-  var term = (searchEl ? searchEl.value : "").toLowerCase().trim();
-  if (homeMarkers) homeMarkers.clearLayers();
-
-  var filteredHome = liveProviders.filter(function (p) {
-    if (!term) return true;
-    return [p.businessName, p.fullName, p.suburb, p.city].concat(p.categories || [])
-      .join(" ").toLowerCase().includes(term);
-  });
-
-  filteredHome.forEach(function (p) {
-    if (p.lat && p.lng && homeMarkers) {
-      var popup = el("div", {},
-        el("b", {}, p.businessName || p.fullName || "Provider"),
-        el("br"),
-        (p.suburb || "") + " · " + (p.categories || []).join(", ")
-      );
-      L.marker([p.lat, p.lng]).addTo(homeMarkers).bindPopup(popup);
-    }
-  });
-
-  var homeFeed = document.getElementById("liveProviderFeed");
-  if (homeFeed) {
-    homeFeed.replaceChildren();
-    if (filteredHome.length) {
-      homeFeed.appendChild(el("h2", {}, "Registered Nearby Providers (" + filteredHome.length + ")"));
-      filteredHome.forEach(function (p) { homeFeed.appendChild(providerCardElement(p)); });
-    }
-  }
-
-  var groupMap = { trade: "Home & Trade", creative: "Creative", events: "Events", pro: "Professional" };
-
-  Object.keys(groupMap).forEach(function (tabKey) {
-    var groupLabel = groupMap[tabKey];
-    var targetEl = document.getElementById(tabKey + "LiveList");
-    if (!targetEl) return;
-    var subSkill = selectedSubSkill[tabKey].toLowerCase();
-    var matches = liveProviders.filter(function (p) {
-      var sameGroup = (p.group || "").toLowerCase() === groupLabel.toLowerCase();
-      var cats = (p.categories || []).map(function (c) { return c.toLowerCase(); });
-      if (subSkill) return cats.some(function (c) { return c.includes(subSkill) || subSkill.includes(c); });
-      return sameGroup;
-    });
-    targetEl.replaceChildren();
-    if (matches.length) {
-      targetEl.appendChild(el("h2", {}, "Registered " + (selectedSubSkill[tabKey] || groupLabel) + " Providers (" + matches.length + ")"));
-      matches.forEach(function (p) { targetEl.appendChild(providerCardElement(p)); });
-    } else if (selectedSubSkill[tabKey]) {
-      targetEl.appendChild(el("div", { class: "card", style: "margin-top:10px" },
-        "No registered providers yet for ",
-        el("b", {}, selectedSubSkill[tabKey]),
-        ". ",
-        el("a", { href: "?view=register", style: "color:var(--gold)" }, "Register first")
-      ));
-    }
-  });
-}
-
-function renderFeedState(container, kind, message) {
-  if (!container) return;
-  container.replaceChildren();
-  var cls = kind === "error" ? "card status err" : "card status";
-  container.appendChild(el("div", { class: cls, style: "display:block" }, message));
-}
-
-async function loadLiveProviders() {
-  var radiusEl = document.getElementById("homeRadius");
-  var radiusKm = radiusEl ? radiusEl.value : "";
-  var params = new URLSearchParams({ lat: userCoords.lat, lng: userCoords.lng });
-  if (radiusKm) params.set("radiusKm", radiusKm);
-
-  var homeFeed = document.getElementById("liveProviderFeed");
-  renderFeedState(homeFeed, "info", "Loading providers…");
-
+async function checkApiHealth() {
+  var elHealth = document.getElementById("apiHealthText");
+  if (!elHealth) return;
+  elHealth.textContent = "Checking /api/health...";
   try {
-    var res = await fetch(API_BASE + "/api/providers?" + params.toString());
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    var data = await res.json();
-    liveProviders = data.providers || [];
-    renderDynamicProviders();
-    if (!liveProviders.length && homeFeed) {
-      renderFeedState(homeFeed, "info", "No verified providers yet in this area. Register first or widen the distance.");
-    }
-  } catch (e) {
-    console.warn("Providers fetch fallback:", e);
-    renderFeedState(homeFeed, "error", "Could not load providers. Check your connection and try again.");
+    var res = await fetch(API_BASE + "/api/health");
+    var data = await parseJsonSafe(res);
+    if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+    elHealth.textContent = "Online · project=" + (data.projectId || "mindflow-ai-education") + " · commission=" + (Number(data.commissionRate || 0.1) * 100) + "%";
+  } catch (err) {
+    elHealth.textContent = "Offline / waking up: " + err.message;
   }
 }
 
-async function loadLiveAds() {
-  var listEl = document.getElementById("activeAdsList");
-  if (listEl) renderFeedState(listEl, "info", "Loading adverts…");
-
-  try {
-    var res = await fetch(API_BASE + "/api/ads");
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    var data = await res.json();
-    var backendAds = (data.ads || []).map(function (a) {
-      return {
-        advertiserName: a.advertiserName,
-        title: a.title,
-        offerText: a.offerText,
-        logoUrl: a.logoUrl || (a.ctaUrl && /\.(png|jpg|jpeg|webp|svg)$/i.test(a.ctaUrl) ? a.ctaUrl : KD_LOGO),
-        ctaUrl: a.ctaUrl || "",
-        whatsapp: a.whatsapp || "",
-        ctaText: a.ctaText || "WhatsApp",
-        suburb: a.suburb || "Local"
-      };
-    });
-    rotatingAds = [rotatingAds[0]].concat(backendAds);
-    renderSponsorSlot();
-
-    if (listEl) {
-      listEl.replaceChildren();
-      rotatingAds.forEach(function (a) {
-        var card = el("div", { class: "card g" });
-        var row = el("div", { class: "f" });
-        row.appendChild(el("div", { class: "av" }, "AD"));
-        var info = el("div", { style: "flex:1" });
-        info.appendChild(el("div", { class: "nm" }, a.title || ""));
-        info.appendChild(el("div", { class: "mt" }, (a.advertiserName || "") + " · " + (a.suburb || "")));
-        info.appendChild(el("div", { style: "font-size:12px;color:#cbd5e1;margin-top:4px" }, a.offerText || ""));
-        row.appendChild(info);
-        row.appendChild(el("span", { class: "ch g" }, "Active"));
-        card.appendChild(row);
-        listEl.appendChild(card);
-      });
-    }
-  } catch (e) {
-    renderSponsorSlot();
-    if (listEl) renderFeedState(listEl, "error", "Could not load adverts. Check your connection and try again.");
-  }
+function toggleAdminFields() {
+  var act = document.getElementById("adminActionSelect").value;
+  var opts = document.getElementById("adminVerifyOpts");
+  var idInp = document.getElementById("adminTargetId");
+  if (opts) opts.style.display = act === "verify" ? "grid" : "none";
+  if (idInp) idInp.style.display = act === "list_pending" ? "none" : "block";
 }
 
-function lockButton(btn, lockText) {
-  if (!btn) return { unlock: function () {} };
-  var prevText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = lockText;
-  return { unlock: function () { btn.disabled = false; btn.textContent = prevText; } };
-}
-
-async function submitAd(e) {
+async function runAdminAction(e) {
   e.preventDefault();
-  var statusEl = document.getElementById("adStatus");
-  var btn = document.getElementById("adSubmitBtn");
-  var fd = new FormData(e.target);
-  var cats = String(fd.get("targetCategories") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-  var logoUrl = String(fd.get("logoUrl") || "").trim();
-  var ctaUrl = String(fd.get("ctaUrl") || "").trim();
-
-  var payload = {
-    advertiserName: fd.get("advertiserName"),
-    title: fd.get("title"),
-    offerText: fd.get("offerText"),
-    ctaText: "WhatsApp",
-    ctaUrl: ctaUrl || logoUrl,
-    whatsapp: fd.get("whatsapp") || "",
-    targetCategories: cats,
-    suburb: fd.get("suburb") || "Johannesburg",
-    radiusKm: Number(fd.get("radiusKm") || 25),
-    lat: Number(fd.get("lat")),
-    lng: Number(fd.get("lng")),
-    placementType: "banner"
-  };
+  var statusEl = document.getElementById("adminStatus");
+  var btn = document.getElementById("adminRunBtn");
+  var token = (document.getElementById("adminTokenInput").value || "").trim() || currentIdToken || "";
+  var act = document.getElementById("adminActionSelect").value;
+  var targetId = (document.getElementById("adminTargetId").value || "").trim();
 
   statusEl.style.display = "block";
   statusEl.className = "status";
-  statusEl.textContent = "Submitting advert...";
-  var lock = lockButton(btn, "Submitting…");
-  try {
-    var res = await fetch(API_BASE + "/api/ads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Idempotency-Key": newIdempotencyKey() },
-      body: JSON.stringify(payload)
-    });
-    var out = await res.json();
-    if (!res.ok) throw new Error(out.detail || "Failed to submit advert");
+  statusEl.textContent = "Running admin request...";
 
-    rotatingAds.push({
-      advertiserName: payload.advertiserName,
-      title: payload.title,
-      offerText: payload.offerText,
-      logoUrl: logoUrl || KD_LOGO,
-      ctaUrl: ctaUrl,
-      whatsapp: payload.whatsapp,
-      ctaText: "WhatsApp",
-      suburb: payload.suburb
+  if (!token) {
+    statusEl.className = "status err";
+    statusEl.textContent = "Provide a Firebase Admin ID token first.";
+    return;
+  }
+
+  var lock = lockButton(btn, "Running…");
+  try {
+    var url = "";
+    var method = "GET";
+    if (act === "verify") {
+      if (!targetId) throw new Error("Provider ID is required.");
+      var v = document.getElementById("adminVerifiedVal").value;
+      var b = document.getElementById("adminBoostedVal").value;
+      url = API_BASE + "/api/providers/" + encodeURIComponent(targetId) + "/verify?verified=" + encodeURIComponent(v);
+      if (b !== "") url += "&isBoosted=" + encodeURIComponent(b);
+      method = "PATCH";
+    } else if (act === "approve_ad") {
+      if (!targetId) throw new Error("Submission ID is required.");
+      url = API_BASE + "/api/ads/submissions/" + encodeURIComponent(targetId) + "/approve";
+      method = "PATCH";
+    } else {
+      url = API_BASE + "/api/providers?includeUnverified=true";
+      method = "GET";
+    }
+
+    var res = await fetch(url, {
+      method: method,
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Idempotency-Key": newIdempotencyKey()
+      }
     });
-    adIndex = rotatingAds.length - 1;
-    renderSponsorSlot();
-    e.target.reset();
-    statusEl.textContent = 'Advert "' + out.ad.title + '" submitted and added to the rotating banner slot.';
+    var out = await parseJsonSafe(res);
+    if (!res.ok) throw new Error(out.detail || ("HTTP " + res.status));
+    statusEl.textContent = JSON.stringify(out);
+    loadLiveProviders();
     loadLiveAds();
   } catch (err) {
     statusEl.className = "status err";
@@ -3201,148 +4749,15 @@ async function submitAd(e) {
   }
 }
 
-async function submitRegistration(e) {
-  e.preventDefault();
-  var statusEl = document.getElementById("regStatus");
-  var btn = document.getElementById("regSubmitBtn");
-  var fd = new FormData(e.target);
-  var rawCats = String(fd.get("categories") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-
-  var payload = {
-    fullName: fd.get("fullName"),
-    businessName: fd.get("businessName"),
-    phone: fd.get("phone"),
-    whatsapp: fd.get("whatsapp"),
-    suburb: fd.get("suburb"),
-    city: fd.get("city") || "Johannesburg",
-    group: fd.get("group") || "Home & Trade",
-    categories: rawCats.length ? rawCats : ["General"],
-    startingPriceZar: Number(fd.get("startingPriceZar") || 0),
-    socialUrl: fd.get("socialUrl"),
-    bio: fd.get("bio"),
-    lat: Number(fd.get("lat")),
-    lng: Number(fd.get("lng"))
-  };
-
-  statusEl.style.display = "block";
-  statusEl.className = "status";
-  statusEl.textContent = "Submitting registration...";
-  var lock = lockButton(btn, "Submitting…");
-  try {
-    var res = await fetch(API_BASE + "/api/providers/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Idempotency-Key": newIdempotencyKey() },
-      body: JSON.stringify(payload)
-    });
-    var out = await res.json();
-    if (!res.ok) throw new Error(out.detail || "Registration failed");
-    e.target.reset();
-    setPin("reg", userCoords.lat, userCoords.lng);
-    statusEl.textContent = "Submission sent — you will receive a message shortly.";
-    loadLiveProviders();
-  } catch (err) {
-    statusEl.className = "status err";
-    statusEl.textContent = "Error: " + err.message;
-  } finally {
-    lock.unlock();
-  }
-}
-
-function openQuoteModal(providerId, providerName, defaultPrice) {
-  document.getElementById("quoteProviderId").value = providerId;
-  document.getElementById("quoteModalTitle").textContent = "Get a Quote · " + providerName;
-  document.getElementById("quoteAmountInput").value = defaultPrice || "";
-  document.getElementById("quoteStatus").style.display = "none";
-  document.getElementById("quoteModal").classList.add("open");
-}
-
-function closeQuoteModal() {
-  document.getElementById("quoteModal").classList.remove("open");
-}
-
-async function submitQuote(e) {
-  e.preventDefault();
-  var statusEl = document.getElementById("quoteStatus");
-  var btn = document.getElementById("quoteSubmitBtn");
-  var fd = new FormData(e.target);
-  var payload = {
-    providerId: document.getElementById("quoteProviderId").value,
-    customerName: fd.get("customerName"),
-    customerPhone: fd.get("customerPhone"),
-    estimatedAmountZar: Number(fd.get("estimatedAmountZar") || 0),
-    jobDescription: fd.get("jobDescription"),
-    customerLat: userCoords.lat,
-    customerLng: userCoords.lng
-  };
-
-  statusEl.style.display = "block";
-  statusEl.className = "status";
-  statusEl.textContent = "Sending quote request...";
-  var lock = lockButton(btn, "Sending…");
-  try {
-    var res = await fetch(API_BASE + "/api/quotes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Idempotency-Key": newIdempotencyKey() },
-      body: JSON.stringify(payload)
-    });
-    var out = await res.json();
-    if (!res.ok) throw new Error(out.detail || "Could not send quote");
-    e.target.reset();
-    statusEl.textContent = "Quote request sent! Est. R" + out.quote.estimatedAmountZar + " (10% platform fee: R" + out.quote.commissionZar + ").";
-  } catch (err) {
-    statusEl.className = "status err";
-    statusEl.textContent = "Error: " + err.message;
-  } finally {
-    lock.unlock();
-  }
-}
-
-window.addEventListener("DOMContentLoaded", function () {
-  var launchBtn = document.getElementById("introLaunchBtn");
-  var registerBtn = document.getElementById("introRegisterBtn");
-  if (launchBtn) launchBtn.addEventListener("click", function () { dismissIntro(); });
-  if (registerBtn) registerBtn.addEventListener("click", function () { dismissIntro("register"); });
-
-  var openIntroBtn = document.getElementById("openIntroBtn");
-  if (openIntroBtn) openIntroBtn.addEventListener("click", function () { openIntro(); });
-
-  var brandLink = document.getElementById("brandHomeLink");
-  if (brandLink) brandLink.addEventListener("click", function () {
-    go("trade", document.querySelector('[data-tab="trade"]'));
-  });
-
-  renderSponsorSlot();
-  initMaps();
-  updateShareLink();
-  var params = new URLSearchParams(window.location.search);
-  var view = params.get("view") || "trade";
-  if (document.getElementById(view)) {
-    if (params.get("view")) {
-      var c = document.getElementById("introCurtain");
-      if (c) c.classList.add("hide");
-    }
-    go(view, document.querySelector('[data-tab="' + view + '"]'));
-  }
-  loadLiveProviders();
-  loadLiveAds();
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "Escape") dismissIntro();
 });
+window.checkApiHealth = checkApiHealth;
+window.toggleAdminFields = toggleAdminFields;
+window.runAdminAction = runAdminAction;
 
-/* Explicit global exposure — ensures every inline handler resolves
-   regardless of script order or future shadowing. */
-window.go = go;
-window.filterTabSkill = filterTabSkill;
-window.selectTradeReel = selectTradeReel;
-window.locateUser = locateUser;
-window.pinCurrentLocation = pinCurrentLocation;
-window.copyShareLink = copyShareLink;
-window.openQuoteModal = openQuoteModal;
-window.closeQuoteModal = closeQuoteModal;
-window.submitRegistration = submitRegistration;
-window.submitAd = submitAd;
-window.submitQuote = submitQuote;
-window.renderDynamicProviders = renderDynamicProviders;
-window.loadLiveProviders = loadLiveProviders;
-window.loadLiveAds = loadLiveAds;
 </script>
 </body>
 </html>
+index.html
+Displaying index.html.
